@@ -1,0 +1,55 @@
+---
+date: "2026-12-08"
+status: "published"
+title:
+  zh: "先聚合，再合并"
+  en: "Aggregate Before Joining"
+summary:
+  zh: "直接把商品表和支付表 JOIN，会让 GMV 从约 1,600 万虚增到约 2,031 万（+27%）。应先把多行表聚合到订单级，再合并。"
+  en: "Joining the order items and payments tables directly inflates GMV from about 16 million to 20.31 million (+27%). Aggregate each table to one row per order before joining."
+order: 1
+related: [olist-payments, payment-monitoring]
+takeaways:
+  - "Joining two child tables at order ID multiplies rows within orders."
+  - "The original working note records a total rising from about 16 million to 20.31 million."
+  - "Aggregate each child table to order level and verify counts and totals after joining."
+---
+
+## 一笔订单为什么会变成六行
+
+看 Olist 的商品表和支付表时，我很容易写出一个看似自然的连接：两张表都有订单号，所以按订单号合并。问题是它们的每一行都不是一张订单。假设同一笔订单有两件商品，标价分别为 60 和 40，同时有三条支付记录，金额分别为 50、30 和 20。按订单号直接合并，每件商品会和三条支付记录各配一次，得到六行。商品金额加总是 300，支付金额加总是 200，两边原来其实都是 100。
+
+> 用订单号连上了两张表，只说明找到了同一笔订单。预期每笔订单应该留下几行，要由分析目标决定。
+
+原笔记记录了一次约 27% 的虚增，汇总由约 1,600 万变成约 2,031 万。上面的六行演算只是展示放大的机制，不能用来反推真实数据里有多少订单重复。
+
+## 把统计单位写进 SQL
+
+下面用常见列名示意。第一段在商品和支付的交叉行上求和，第二段先分别汇总，再以订单表连接，保留没有匹配记录的订单以便检查覆盖率。
+
+```sql
+-- 错误示例：在两张明细表的交叉行上汇总
+SELECT SUM(i.price) AS item_total
+FROM order_items AS i
+JOIN order_payments AS p ON p.order_id = i.order_id;
+```
+
+```sql
+WITH items AS (
+  SELECT order_id, SUM(price) AS item_total
+  FROM order_items GROUP BY order_id
+), payments AS (
+  SELECT order_id, SUM(payment_value) AS paid_total
+  FROM order_payments GROUP BY order_id
+)
+SELECT o.order_id, i.item_total, p.paid_total
+FROM orders AS o
+LEFT JOIN items AS i ON i.order_id = o.order_id
+LEFT JOIN payments AS p ON p.order_id = o.order_id;
+```
+
+## 连完以后查什么
+
+我会核对宽表总行数是否等于不同订单号的数量，并抽查几笔确实有多件商品、多条支付的订单。接着分别核对商品表原始合计、聚合后的合计和连接后的合计。连接后少掉的订单要查原因，支付缺失也要和金额为零区分开。用 `SUM(DISTINCT price)` 不能修正这个问题，因为一笔订单可能确实买了两件同价商品。
+
+这里把商品额和支付额留成两列。订单是否取消、商品额是否计入运费、观察周期如何划定，都需要在叫它 GMV 之前写清楚。这样把宽表交给支付看板时，图上的变化才有明确口径，也能回到单笔记录复查。

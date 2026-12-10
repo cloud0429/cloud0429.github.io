@@ -15,6 +15,7 @@ const [projects, notes] = await Promise.all([
 for (const entries of [projects, notes]) {
   entries.sort((a, b) => a.data.order - b.data.order);
 }
+const publishedNotes = notes.filter(({ data }) => data.status === "published");
 ---
 <Layout>
   <Masthead />
@@ -22,7 +23,7 @@ for (const entries of [projects, notes]) {
     <Hero />
     <div id="season-summer" class="v4-summer" data-v4-season="summer" data-parallax-scope>
       <div class="v4-summer-copy">
-        <BioSpread notes={notes} />
+        <BioSpread notes={publishedNotes.slice(0, 4)} total={publishedNotes.length} />
       </div>
       <SeasonScene scene="summer-bamboo" />
     </div>

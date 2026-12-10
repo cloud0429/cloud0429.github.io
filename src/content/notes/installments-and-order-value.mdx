@@ -1,0 +1,41 @@
+---
+date: "2026-12-09"
+status: "published"
+title:
+  zh: "分期越多，单笔越大？"
+  en: "Do More Installments Mean Larger Purchases?"
+summary:
+  zh: "Olist 中，1 期平均约 96、6 期约 210、10 期约 415。这是相关，不是因果：也可能是买贵东西的人更愿意选择分期。"
+  en: "In Olist, the average purchase was about 96 for one installment, 210 for six, and 415 for ten. This association does not establish causation. People making more expensive purchases may be more likely to choose installments."
+order: 2
+related: [olist-payments, payment-monitoring]
+takeaways:
+  - "Recorded average values rise from roughly 96 for one installment to 415 for ten."
+  - "Always check group sizes and distribution, especially in the long-installment groups."
+  - "Compare within similar orders before interpreting the association."
+---
+
+## 把三个均值分开看
+
+原笔记里，Olist 的 1 期、6 期和 10 期组，平均单笔金额分别约为 96、210 和 415。这三个点让我想问：是多分几期让人愿意买得更贵，还是本来买得贵的人更愿意选更多期？只要购买金额和期数由同一次结账决定，两种过程就可能给出类似的分组均值。
+
+<figure class="v4-installment-chart" aria-labelledby="installment-caption">
+  <ul>
+    <li>1 期 · 约 96<span aria-hidden="true" style={{ width: "23%" }} /></li>
+    <li>6 期 · 约 210<span aria-hidden="true" style={{ width: "51%" }} /></li>
+    <li>10 期 · 约 415<span aria-hidden="true" style={{ width: "100%" }} /></li>
+  </ul>
+  <figcaption id="installment-caption">来源：本站原有 Olist 分期札记。这里只列三个已记录的组均值，样本量和分布待复核。</figcaption>
+</figure>
+
+## 先检查谁落进了每一组
+
+第一步是把订单金额和分期数的口径定下来。一笔订单可能有多种支付方式，不能因为有两条支付记录就把整笔金额算两遍。复核时，我会先聚合订单金额，再从只有一条信用卡支付记录的订单开始，单独统计混合支付被排除的比例。这样每笔订单只进一个分期组。然后把没有明确期数的记录列出来，查清零值、缺失和 1 期各自代表什么。
+
+> 如果 10 期组人数少，几笔高额订单就能把均值推高。先看每一组有几单，再看中位数和四分位间距。
+
+我会画分期组的箱线图，在组名旁写订单数，再按月份和品类分别看。假如 10 期组里家具订单占比很高，分组均值可能反映的是商品结构。也可以反过来把订单切成几个金额区间，看看同样价格范围内，选择较长期数的比例怎样变化。
+
+## 结果能回答什么
+
+如果分品类、月份以后仍然能看到类似的变化，可以把它写成更具体的观察：在这些可比的订单里，高金额与较长期数经常一起出现。要估计增加分期选项会让成交金额改变多少，还需要知道哪些买家实际看到哪些选项，以及改动前后是否有可比的对照组。这些信息超出了这三组均值。现阶段我更愿意把这组结果放在看板里，带上分母和口径，作为下一轮追查的入口。

@@ -9,23 +9,39 @@ import "./styles/editorial.css";
 import "./styles/transitions.css";
 
 const brand = `${siteName.zh} · ${siteName.en}`;
-const titleZh = brand;
-const titleEn = brand;
+interface Props {
+  title?: { zh: string; en: string };
+  description?: { zh: string; en: string };
+  reading?: boolean;
+}
+const { title, description = portfolio.motto, reading = false } = Astro.props;
+const titleZh = title ? `${title.zh} · ${brand}` : brand;
+const titleEn = title ? `${title.en} · ${brand}` : brand;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL("/lab/v4/scenes/spring-hero.webp", Astro.site);
 ---
 <!doctype html>
 <html lang="zh-CN" data-v4-page>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={portfolio.motto.zh} {...text(portfolio.motto.zh, portfolio.motto.en)} />
+    <meta name="description" content={description.zh} {...text(description.zh, description.en)} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title {...text(titleZh, titleEn)}>{titleZh}</title>
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="application/rss+xml" title={brand} href="/rss.xml" />
+    <meta property="og:title" content={titleZh} {...text(titleZh, titleEn)} />
+    <meta property="og:description" content={description.zh} {...text(description.zh, description.en)} />
+    <meta property="og:image" content={image} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={title && reading ? "article" : "website"} />
+    <meta name="twitter:card" content="summary_large_image" />
     <ClientRouter />
   </head>
   <body>
     <a class="v4-skip" href="#main-content" {...text("跳转到正文", "Skip to content")}>跳转到正文</a>
     <slot />
-    <canvas id="v4-season-particles" aria-hidden="true"></canvas>
+    {!reading && <canvas id="v4-season-particles" aria-hidden="true"></canvas>}
     <div id="v4-grain" aria-hidden="true"></div>
     <div id="v4-cursor" aria-hidden="true">
       <svg class="v4-cursor-tip" viewBox="0 0 28 28" fill="none">

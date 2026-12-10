@@ -7,24 +7,25 @@ import { localized, painted, text } from "./localize";
 const { github, email } = portfolio.contact;
 const title = { zh: "与我联系", en: "Get in Touch" };
 ---
-<footer id="season-winter" class="v4-colophon" aria-labelledby="v4-contact-title" data-v4-season="winter" data-v4-theme-surface="ink" data-parallax-scope>
-  <span id="contact" class="v4-season-alias" aria-hidden="true"></span>
+<footer id="season-winter" class="v4-colophon" aria-labelledby="contact" data-v4-season="winter" data-v4-theme-surface="ink" data-parallax-scope>
   <div class="v4-pace v4-pace--winter" data-v4-pace>
     <SeasonScene scene="winter-otaru" />
   </div>
   <div class="v4-wrap">
     <div class="v4-heading-paint" data-depth="0" data-v4-painter="heading" {...painted(title)}>
-      <h2 id="v4-contact-title" class="v4-heading-text" {...localized(title)}>{title.zh}</h2>
+      <h2 id="contact" class="v4-heading-text" {...localized(title)}>{title.zh}</h2>
       <canvas aria-hidden="true"></canvas>
     </div>
     <div id="cv" class="v4-colophon-cv">
-      <h3 id="v4-cv-title" {...text("简历", "CV")}>简历</h3>
+      <h3 id="v4-cv-title" {...text("自述", "About")}>自述</h3>
       <p><strong {...localized(portfolio.name)}>{portfolio.name.zh}</strong> · <span {...localized(portfolio.role)}>{portfolio.role.zh}</span></p>
+      <p {...text("我从互联网金融走到国际商务，关注跨境支付、订单履约和日本电商。我用 SQL、Python 和统计检验核对业务直觉，也在这里记录问题怎样随证据而改变。", "My path from internet finance to international business led me to cross-border payments, order fulfillment, and Japanese e-commerce. I use SQL, Python, and statistical tests to check business intuitions, and record how my questions change with the evidence.")}>我从互联网金融走到国际商务，关注跨境支付、订单履约和日本电商。我用 SQL、Python 和统计检验核对业务直觉，也在这里记录问题怎样随证据而改变。</p>
     </div>
     <div class="v4-contact-band">
       <ul>
         {email && <li><a href={`mailto:${email}`} data-v4-cursor-mode="link">{email}</a></li>}
-        {github && <li><a href={`https://github.com/${github}`} data-v4-cursor-mode="link">GitHub ↗</a></li>}
+        {github && <li><a href={`https://github.com/${github}`} target="_blank" rel="noopener noreferrer" data-v4-cursor-mode="link">GitHub ↗</a></li>}
+        <li><a href="/rss.xml">RSS ↗</a></li>
       </ul>
     </div>
     <p class="v4-ukiyoe-credit" {...text("浮世绘调色参考：北斋、广重、春信（AIC · CC0）", "Ukiyo-e palette references: Hokusai, Hiroshige, and Harunobu (AIC · CC0)")}>浮世绘调色参考：北斋、广重、春信（AIC · CC0）</p>

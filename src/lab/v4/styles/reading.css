@@ -1,0 +1,49 @@
+.v4-reading {
+  max-width: 78rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 8vw, 7rem) clamp(1.25rem, 6vw, 5rem);
+}
+.v4-reading-head, .v4-reading-copy { max-width: 44rem; min-width: 0; }
+.v4-reading-head time { display: block; margin-top: 1.75rem; color: var(--v4-muted); }
+.v4-reading h1 {
+  margin-block: 0.75rem 1rem;
+  font: 400 clamp(2.25rem, 5vw, 4.75rem)/1.14 "Instrument Serif", var(--v4-font-serif-zh);
+}
+.v4-reading a { text-underline-offset: 0.23em; }
+.v4-reading-head > p { color: var(--v4-muted); }
+.v4-reading-grid { display: grid; gap: clamp(1.5rem, 5vw, 5rem); margin-top: 2.5rem; }
+.v4-reading-copy { line-height: 1.85; overflow-wrap: anywhere; }
+.v4-reading-copy :is(p, pre, ul, figure, blockquote) { margin-block: 1em; }
+.v4-reading-copy h2 { margin-top: 2rem; font-size: 1.5rem; }
+.v4-reading-copy pre {
+  overflow: auto;
+  padding: 1rem;
+  background: #e9dfcc !important;
+}
+.v4-reading-copy blockquote {
+  margin-inline: 0;
+  padding: 0.25rem 1rem;
+  border-inline-start: 2px solid var(--v4-vermilion-ink);
+  background: #e9dfcc55;
+}
+.v4-reading-copy figure { margin-inline: 0; padding: 1rem; border: 1px solid #887452; }
+.v4-reading-copy figcaption { font-size: 0.85rem; color: var(--v4-muted); }
+.v4-reading-toc { border-inline-start: 1px solid #887452; padding-inline-start: 1rem; }
+.v4-reading-toc ul { list-style: none; padding: 0; margin-block: 0.5rem 0; }
+.v4-reading-english { display: none; margin-top: 1rem; }
+html[lang="en"] .v4-reading-english { display: block; }
+.v4-reading-archive { list-style: none; padding: 0; }
+.v4-reading-archive li { padding-block: 1rem; border-bottom: 1px solid #88745255; }
+.v4-reading-related { border-top: 1px solid #88745255; margin-top: 2rem; padding-top: 1rem; }
+@media (min-width: 1024px) {
+  .v4-reading-grid:has(.v4-reading-toc) { grid-template-columns: minmax(0, 44rem) minmax(10rem, 1fr); }
+  .v4-reading-toc { grid-column: 2; grid-row: 1; align-self: start; position: sticky; top: 6rem; }
+  .v4-reading-copy { grid-column: 1; grid-row: 1; }
+}
+.v4-installment-chart ul { list-style: none; padding: 0; }
+.v4-installment-chart li { margin-block: 0.65rem; }
+.v4-installment-chart li span {
+  display: block;
+  height: 0.45rem;
+  background: var(--v4-vermilion-ink);
+}

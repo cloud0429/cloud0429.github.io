@@ -1,0 +1,16 @@
+---
+import { getCollection } from "astro:content";
+import ReadingRoom from "../../lab/v4/components/ReadingRoom.astro";
+import { localized } from "../../lab/v4/components/localize";
+const notes = await getCollection("notes", ({ data }) => data.status === "published");
+notes.sort((a, b) => (b.data.date ?? "").localeCompare(a.data.date ?? "") || a.data.order - b.data.order);
+---
+<ReadingRoom title={{ zh: "知行录", en: "Field Notes" }} back="/">
+  <ol class="v4-reading-archive">
+    {notes.map(({ id, data }) => <li>
+      {data.date && <time datetime={data.date}>{data.date}</time>}
+      <h2><a href={`/notes/${id}/`} {...localized(data.title)}>{data.title.zh}</a></h2>
+      <p {...localized(data.summary)}>{data.summary.zh}</p>
+    </li>)}
+  </ol>
+</ReadingRoom>

@@ -1,24 +1,23 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import SeasonScene from "./SeasonScene.astro";
-import UpcomingStatus from "./UpcomingStatus.astro";
+import GrowthStatus from "./GrowthStatus.astro";
 import { label, localized, text } from "./localize";
 
 interface Props { projects: CollectionEntry<"ibProjects">[] }
 const { projects } = Astro.props;
 ---
-<section id="season-autumn" class="v4-chapter v4-projects" aria-labelledby="v4-chapter-02" data-v4-season="autumn" data-v4-theme-surface="paper" data-parallax-scope>
-  <span id="projects" class="v4-season-alias" aria-hidden="true"></span>
+<section id="season-autumn" class="v4-chapter v4-projects" aria-labelledby="projects" data-v4-season="autumn" data-v4-theme-surface="paper" data-parallax-scope>
   <div class="v4-pace v4-pace--autumn" data-v4-pace>
     <SeasonScene scene="autumn-tsutenkyo" />
   </div>
   <div data-v4-chapter-rule data-depth="0.1" aria-hidden="true"></div>
   <div class="v4-wrap v4-projects-head">
-    <h2 id="v4-chapter-02" class="v4-season-title" {...text("项目", "Projects")}>项目</h2>
+    <h2 id="projects" class="v4-season-title" {...text("项目", "Projects")}>项目</h2>
   </div>
   <div class="v4-gallery-scroll" data-v4-gallery-scroll data-v4-cursor-mode="drag" data-v4-cursor-label="DRAG" role="region" {...label("项目展厅", "Project gallery")}>
     <div class="v4-gallery-track">
-      {projects.map(({ data }, index) => (
+      {projects.map(({ id, data }, index) => (
         <article class="v4-gallery-panel v4-exhibit" data-v4-status={data.status} data-parallax-scope>
           <div
             class="v4-exhibit-art"
@@ -34,9 +33,9 @@ const { projects } = Astro.props;
           <div class="v4-exhibit-copy">
             <div class="v4-exhibit-meta v4-meta">
               <span class="v4-tag v4-exhibit-badge">{String(index + 1).padStart(2, "0")}</span>
-              {data.status === "upcoming" && <UpcomingStatus eta={data.eta} />}
+              <GrowthStatus stage={data.stage} />
             </div>
-            <h3 data-v4-split="lines" {...localized(data.title)}>{data.title.zh}</h3>
+            <h3><a href={`/projects/${id}/`} {...localized(data.title)}>{data.title.zh}</a></h3>
             <p {...localized(data.summary)}>{data.summary.zh}</p>
             <div class="v4-exhibit-footer">
               <ul {...label("项目标签", "Project topics")}>
@@ -47,5 +46,8 @@ const { projects } = Astro.props;
         </article>
       ))}
     </div>
+  </div>
+  <div class="v4-wrap">
+    <a class="v4-archive-link" href="/projects/" {...text(`翻阅全部研究课题（共 ${projects.length} 项）→`, `Browse all projects (${projects.length}) →`)}>翻阅全部研究课题（共 {projects.length} 项）→</a>
   </div>
 </section>

@@ -1,10 +1,9 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import UpcomingStatus from "./UpcomingStatus.astro";
 import { localized, text } from "./localize";
 
-interface Props { notes: CollectionEntry<"notes">[] }
-const { notes } = Astro.props;
+interface Props { notes: CollectionEntry<"notes">[]; total: number }
+const { notes, total } = Astro.props;
 
 const fallback = "/lab/v4/scenes/summer-kiyomizu.webp";
 const layers = [
@@ -36,14 +35,15 @@ const layers = [
       </figure>
     </div>
     <div class="v4-bio-copy v4-notes-list" data-depth="0">
-      {notes.map(({ data }) => (
+      {notes.map(({ id, data }) => (
         <article data-v4-status={data.status}>
           {data.date && <time datetime={data.date} class="v4-meta v4-accent">{data.date}</time>}
-          {data.status === "upcoming" && <UpcomingStatus eta={data.eta} />}
           <h3 {...localized(data.title)}>{data.title.zh}</h3>
           <p {...localized(data.summary)}>{data.summary.zh}</p>
+          <a href={`/notes/${id}/`} {...text("阅读全文 →", "Read the note →")}>阅读全文 →</a>
         </article>
       ))}
+      <a class="v4-archive-link" href="/notes/" {...text(`翻阅全部知行录（共 ${total} 篇）→`, `Browse all field notes (${total}) →`)}>翻阅全部知行录（共 {total} 篇）→</a>
     </div>
   </div>
 </section>

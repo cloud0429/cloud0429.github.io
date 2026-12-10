@@ -2,6 +2,7 @@
 import { siteName } from "../../../data/profile";
 import { label, text } from "./localize";
 
+const home = Astro.url.pathname === "/" ? "" : "/";
 const nav = [
   ["#notes", "知行录", "Field Notes"],
   ["#projects", "项目", "Projects"],
@@ -11,11 +12,11 @@ const nav = [
 <header class="v4-masthead" data-v4-theme-surface="paper">
   <div class="v4-wrap v4-masthead-inner">
     <div class="v4-brand">
-      <a href="#season-spring" aria-current="page" data-v4-cursor-mode="link"><span lang="zh-CN">{siteName.zh}</span> <span class="v4-micro" lang="ja-Latn">{siteName.en}</span></a>
+      <a href={home || "#season-spring"} data-v4-cursor-mode="link"><span lang="zh-CN">{siteName.zh}</span> <span class="v4-micro" lang="ja-Latn">{siteName.en}</span></a>
     </div>
-    <nav {...label("主导航", "Main navigation")}>
+    <nav class="v4-desktop-nav" {...label("主导航", "Main navigation")}>
       {nav.map(([href, zh, en]) => (
-        <a href={href} data-v4-cursor-mode="link" {...text(zh, en)}>{zh}</a>
+        <a href={home + href} data-v4-cursor-mode="link" {...text(zh, en)}>{zh}</a>
       ))}
     </nav>
     <div class="v4-masthead-tools">
@@ -24,6 +25,28 @@ const nav = [
         <span aria-hidden="true">/</span>
         <button type="button" lang="en" aria-label="English" aria-pressed="false" data-v4-language="en" data-v4-cursor-mode="link">EN</button>
       </div>
+      <details class="v4-mobile-nav">
+        <summary {...text("目录", "Menu")}>目录</summary>
+        <nav {...label("主导航", "Main navigation")}>
+          {nav.map(([href, zh, en]) => <a href={home + href} {...text(zh, en)}>{zh}</a>)}
+        </nav>
+      </details>
     </div>
   </div>
 </header>
+
+<script>
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+    const menu = document.querySelector<HTMLDetailsElement>(".v4-mobile-nav[open]");
+    if (menu && (!menu.contains(event.target) || event.target.closest("a"))) menu.open = false;
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const menu = document.querySelector<HTMLDetailsElement>(".v4-mobile-nav[open]");
+    if (!menu) return;
+    menu.open = false;
+    menu.querySelector("summary")?.focus();
+  });
+</script>

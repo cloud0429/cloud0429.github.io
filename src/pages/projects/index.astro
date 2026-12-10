@@ -1,0 +1,17 @@
+---
+import { getCollection } from "astro:content";
+import GrowthStatus from "../../lab/v4/components/GrowthStatus.astro";
+import ReadingRoom from "../../lab/v4/components/ReadingRoom.astro";
+import { localized } from "../../lab/v4/components/localize";
+const projects = await getCollection("ibProjects");
+projects.sort((a, b) => a.data.order - b.data.order);
+---
+<ReadingRoom title={{ zh: "研究课题", en: "Research Projects" }} back="/#projects">
+  <ol class="v4-reading-archive">
+    {projects.map(({ id, data }) => <li>
+      <GrowthStatus stage={data.stage} />
+      <h2><a href={`/projects/${id}/`} {...localized(data.title)}>{data.title.zh}</a></h2>
+      <p {...localized(data.summary)}>{data.summary.zh}</p>
+    </li>)}
+  </ol>
+</ReadingRoom>

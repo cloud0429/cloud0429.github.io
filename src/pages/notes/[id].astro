@@ -1,0 +1,19 @@
+---
+import { getCollection, render } from "astro:content";
+import ReadingRoom from "../../lab/v4/components/ReadingRoom.astro";
+import { localized, text } from "../../lab/v4/components/localize";
+export async function getStaticPaths() {
+  return (await getCollection("notes", ({ data }) => data.status === "published"))
+    .map((note) => ({ params: { id: note.id }, props: { note } }));
+}
+const { note } = Astro.props;
+const { Content, headings } = await render(note);
+const projects = await getCollection("ibProjects", ({ id }) => note.data.related.includes(id));
+---
+<ReadingRoom {...note.data} headings={headings}>
+  <article lang="zh-CN"><Content /></article>
+  {projects.length > 0 && <aside class="v4-reading-related">
+    <h2 {...text("关联研究课题", "Related projects")}>关联研究课题</h2>
+    <ul>{projects.map(({ id, data }) => <li><a href={`/projects/${id}/`} {...localized(data.title)}>{data.title.zh}</a></li>)}</ul>
+  </aside>}
+</ReadingRoom>

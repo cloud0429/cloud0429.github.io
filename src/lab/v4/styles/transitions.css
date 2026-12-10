@@ -9,9 +9,8 @@
   --v4-night-deep: color-mix(in srgb, var(--wa-ai) 72%, #0b1422);
 }
 
-/* 春：去掉首屏底部的赭色分隔线，「知行录 ↓」横带与油画同底。 */
+/* 春：封面沿用页面纸色。 */
 .v4-hero { background: none; }
-.v4-cover-copy { background: transparent; }
 
 /* 夏：去掉章节顶部的墨线分隔。 */
 .v4-chapter { background: none; }

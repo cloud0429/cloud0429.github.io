@@ -1,0 +1,44 @@
+---
+import Layout from "../Layout.astro";
+import Masthead from "./Masthead.astro";
+import { localized, text } from "./localize";
+import type { Bilingual } from "../../../data/profile";
+import "../styles/reading.css";
+
+interface Props {
+  title: Bilingual;
+  summary?: Bilingual;
+  date?: string;
+  takeaways?: string[];
+  headings?: { slug: string; text: string; depth: number }[];
+  back?: string;
+}
+const { title, summary, date, takeaways = [], headings = [], back = "/notes/" } = Astro.props;
+const sections = headings.filter(({ depth }) => depth === 2);
+---
+<Layout title={title} description={summary} reading>
+  <Masthead />
+  <main id="main-content" class="v4-reading" tabindex="-1">
+    <header class="v4-reading-head">
+      <a href={back} {...(back === "/notes/" ? text("← 知行录", "← Field Notes") : text("← 四季画卷", "← Home"))}>{back === "/notes/" ? "← 知行录" : "← 四季画卷"}</a>
+      {date && <time datetime={date}>{date}</time>}
+      <h1 {...localized(title)}>{title.zh}</h1>
+      {summary && <p {...localized(summary)}>{summary.zh}</p>}
+      {takeaways.length > 0 && (
+        <aside class="v4-reading-english" lang="en">
+          <p>Note written in Chinese · English takeaways</p>
+          <ul>{takeaways.map((item) => <li>{item}</li>)}</ul>
+        </aside>
+      )}
+    </header>
+    <div class="v4-reading-grid">
+      {sections.length > 1 && (
+        <nav class="v4-reading-toc" aria-label="目录 / Contents">
+          <p {...text("目录", "Contents")}>目录</p>
+          <ul>{sections.map((heading) => <li><a href={`#${heading.slug}`} lang="zh-CN">{heading.text}</a></li>)}</ul>
+        </nav>
+      )}
+      <div class="v4-reading-copy"><slot /></div>
+    </div>
+  </main>
+</Layout>

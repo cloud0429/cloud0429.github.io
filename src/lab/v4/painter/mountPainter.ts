@@ -718,6 +718,7 @@ export function mountPainters(options: MountPainterOptions): PainterController {
   };
 
   const mountContainer = (container: HTMLElement) => {
+    if (container.closest(".v4-colophon") && container.dataset.v4Painter === "heading" && document.documentElement.lang === "en") return;
     const role = container.dataset.v4Painter || "abstract";
     const sceneId = container.dataset.v4Scene;
     const vignetteId = container.dataset.v4Vignette;
@@ -932,8 +933,17 @@ export function mountPainters(options: MountPainterOptions): PainterController {
     });
   };
 
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting || destroyed) continue;
+      observer.unobserve(entry.target);
+      mountContainer(entry.target as HTMLElement);
+    }
+  }, { rootMargin: "80% 0px" });
+  cleanups.push(() => observer.disconnect());
   for (const container of containers) {
-    mountContainer(container);
+    if (container.closest("#season-spring")) mountContainer(container);
+    else if (container.getClientRects().length) observer.observe(container);
   }
 
   return {

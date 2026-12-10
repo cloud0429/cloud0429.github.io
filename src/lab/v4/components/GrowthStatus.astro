@@ -1,0 +1,11 @@
+---
+import { localized } from "./localize";
+interface Props { stage: "seed" | "growing" | "evergreen" }
+const labels = {
+  seed: { zh: "萌芽", en: "Seed" },
+  growing: { zh: "耕耘", en: "Growing" },
+  evergreen: { zh: "结集", en: "Evergreen" },
+};
+const label = labels[Astro.props.stage];
+---
+<span class="v4-growth" {...localized(label)}>{label.zh}</span>

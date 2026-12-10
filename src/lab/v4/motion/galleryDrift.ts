@@ -68,8 +68,10 @@ export function initGalleryDrift(options: { reduced: boolean }): MotionHandle {
   // 拖拽浏览
   let dragging = false, startX = 0, startLeft = 0, moved = false;
   const onDown = (e: PointerEvent) => {
-    if (e.button !== 0 || (e.target as HTMLElement).closest("a")) return;
-    dragging = true; moved = false; startX = e.clientX; startLeft = scroller.scrollLeft;
+    if (e.button !== 0) return;
+    moved = false;
+    if (e.target instanceof Element && e.target.closest("a")) return;
+    dragging = true; startX = e.clientX; startLeft = scroller.scrollLeft;
     scroller.classList.add("is-dragging");
   };
   const onMove = (e: PointerEvent) => {

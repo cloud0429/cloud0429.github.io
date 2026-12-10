@@ -83,7 +83,10 @@ export function initSmoothScroll(options: SmoothScrollOptions): SmoothScrollCont
       return;
     }
 
-    const dest = document.querySelector<HTMLElement>(href);
+    const id = anchor.hash.slice(1);
+    let fragment = id;
+    try { fragment = decodeURIComponent(id); } catch { /* Keep a literal malformed fragment. */ }
+    const dest = document.getElementById(fragment);
     if (dest) {
       e.preventDefault();
       lenis.resize();
@@ -93,7 +96,7 @@ export function initSmoothScroll(options: SmoothScrollOptions): SmoothScrollCont
         const destY = Math.max(0, Math.round(pinTrigger.start - scrollMarginTop));
         lenis.scrollTo(destY, { duration: 1.15, force: true });
       } else {
-        lenis.scrollTo(dest, { duration: 1.15, offset: -scrollMarginTop, force: true });
+        lenis.scrollTo(dest, { duration: 1.15, force: true });
       }
     }
   };
