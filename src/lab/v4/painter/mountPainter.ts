@@ -102,7 +102,7 @@ const DEFAULT_SOURCES: Record<string, { srcs: string[]; focus: [number, number] 
 };
 
 const HERO_DRAFT_PROGRESS = 0.30;
-const HERO_DRAFT_DURATION_MS = 940;
+const HERO_DRAFT_DURATION_MS = 1600;
 
 interface NetworkInfoLike {
   saveData?: boolean;

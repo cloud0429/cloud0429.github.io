@@ -910,8 +910,8 @@ html[lang="en"] .v4-cover-inscription {
 /* V4.8 pacing: on desktop the season paintings stay on screen while they paint. */
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   .v4-pace--autumn, .v4-pace--winter { position: relative; }
-  .v4-pace--autumn { height: calc(min(100vw * 560 / 1440, 80svh) + 110svh); }
-  .v4-pace--winter { height: calc(100vw * 420 / 1440 + 90svh); }
+  .v4-pace--autumn { height: calc(min(100vw * 560 / 1440, 80svh) + 155svh); }
+  .v4-pace--winter { height: calc(100vw * 420 / 1440 + 130svh); }
   .v4-pace > .v4-scene {
     position: sticky;
     top: max(4.5rem, calc(50svh - 0.5 * var(--v4-pace-scene-h) + 2.25rem));
@@ -919,7 +919,7 @@ html[lang="en"] .v4-cover-inscription {
   .v4-pace--autumn { --v4-pace-scene-h: min(100vw * 560 / 1440, 80svh); }
   .v4-pace--winter { --v4-pace-scene-h: calc(100vw * 420 / 1440); }
 
-  .v4-field-notes .v4-bio-grid { min-height: 150svh; }
+  .v4-field-notes .v4-bio-grid { min-height: 195svh; }
   .v4-field-notes .v4-bio-images {
     position: sticky;
     top: 6rem;
