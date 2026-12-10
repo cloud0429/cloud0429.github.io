@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 720" width="800" height="720">
+  <!-- V4.8 Summer Wind Chime (江戸風鈴): Suspended in upper-middle bamboo grove (25%-40% height)
+       Overhanging bamboo twig on mid layer; translucent glass bell + hanging cord + washi tanzaku
+       isolated on near layer for smooth damped pendulum swing around pivot (392, 152) -->
+
+  <g id="far" data-layer="far">
+    <!-- Intentionally empty so the swaying green bamboo culms behind remain 100% visible! -->
+  </g>
+
+  <g id="mid" data-layer="mid">
+    <!-- Overhanging bamboo branch (竹枝) extending gracefully from the right bamboo grove -->
+    <path data-role="fence-branch" data-flow="branch" fill="#3B5732"
+      d="M 808 66 C 686 84, 560 112, 446 140 C 388 154, 326 168, 256 188 L 262 198 C 330 180, 392 166, 452 152 C 566 124, 690 98, 808 82 Z" />
+    <path data-role="fence-branch" data-flow="branch" fill="#436238"
+      d="M 618 104 C 578 66, 528 38, 470 20 L 466 29 C 522 48, 570 76, 608 112 Z" />
+
+    <!-- Calligraphic lanceolate bamboo leaf sprays framing the branch cleanly -->
+    <path data-role="fence-bamboo-leaf" data-flow="branch" fill="#5A7A4E"
+      d="M 552 60 C 508 76, 468 100, 434 134 C 478 112, 518 88, 560 68 Z" />
+    <path data-role="fence-bamboo-leaf" data-flow="branch" fill="#46663C"
+      d="M 560 62 C 552 100, 554 138, 564 176 C 576 138, 576 100, 568 64 Z" />
+    <path data-role="fence-bamboo-leaf" data-flow="branch" fill="#688B5B"
+      d="M 700 88 C 656 112, 616 144, 586 186 C 630 158, 672 126, 708 96 Z" />
+    <path data-role="fence-bamboo-leaf" data-flow="branch" fill="#4D6E42"
+      d="M 710 92 C 706 136, 714 180, 732 222 C 738 178, 732 134, 718 94 Z" />
+    <path data-role="fence-bamboo-leaf" data-flow="branch" fill="#5E7F52"
+      d="M 280 184 C 228 202, 180 230, 140 270 C 190 242, 240 218, 288 194 Z" />
+    <path data-role="fence-bamboo-leaf" data-flow="branch" fill="#48683E"
+      d="M 290 188 C 268 228, 258 270, 260 316 C 284 274, 296 232, 298 192 Z" />
+  </g>
+
+  <g id="near" data-layer="near">
+    <!-- =========================================================================
+         ISOLATED JAPANESE GLASS WIND CHIME (江戸風鈴 + 短冊)
+         Suspension pivot on bamboo twig: (392, 152)
+         Long slender hanging cord drops cleanly from twig -> glass bell -> tanzaku
+         ========================================================================= -->
+
+    <!-- Slender vermilion hanging silk cord (upper suspension cord + lower clapper cord) -->
+    <path data-role="chime-cord" data-flow="vertical" fill="#9E2A1E"
+      d="M 388 150 L 396 150 L 396 244 L 388 244 Z
+         M 389 354 L 395 354 L 395 404 L 389 404 Z" />
+
+    <!-- Translucent hand-blown Edo glass bell dome (江戸風鈴) in airy summer sky-celadon -->
+    <path data-role="chime-glass" data-flow="radial" fill="#B8E0E8" opacity="0.62"
+      d="M 392 240 C 440 240, 472 270, 472 310 C 472 334, 458 352, 438 360 Q 392 372, 346 360 C 326 352, 312 334, 312 310 C 312 270, 344 240, 392 240 Z" />
+
+    <!-- Traditional vermilion summer goldfish / hibiscus floral motif painted on the glass bell -->
+    <path data-role="chime-motif" data-flow="radial" fill="#E9492A"
+      d="M 406 304 C 428 296, 450 308, 452 328 C 446 346, 424 352, 404 342 C 392 332, 392 312, 406 304 Z
+         M 338 322 C 354 316, 370 324, 372 340 C 364 350, 344 350, 334 340 C 328 332, 330 326, 338 322 Z" />
+
+    <!-- Crisp luminous titanium-white specular glass highlight curve -->
+    <path data-role="chime-highlight" data-flow="branch" fill="#FFFBF0"
+      d="M 336 308 C 332 280, 352 256, 384 252 C 372 266, 358 286, 354 312 Z" />
+
+    <!-- Glass clapper bead (舌) at the bell mouth -->
+    <path data-role="chime-clapper" data-flow="radial" fill="#E6F4F6"
+      d="M 392 344 C 402 344, 410 352, 410 360 C 410 368, 402 376, 392 376 C 382 376, 374 368, 374 360 C 374 352, 382 344, 392 344 Z" />
+
+    <!-- Washi paper slip (短冊 tanzaku) hanging delicately below the glass bell -->
+    <path data-role="chime-tanzaku" data-flow="vertical" fill="#FFFBF0"
+      d="M 358 400 L 426 400 L 430 612 L 354 612 Z" />
+    <!-- Delicate vermilion wash accent bands on top & bottom edge of the tanzaku -->
+    <path data-role="chime-tanzaku-accent" data-flow="horizontal" fill="#E9492A"
+      d="M 358 400 L 426 400 L 426 424 L 358 424 Z
+         M 355 582 L 429 582 L 430 612 L 354 612 Z" />
+  </g>
+
+  <g id="outline" fill="none" stroke="#16110E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Mid layer: Overhanging bamboo twig & calligraphic leaf midribs -->
+    <path data-layer="mid" data-weight="0.90" data-ink="bark"
+      d="M 796 74 C 682 92, 562 120, 448 146 C 390 160, 330 174, 264 192
+         M 612 108 C 572 72, 524 44, 470 26" />
+    <path data-layer="mid" data-weight="0.64" data-ink="bark"
+      d="M 554 64 C 512 80, 474 104, 440 132 M 702 92 C 660 116, 622 148, 592 184 M 282 188 C 234 206, 188 234, 148 268" />
+
+    <!-- Near layer: Delicate hanging cord, Edo glass bell contour & washi tanzaku edges -->
+    <path data-layer="near" data-weight="0.72" data-ink="bark"
+      d="M 392 152 L 392 240 M 392 360 L 392 400" />
+    <path data-layer="near" data-weight="0.82" data-ink="indigo"
+      d="M 392 240 C 440 240, 472 270, 472 310 C 472 334, 458 352, 438 360 Q 392 372, 346 360 C 326 352, 312 334, 312 310 C 312 270, 344 240, 392 240" />
+    <path data-layer="near" data-weight="0.74" data-ink="bark"
+      d="M 358 400 L 426 400 L 430 612 L 354 612 Z" />
+    <!-- Subtle poetic calligraphic vertical brush stroke inside the tanzaku paper slip -->
+    <path data-layer="near" data-weight="0.62" data-ink="sumi"
+      d="M 392 446 C 396 468, 388 492, 393 514 C 397 532, 389 550, 392 566" />
+  </g>
+</svg>

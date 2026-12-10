@@ -1,0 +1,23 @@
+---
+import type { Bilingual } from "../../../data/profile";
+import { localized, painted } from "./localize";
+
+interface Props { number: string; title: Bilingual; subtitle?: Bilingual }
+const { number, title, subtitle } = Astro.props;
+---
+<div class="v4-chapter-heading">
+  <div data-depth="-0.2" data-v4-painter="heading" data-v4-painter-text={number} aria-hidden="true">
+    <span class="v4-chapter-number v4-heading-text">{number}</span>
+    <canvas></canvas>
+  </div>
+  <div data-depth="0">
+    <div class="v4-heading-paint" data-v4-painter="heading" {...painted(title)}>
+      <h2 id={`v4-chapter-${number}`} class="v4-heading-text" {...localized(title)}>{title.zh}</h2>
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    {subtitle && <p class="v4-subtitle" {...localized(subtitle)}>{subtitle.zh}</p>}
+  </div>
+  <div class="v4-chapter-aside v4-meta">
+    <slot />
+  </div>
+</div>

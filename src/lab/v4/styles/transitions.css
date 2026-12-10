@@ -1,0 +1,54 @@
+/* V4.8 色彩衔接：整页是一卷连续的画轴，季节之间用长渐变过渡，不再直线硬切。
+   春（纸 + 淡樱）→ 夏（纸）→ 秋（纸渐暖成杏色）→ 黄昏（玫瑰灰 → 暮紫）→ 冬夜（藍 --wa-ai）。 */
+
+:root {
+  --v4-autumn-warm: color-mix(in srgb, #e9a15a 12%, var(--v4-paper));
+  --v4-dusk-rose: #d9b3a4;
+  --v4-dusk-violet: #6b6585;
+  --v4-night: var(--wa-ai);
+  --v4-night-deep: color-mix(in srgb, var(--wa-ai) 72%, #0b1422);
+}
+
+/* 春：去掉首屏底部的赭色分隔线，「知行录 ↓」横带与油画同底。 */
+.v4-hero { background: none; }
+.v4-cover-copy { background: transparent; }
+
+/* 夏：去掉章节顶部的墨线分隔。 */
+.v4-chapter { background: none; }
+
+/* 秋：从纸色缓缓暖起来；结尾进入黄昏，一路沉到冬夜的藍。 */
+.v4-projects {
+  --v4-pigment: linear-gradient(
+    to bottom,
+    var(--v4-paper) 0,
+    var(--v4-autumn-warm) min(40svh, 22rem),
+    var(--v4-autumn-warm) calc(100% - 70svh),
+    var(--v4-dusk-rose) calc(100% - 42svh),
+    var(--v4-dusk-violet) calc(100% - 16svh),
+    var(--v4-night) 100%
+  );
+  padding-bottom: calc(clamp(5rem, 11vw, 10rem) + 55svh);
+}
+.v4-projects > [data-v4-chapter-rule] { display: none; }
+
+/* 冬：去掉顶部刷痕边，直接接上黄昏渐变的末端；页脚条用更深的夜藍，不再用褐色。 */
+.v4-projects::before, .v4-colophon::before { mask: none; }
+.v4-colophon-bar { background: var(--v4-night-deep); }
+
+@media (max-width: 1023px), (prefers-reduced-motion: reduce) {
+  .v4-projects { padding-bottom: calc(clamp(3rem, 8vw, 6rem) + 30svh); }
+}
+
+/* 同一张纸：去掉各区块各自叠加的底色，统一用 body 的纸色 + 亚麻纹理。 */
+.v4-bio, .v4-field-notes { background-color: transparent; }
+.v4-hero-paint {
+  background: radial-gradient(ellipse at 67% 0%, color-mix(in srgb, var(--wa-sakura) 22%, transparent), transparent 72%);
+}
+
+/* 竹林竖条顶端渐显，不再齐刷刷开始。 */
+#season-summer > .v4-scene--summer-stack {
+  mask: linear-gradient(transparent, #000 14rem, #000 calc(100% - 3rem), transparent) center / 100% 100% no-repeat;
+}
+
+/* 秋季渐变底也铺上同样的亚麻纹理，与上方纸面无缝相接。 */
+.v4-projects::before { background: var(--v4-linen) repeat, var(--v4-pigment); }

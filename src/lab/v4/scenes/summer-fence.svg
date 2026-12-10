@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460">
+  <!-- V4.8 Summer Bamboo Fence: Kyoto Kenninji-gaki split-bamboo temple fence grounding the bamboo grove bottom -->
+
+  <g id="far" data-layer="far">
+    <!-- Subtle warm-sage morning garden mist behind the fence -->
+    <path data-role="fence-mist-ground" data-flow="horizontal" fill="#E8E4D4" opacity="0.72"
+      d="M 0 66 Q 220 46, 440 62 Q 640 76, 800 54 L 800 460 L 0 460 Z" />
+
+    <!-- Soft mossy Kyoto garden earth shadow grounding the fence base -->
+    <path data-role="fence-moss-shadow" data-flow="horizontal" fill="#5D7450" opacity="0.74"
+      d="M 0 382 Q 210 362, 430 378 Q 630 392, 800 370 L 800 460 L 0 460 Z" />
+  </g>
+
+  <g id="mid" data-layer="mid">
+    <!-- Alternating vertical split-bamboo slats (立子) in warm aged-golden & fresh celadon bamboo -->
+    <path data-role="fence-slat-warm" data-flow="vertical" fill="#C4AE72"
+      d="M 4 74 L 54 74 L 54 422 L 4 422 Z
+         M 108 74 L 160 74 L 160 422 L 108 422 Z
+         M 214 74 L 268 74 L 268 422 L 214 422 Z
+         M 322 74 L 376 74 L 376 422 L 322 422 Z
+         M 430 74 L 484 74 L 484 422 L 430 422 Z
+         M 538 74 L 592 74 L 592 422 L 538 422 Z
+         M 646 74 L 700 74 L 700 422 L 646 422 Z
+         M 750 74 L 798 74 L 798 422 L 750 422 Z" />
+    <path data-role="fence-slat-sage" data-flow="vertical" fill="#9AA474"
+      d="M 54 74 L 108 74 L 108 422 L 54 422 Z
+         M 160 74 L 214 74 L 214 422 L 160 422 Z
+         M 268 74 L 322 74 L 322 422 L 268 422 Z
+         M 376 74 L 430 74 L 430 422 L 376 422 Z
+         M 484 74 L 538 74 L 538 422 L 484 422 Z
+         M 592 74 L 646 74 L 646 422 L 592 422 Z
+         M 700 74 L 750 74 L 750 422 L 700 422 Z" />
+
+    <!-- Sturdy vertical bamboo end/mid support posts -->
+    <path data-role="fence-post" data-flow="vertical" fill="#7D8656"
+      d="M 88 70 L 122 70 L 122 428 L 88 428 Z
+         M 384 70 L 418 70 L 418 428 L 384 428 Z
+         M 682 70 L 716 70 L 716 428 L 682 428 Z" />
+
+    <!-- Thick rounded horizontal bamboo coping cap pole (笠木) topping the Kenninji-gaki -->
+    <path data-role="fence-rail" data-flow="horizontal" fill="#BFA96B"
+      d="M -6 50 Q 400 44, 806 50 L 806 84 Q 400 78, -6 84 Z" />
+
+    <!-- Three horizontal half-round bamboo cross-rails (押縁 oshibuchi) -->
+    <path data-role="fence-rail" data-flow="horizontal" fill="#B69F62"
+      d="M -4 146 Q 400 142, 804 146 L 804 168 Q 400 164, -4 168 Z" />
+    <path data-role="fence-rail" data-flow="horizontal" fill="#AA9358"
+      d="M -4 260 Q 400 256, 804 260 L 804 282 Q 400 278, -4 282 Z" />
+    <path data-role="fence-rail" data-flow="horizontal" fill="#9E8850"
+      d="M -4 372 Q 400 368, 804 372 L 804 394 Q 400 390, -4 394 Z" />
+
+    <!-- Iconic black hemp-palm twine (棕櫚縄 shuro-nawa) decorative X-knots binding rails to posts -->
+    <path data-role="fence-knot" data-flow="radial" fill="#1E1916"
+      d="M 88 48 L 122 48 L 122 84 L 88 84 Z
+         M 384 46 L 418 46 L 418 82 L 384 82 Z
+         M 682 48 L 716 48 L 716 84 L 682 84 Z
+         M 88 142 L 122 142 L 122 172 L 88 172 Z
+         M 384 140 L 418 140 L 418 170 L 384 170 Z
+         M 682 142 L 716 142 L 716 172 L 682 172 Z
+         M 88 256 L 122 256 L 122 286 L 88 286 Z
+         M 384 254 L 418 254 L 418 284 L 384 284 Z
+         M 682 256 L 716 256 L 716 286 L 682 286 Z
+         M 88 368 L 122 368 L 122 398 L 88 398 Z
+         M 384 366 L 418 366 L 418 396 L 384 396 Z
+         M 682 368 L 716 368 L 716 398 L 682 398 Z" />
+  </g>
+
+  <g id="near" data-layer="near">
+    <!-- Foreground mossy Kyoto temple garden stones & moss cushions along the foot of the fence -->
+    <path data-role="fence-moss-stone" data-flow="horizontal" fill="#5A724B"
+      d="M 18 406 C 68 378, 168 376, 224 408 C 236 434, 174 452, 108 450 C 44 448, 6 428, 18 406 Z
+         M 488 408 C 542 382, 646 380, 706 410 C 716 436, 650 452, 582 450 C 516 448, 476 430, 488 408 Z" />
+    <path data-role="fence-moss-stone" data-flow="horizontal" fill="#6F865E"
+      d="M 272 422 C 314 402, 392 400, 438 424 C 442 444, 386 456, 334 454 C 286 452, 260 438, 272 422 Z" />
+  </g>
+
+  <g id="outline" fill="none" stroke="#16110E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Kenninji-gaki split-bamboo vertical slat joints & coping/cross-rail outlines -->
+    <path data-layer="mid" data-weight="1.05" data-ink="bark"
+      d="M 4 52 Q 400 46, 796 52 M 4 82 Q 400 76, 796 82
+         M 4 148 Q 400 144, 796 148 M 4 166 Q 400 162, 796 166
+         M 4 262 Q 400 258, 796 262 M 4 280 Q 400 276, 796 280
+         M 4 374 Q 400 370, 796 374 M 4 392 Q 400 388, 796 392" />
+    <path data-layer="mid" data-weight="0.62" data-ink="bark"
+      d="M 54 84 L 54 412 M 160 84 L 160 412 M 214 84 L 214 412 M 268 84 L 268 412
+         M 322 84 L 322 412 M 484 84 L 484 412 M 538 84 L 538 412 M 592 84 L 592 412
+         M 646 84 L 646 412 M 750 84 L 750 412" />
+    <path data-layer="mid" data-weight="1.12" data-ink="sumi"
+      d="M 90 144 L 120 170 M 120 144 L 90 170
+         M 386 142 L 416 168 M 416 142 L 386 168
+         M 684 144 L 714 170 M 714 144 L 684 170
+         M 90 258 L 120 284 M 120 258 L 90 284
+         M 386 256 L 416 282 M 416 256 L 386 282
+         M 684 258 L 714 284 M 714 258 L 684 284
+         M 90 370 L 120 396 M 120 370 L 90 396
+         M 386 368 L 416 394 M 416 368 L 386 394
+         M 684 370 L 714 396 M 714 370 L 684 396" />
+  </g>
+</svg>

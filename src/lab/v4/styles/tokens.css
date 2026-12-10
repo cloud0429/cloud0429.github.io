@@ -1,0 +1,72 @@
+:root {
+  color-scheme: light;
+  --v4-linen: url("/lab/v4/brush/canvas-linen-tile.png");
+  --v4-dark-linen: url("/lab/v4/brush/canvas-linen-dark-tile.png");
+  --v4-mask: url("/lab/v4/brush/mask-block-edge.png");
+  --v4-divider-ink: url("/lab/v4/brush/divider-ink.png");
+  --v4-divider-ivory: url("/lab/v4/brush/divider-ivory.png");
+  --v4-divider-ochre: url("/lab/v4/brush/divider-ochre.png");
+  --v4-divider-vermilion: url("/lab/v4/brush/divider-vermilion.png");
+  --v4-divider-vertical-ochre: url("/lab/v4/brush/divider-vertical-ochre.png");
+  --v4-underline: url("/lab/v4/brush/underline-vermilion.png");
+  --v4-dab-ivory: url("/lab/v4/brush/dab-ivory.png");
+  --v4-dab-ochre: url("/lab/v4/brush/dab-ochre.png");
+  --v4-dab-prussian: url("/lab/v4/brush/dab-prussian.png");
+  --v4-dab-vermilion: url("/lab/v4/brush/dab-vermilion.png");
+  --v4-charcoal-pigment:
+    linear-gradient(118deg, rgb(94 63 46 / 18%), rgb(22 17 14 / 38%) 72%),
+    var(--v4-dark-linen) center / 256px, var(--v4-ink);
+  --v4-vermilion-pigment:
+    radial-gradient(ellipse 68% 58% at 22% 28%, rgb(252 110 66 / 34%), transparent 70%),
+    radial-gradient(ellipse 56% 52% at 82% 74%, rgb(206 52 24 / 24%), transparent 68%),
+    linear-gradient(124deg, rgb(244 92 54 / 26%), rgb(224 64 34 / 18%) 78%),
+    var(--v4-vermilion);
+
+  --v4-paper: #f6f0e4;
+  --v4-paper-alt: #ece3d2;
+  --v4-ink: #16110e;
+  --v4-ink-surface: #241c17;
+  --v4-vermilion: #e9492a;
+  --v4-ivory: #fff9ed;
+  --v4-muted: #594a41;
+  --v4-muted-dark: #b8aa99;
+  --v4-vermilion-ink: #9e2610;
+  --v4-vermilion-bright: #f4603e;
+  --wa-shu: var(--v4-vermilion);
+  --wa-sakura: #f3c6cf;
+  --wa-take: #5a7a4e;
+  --wa-ai: #2b4a6f;
+  --wa-momiji: #b7282e;
+  --wa-gofun: #fffbf0;
+  --wa-sumi: var(--v4-ink);
+
+  --v4-rule: #c8b9a6;
+  --v4-rule-dark: #3a2f28;
+  --v4-oil-sienna: #a44a2b;
+  --v4-oil-ochre: #d49b35;
+  --v4-oil-prussian: #1d3b56;
+  --v4-oil-cerulean: #6e95b2;
+  --v4-oil-cypress: #2f4f3b;
+  --v4-oil-ivory: #f4ebd6;
+  --v4-oil-charcoal: #1c1714;
+  --v4-oil-vermilion: #e04626;
+  --v4-font-serif-zh: "Songti SC", STSong, "Noto Serif SC", "Source Han Serif SC", serif;
+  --v4-font-serif-en: "Instrument Serif", Georgia, serif;
+  --v4-font-sans: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", system-ui, -apple-system, sans-serif;
+  --v4-font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  --v4-text-hero: clamp(5.2rem, 15.5vw, 15.5rem);
+  --v4-text-colophon: clamp(3.6rem, 11.5vw, 11.5rem);
+  --v4-text-chapter-num: clamp(3.2rem, 6.2vw, 5.8rem);
+  --v4-text-h2: clamp(2rem, 3.6vw, 3.4rem);
+  --v4-text-pub-title: clamp(1.65rem, 3.1vw, 2.85rem);
+  --v4-text-proj-title: clamp(1.5rem, 2.4vw, 2.25rem);
+  --v4-text-lead: clamp(1.15rem, 1.8vw, 1.55rem);
+  --v4-text-body: clamp(0.95rem, 1.05vw, 1.05rem);
+  --v4-text-meta: 0.8125rem;
+  --v4-text-micro: 0.75rem;
+  --v4-container: min(100% - clamp(1.5rem, 6vw, 6rem), 90rem);
+  --v4-gutter: max(clamp(0.75rem, 3vw, 3rem), (100% - 90rem) / 2);
+  --v4-gap: clamp(1rem, 2vw, 2rem);
+  --v4-ink-accent: var(--v4-vermilion-ink);
+  --v4-scroll-progress: 0;
+}

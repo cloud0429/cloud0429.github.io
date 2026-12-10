@@ -1,0 +1,302 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 420" width="1440" height="420">
+  <!-- V4.8 Winter Otaru Canal Snowy Night: Panoramic Shin-Hanga / Ukiyo-e Nocturne Oil Composition
+       Historic stone warehouses lining both canal banks under heavy snow, glowing row of Victorian gas streetlamps,
+       golden lamp reflections rippling across dark canal water dissolving seamlessly into deep wa-ai (#2B4A6F) below -->
+
+  <g id="far" data-layer="far">
+    <!-- Deep midnight Prussian-indigo snowy winter night sky bokashi -->
+    <path data-role="otaru-sky" data-flow="horizontal" fill="#132642"
+      d="M 0 0 L 1440 0 L 1440 250 L 0 250 Z" />
+
+    <!-- Distant snow-mantled Tenguyama / Otaru hillside silhouette receding behind the canal -->
+    <path data-role="otaru-hill-far" data-flow="horizontal" fill="#1C3456" opacity="0.88"
+      d="M 460 228 C 560 176, 680 156, 818 168 C 936 178, 1054 152, 1194 176 L 1260 238 L 460 238 Z" />
+
+    <!-- Luminous snowy night town mist glowing softly above the distant canal bend -->
+    <path data-role="otaru-horizon-mist" data-flow="horizontal" fill="#32547D" opacity="0.78"
+      d="M 560 198 Q 840 164, 1120 196 Q 1030 248, 845 250 Q 670 250, 560 198 Z" />
+
+    <!-- Distant arched stone canal bridge (Chuo-bashi) spanning the snowy bend -->
+    <path data-role="otaru-bridge-far" data-flow="horizontal" fill="#233750"
+      d="M 756 218 L 1018 218 L 1018 242 C 974 228, 926 226, 888 228 C 848 226, 800 228, 756 242 Z" />
+    <path data-role="otaru-snow-roof" data-flow="horizontal" fill="#DCE7F3"
+      d="M 758 212 L 1016 212 L 1016 221 L 758 221 Z" />
+    <!-- Tiny distant bridge lamp glows -->
+    <path data-role="otaru-lamp-far" data-flow="radial" fill="#FFCE68"
+      d="M 832 198 C 840 198, 846 204, 846 212 C 846 220, 840 226, 832 226 C 824 226, 818 220, 818 212 C 818 204, 824 198, 832 198 Z
+         M 944 198 C 952 198, 958 204, 958 212 C 958 220, 952 226, 944 226 C 936 226, 930 220, 930 212 C 930 204, 936 198, 944 198 Z" />
+
+    <!-- Broad Otaru Canal dark reflective water surface transitioning smoothly to wa-ai (#2B4A6F) at bottom edge -->
+    <path data-role="otaru-water" data-flow="horizontal" fill="#1B3454"
+      d="M 0 236 L 1440 236 L 1440 420 L 0 420 Z" />
+  </g>
+
+  <g id="mid" data-layer="mid">
+    <!-- =========================================================================
+         LEFT BANK: HISTORIC OTARU STONE WAREHOUSES (石造倉庫群) & SNOWY PROMENADE
+         ========================================================================= -->
+
+    <!-- Warehouse 4 (Far left bend, x=608..768) -->
+    <path data-role="otaru-stone-wall" data-flow="horizontal" fill="#2F3F54"
+      d="M 608 172 L 686 150 L 764 176 L 764 242 L 608 248 Z" />
+    <path data-role="otaru-snow-roof" data-flow="horizontal" fill="#E6EEF7"
+      d="M 600 174 L 686 144 L 770 174 L 762 184 L 686 158 L 608 184 Z" />
+    <path data-role="otaru-window-warm" data-flow="vertical" fill="#F2AE46"
+      d="M 634 196 L 650 196 L 650 218 L 634 218 Z M 674 196 L 690 196 L 690 218 L 674 218 Z M 716 198 L 732 198 L 732 218 L 716 218 Z" />
+
+    <!-- Warehouse 3 (Mid-center-left traditional kura, x=438..614) -->
+    <path data-role="otaru-stone-wall" data-flow="horizontal" fill="#354356"
+      d="M 438 144 L 524 114 L 614 146 L 614 252 L 438 262 Z" />
+    <!-- Subtle warm lamp-lit lower stone facade -->
+    <path data-role="otaru-stone-lit" data-flow="horizontal" fill="#52535A"
+      d="M 442 192 L 610 188 L 610 250 L 442 260 Z" />
+    <path data-role="otaru-stone-course" data-flow="horizontal" fill="#253142"
+      d="M 440 178 L 612 174 L 612 182 L 440 186 Z M 440 218 L 612 214 L 612 222 L 440 226 Z" />
+    <path data-role="otaru-snow-roof" data-flow="horizontal" fill="#F4F7FA"
+      d="M 428 148 L 524 106 L 622 148 L 610 160 L 524 124 L 440 160 Z" />
+    <!-- Warm amber cafe/warehouse windows & dark shuttered window -->
+    <path data-role="otaru-window-warm" data-flow="vertical" fill="#F6B84C"
+      d="M 464 188 L 488 188 L 488 218 L 464 218 Z M 516 186 L 542 186 L 542 216 L 516 216 Z" />
+    <path data-role="otaru-window-dark" data-flow="vertical" fill="#1A2638"
+      d="M 564 186 L 588 186 L 588 216 L 564 216 Z M 508 228 L 546 226 L 546 254 L 508 256 Z" />
+
+    <!-- Warehouse 2 (Mid-left pitched timber-stone warehouse, x=238..444) -->
+    <path data-role="otaru-stone-wall" data-flow="horizontal" fill="#3B485A"
+      d="M 238 118 L 340 74 L 444 120 L 444 266 L 238 280 Z" />
+    <path data-role="otaru-stone-lit" data-flow="horizontal" fill="#5D595B"
+      d="M 244 176 L 440 172 L 440 264 L 244 278 Z" />
+    <path data-role="otaru-stone-course" data-flow="horizontal" fill="#263140"
+      d="M 240 156 L 442 152 L 442 161 L 240 165 Z M 240 212 L 442 208 L 442 217 L 240 221 Z" />
+    <path data-role="otaru-roof-dark" data-flow="horizontal" fill="#232B38"
+      d="M 232 124 L 340 76 L 448 124 L 442 138 L 340 94 L 238 138 Z" />
+    <path data-role="otaru-snow-roof" data-flow="horizontal" fill="#FFFBF0"
+      d="M 224 118 L 340 62 L 456 118 L 444 132 L 340 82 L 236 132 Z" />
+    <!-- Multi-pane grid windows (warm amber & cool night reflection) -->
+    <path data-role="otaru-window-warm" data-flow="vertical" fill="#FAC254"
+      d="M 270 168 L 300 168 L 300 206 L 270 206 Z M 384 166 L 414 166 L 414 204 L 384 204 Z M 326 112 L 354 112 L 354 142 L 326 142 Z" />
+    <path data-role="otaru-window-dark" data-flow="vertical" fill="#182436"
+      d="M 326 168 L 358 168 L 358 206 L 326 206 Z M 316 226 L 368 224 L 368 268 L 316 272 Z" />
+
+    <!-- Warehouse 1 (Hero foreground-left grand Sapporo-stone warehouse, x=0..244) -->
+    <path data-role="otaru-stone-wall" data-flow="horizontal" fill="#3F4B5C"
+      d="M 0 88 L 112 36 L 244 96 L 244 282 L 0 302 Z" />
+    <path data-role="otaru-stone-lit" data-flow="horizontal" fill="#6A625E"
+      d="M 10 162 L 238 158 L 238 280 L 10 298 Z" />
+    <!-- Stone block masonry courses (石墙纹理) -->
+    <path data-role="otaru-stone-course" data-flow="horizontal" fill="#273140"
+      d="M 0 134 L 242 130 L 242 140 L 0 144 Z M 0 198 L 242 194 L 242 204 L 0 208 Z M 0 256 L 242 252 L 242 262 L 0 266 Z" />
+    <path data-role="otaru-roof-dark" data-flow="horizontal" fill="#202835"
+      d="M -6 94 L 112 40 L 252 102 L 244 116 L 112 58 L -4 110 Z" />
+    <path data-role="otaru-snow-roof" data-flow="horizontal" fill="#FFFBF0"
+      d="M -8 86 L 112 24 L 258 94 L 246 110 L 112 46 L -8 102 Z" />
+    <!-- Prominent multi-pane windows (窗格) on hero warehouse -->
+    <path data-role="otaru-window-warm" data-flow="vertical" fill="#FCC85C"
+      d="M 38 148 L 78 148 L 78 194 L 38 194 Z M 156 146 L 196 146 L 196 192 L 156 192 Z M 94 78 L 130 78 L 130 116 L 94 116 Z" />
+    <path data-role="otaru-window-dark" data-flow="vertical" fill="#182334"
+      d="M 96 148 L 136 148 L 136 194 L 96 194 Z M 38 220 L 82 218 L 82 274 L 38 278 Z M 150 218 L 198 216 L 198 272 L 150 276 Z" />
+
+    <!-- =========================================================================
+         RIGHT BANK: OPPOSING HISTORIC STONE WAREHOUSES (右岸石造倉庫)
+         ========================================================================= -->
+
+    <!-- Right Warehouse A (Mid-right across canal, x=1004..1188) -->
+    <path data-role="otaru-stone-wall" data-flow="horizontal" fill="#2E3F54"
+      d="M 1004 166 L 1094 132 L 1188 164 L 1188 256 L 1004 244 Z" />
+    <path data-role="otaru-stone-lit" data-flow="horizontal" fill="#4D515B"
+      d="M 1010 198 L 1182 204 L 1182 254 L 1010 242 Z" />
+    <path data-role="otaru-snow-roof" data-flow="horizontal" fill="#EEF4FA"
+      d="M 996 168 L 1094 124 L 1196 166 L 1186 178 L 1094 140 L 1006 178 Z" />
+    <path data-role="otaru-window-warm" data-flow="vertical" fill="#F4B44A"
+      d="M 1034 192 L 1058 192 L 1058 220 L 1034 220 Z M 1084 194 L 1108 194 L 1108 222 L 1084 222 Z M 1134 196 L 1158 196 L 1158 224 L 1134 224 Z" />
+
+    <!-- Right Warehouse B (Hero foreground-right stone-and-brick warehouse, x=1178..1440) -->
+    <path data-role="otaru-stone-wall" data-flow="horizontal" fill="#3A4658"
+      d="M 1178 106 L 1318 46 L 1440 94 L 1440 296 L 1178 272 Z" />
+    <path data-role="otaru-stone-lit" data-flow="horizontal" fill="#635D5B"
+      d="M 1186 168 L 1434 176 L 1434 292 L 1186 270 Z" />
+    <path data-role="otaru-stone-course" data-flow="horizontal" fill="#25303F"
+      d="M 1180 144 L 1440 150 L 1440 160 L 1180 154 Z M 1180 206 L 1440 214 L 1440 224 L 1180 216 Z" />
+    <path data-role="otaru-roof-dark" data-flow="horizontal" fill="#1F2835"
+      d="M 1172 112 L 1318 52 L 1444 102 L 1440 116 L 1318 70 L 1178 126 Z" />
+    <path data-role="otaru-snow-roof" data-flow="horizontal" fill="#FFFBF0"
+      d="M 1164 106 L 1318 36 L 1448 92 L 1440 108 L 1318 56 L 1176 120 Z" />
+    <path data-role="otaru-window-warm" data-flow="vertical" fill="#FBC458"
+      d="M 1216 158 L 1254 158 L 1254 202 L 1216 202 Z M 1344 162 L 1384 162 L 1384 208 L 1344 208 Z M 1298 88 L 1334 88 L 1334 126 L 1298 126 Z" />
+    <path data-role="otaru-window-dark" data-flow="vertical" fill="#182334"
+      d="M 1278 160 L 1318 160 L 1318 206 L 1278 206 Z M 1220 224 L 1264 226 L 1264 274 L 1220 270 Z M 1336 228 L 1384 230 L 1384 282 L 1336 278 Z" />
+
+    <!-- =========================================================================
+         SNOWY STONE PROMENADES & CANAL RETAINING WALLS (左岸散策路・右岸石垣)
+         ========================================================================= -->
+
+    <!-- Left snowy stone promenade curving gracefully into perspective -->
+    <path data-role="otaru-snow-bank" data-flow="horizontal" fill="#EEF4FA"
+      d="M 0 296 C 224 278, 494 256, 774 236 L 784 246 C 516 274, 244 304, 0 330 Z" />
+    <!-- Warm golden pools of gas-lamp light spilled onto the snow beneath each left-bank lamp -->
+    <path data-role="otaru-snow-warm" data-flow="horizontal" fill="#FAD78A" opacity="0.82"
+      d="M 78 296 C 110 286, 168 286, 198 298 C 176 314, 102 316, 78 296 Z
+         M 282 276 C 308 268, 354 268, 378 278 C 358 292, 302 292, 282 276 Z
+         M 462 260 C 484 254, 520 254, 538 262 C 522 272, 478 274, 462 260 Z
+         M 614 246 C 632 242, 658 242, 672 248 C 658 256, 626 256, 614 246 Z" />
+    <!-- Left dark wet-stone canal retaining wall -->
+    <path data-role="otaru-canal-wall" data-flow="horizontal" fill="#243347"
+      d="M 0 326 C 244 300, 516 272, 784 244 L 784 258 C 522 292, 250 328, 0 360 Z" />
+
+    <!-- Right snowy stone quay & canal retaining wall -->
+    <path data-role="otaru-snow-bank" data-flow="horizontal" fill="#EEF4FA"
+      d="M 1002 240 C 1152 254, 1304 272, 1440 290 L 1440 324 C 1296 298, 1146 272, 996 248 Z" />
+    <path data-role="otaru-snow-warm" data-flow="horizontal" fill="#F8D282" opacity="0.80"
+      d="M 1212 284 C 1244 274, 1294 276, 1320 288 C 1298 304, 1236 304, 1212 284 Z
+         M 1054 250 C 1076 244, 1108 244, 1126 252 C 1110 262, 1072 262, 1054 250 Z" />
+    <path data-role="otaru-canal-wall" data-flow="horizontal" fill="#243347"
+      d="M 996 246 C 1146 270, 1296 296, 1440 320 L 1440 354 C 1290 322, 1142 290, 996 258 Z" />
+
+    <!-- =========================================================================
+         CANAL WATER REFLECTIONS: GOLDEN GAS LAMPS & WARM WAREHOUSE WINDOWS
+         ========================================================================= -->
+
+    <!-- Cool deep warehouse shadow reflections hugging canal edges -->
+    <path data-role="otaru-water-shadow" data-flow="horizontal" fill="#13233B" opacity="0.72"
+      d="M 0 356 C 250 326, 522 290, 784 256 L 784 294 C 546 332, 286 368, 0 398 Z
+         M 996 256 C 1142 288, 1290 320, 1440 350 L 1440 392 C 1280 358, 1134 322, 996 286 Z" />
+
+    <!-- Shimmering broken vertical-horizontal golden reflections under each gas lamp -->
+    <!-- Lamp 1 reflection (x=136) -->
+    <path data-role="otaru-water-reflect-gold" data-flow="horizontal" fill="#F6B848"
+      d="M 108 352 Q 136 346, 166 352 Q 160 368, 152 384 Q 136 392, 120 384 Q 112 368, 108 352 Z" />
+    <!-- Lamp 2 reflection (x=328) -->
+    <path data-role="otaru-water-reflect-gold" data-flow="horizontal" fill="#F5B444"
+      d="M 304 318 Q 328 312, 354 318 Q 348 344, 342 372 Q 328 380, 314 372 Q 308 344, 304 318 Z" />
+    <!-- Lamp 3 reflection (x=498) -->
+    <path data-role="otaru-water-reflect-gold" data-flow="horizontal" fill="#F2AE40"
+      d="M 478 292 Q 498 286, 520 292 Q 515 322, 510 354 Q 498 362, 486 354 Q 481 322, 478 292 Z" />
+    <!-- Lamp 4 reflection (x=642) -->
+    <path data-role="otaru-water-reflect-gold" data-flow="horizontal" fill="#EEA83C"
+      d="M 626 272 Q 642 268, 660 272 Q 656 302, 652 332 Q 642 338, 632 332 Q 628 302, 626 272 Z" />
+    <!-- Lamp 5 reflection (x=756) -->
+    <path data-role="otaru-water-reflect-gold" data-flow="horizontal" fill="#E6A038"
+      d="M 744 256 Q 756 252, 770 256 Q 766 282, 762 308 Q 756 314, 750 308 Q 746 282, 744 256 Z" />
+    <!-- Lamp 6 reflection (right hero x=1264) -->
+    <path data-role="otaru-water-reflect-gold" data-flow="horizontal" fill="#F6B848"
+      d="M 1236 336 Q 1264 330, 1294 336 Q 1288 358, 1280 382 Q 1264 390, 1248 382 Q 1240 358, 1236 336 Z" />
+    <!-- Lamp 7 reflection (right mid x=1088) -->
+    <path data-role="otaru-water-reflect-gold" data-flow="horizontal" fill="#EEA83C"
+      d="M 1070 282 Q 1088 278, 1108 282 Q 1104 312, 1098 342 Q 1088 348, 1078 342 Q 1074 312, 1070 282 Z" />
+
+    <!-- Warm amber window shimmer reflections flanking the lamp reflections -->
+    <path data-role="otaru-water-reflect-warm" data-flow="horizontal" fill="#D98234" opacity="0.64"
+      d="M 218 336 Q 246 332, 272 338 Q 260 356, 224 354 Z
+         M 396 308 Q 422 304, 446 310 Q 436 332, 404 330 Z
+         M 560 286 Q 582 282, 602 288 Q 594 310, 566 308 Z
+         M 1144 306 Q 1172 302, 1198 308 Q 1188 332, 1152 330 Z
+         M 826 246 Q 836 244, 848 248 Q 842 264, 828 262 Z
+         M 932 246 Q 944 244, 956 248 Q 948 264, 934 262 Z" />
+
+    <!-- Subtle icy moonlight & snow-sky horizontal water ripples down the open canal center -->
+    <path data-role="otaru-water-ripple" data-flow="horizontal" fill="#5A83AE" opacity="0.62"
+      d="M 796 286 Q 888 280, 978 288 Q 892 296, 796 292 Z
+         M 712 318 Q 842 310, 976 320 Q 852 330, 712 326 Z
+         M 588 346 Q 768 338, 954 348 Q 778 358, 588 354 Z" />
+  </g>
+
+  <g id="near" data-layer="near">
+    <!-- Full-bleed falling snow field (extends beyond viewBox so zero clipped box edges appear!) -->
+    <path data-role="otaru-snowfall" data-flow="radial" fill="#FFFBF0" opacity="0.64"
+      d="M -12 -12 L 1452 -12 L 1452 432 L -12 432 Z" />
+
+    <!-- =========================================================================
+         ROW OF ICONIC OTARU VICTORIAN GAS LAMPS (小樽運河のガス灯) + WARM HALOS
+         Lamp Head Centers (matched in seasonInteractions.ts for live breathing!):
+         1: (136, 178)  2: (328, 186)  3: (498, 192)  4: (642, 198)  5: (756, 202)
+         6: (1264, 184) 7: (1088, 198)
+         ========================================================================= -->
+
+    <!-- Soft luminous warm golden-amber halos radiating from every gas lamp -->
+    <path data-role="otaru-lamp-glow" data-flow="radial" fill="#F5AF42" opacity="0.64"
+      d="M 136 134 C 160 134, 180 154, 180 178 C 180 202, 160 222, 136 222 C 112 222, 92 202, 92 178 C 92 154, 112 134, 136 134 Z" />
+    <path data-role="otaru-lamp-glow" data-flow="radial" fill="#F4AC3E" opacity="0.62"
+      d="M 328 148 C 349 148, 366 165, 366 186 C 366 207, 349 224, 328 224 C 307 224, 290 207, 290 186 C 290 165, 307 148, 328 148 Z" />
+    <path data-role="otaru-lamp-glow" data-flow="radial" fill="#F2A83C" opacity="0.60"
+      d="M 498 160 C 516 160, 530 174, 530 192 C 530 210, 516 224, 498 224 C 480 224, 466 210, 466 192 C 466 174, 480 160, 498 160 Z" />
+    <path data-role="otaru-lamp-glow" data-flow="radial" fill="#EEA238" opacity="0.58"
+      d="M 642 172 C 656 172, 668 184, 668 198 C 668 212, 656 224, 642 224 C 628 224, 616 212, 616 198 C 616 184, 628 172, 642 172 Z" />
+    <path data-role="otaru-lamp-glow" data-flow="radial" fill="#E89C36" opacity="0.54"
+      d="M 756 182 C 767 182, 776 191, 776 202 C 776 213, 767 222, 756 222 C 745 222, 736 213, 736 202 C 736 191, 745 182, 756 182 Z" />
+    <path data-role="otaru-lamp-glow" data-flow="radial" fill="#F5AF42" opacity="0.64"
+      d="M 1264 142 C 1287 142, 1306 161, 1306 184 C 1306 207, 1287 226, 1264 226 C 1241 226, 1222 207, 1222 184 C 1222 161, 1241 142, 1264 142 Z" />
+    <path data-role="otaru-lamp-glow" data-flow="radial" fill="#EEA238" opacity="0.58"
+      d="M 1088 171 C 1103 171, 1115 183, 1115 198 C 1115 213, 1103 225, 1088 225 C 1073 225, 1061 213, 1061 198 C 1061 183, 1073 171, 1088 171 Z" />
+
+    <!-- Cast-iron Victorian gas lamp posts, bases & peaked lantern caps -->
+    <path data-role="otaru-lamp-post" data-flow="vertical" fill="#181F29"
+      d="M 131 190 L 141 190 L 144 308 L 128 308 Z M 120 162 L 136 150 L 152 162 L 148 168 L 124 168 Z
+         M 324 196 L 332 196 L 334 286 L 322 286 Z M 315 172 L 328 162 L 341 172 L 338 177 L 318 177 Z
+         M 495 201 L 501 201 L 503 268 L 493 268 Z M 487 180 L 498 172 L 509 180 L 506 184 L 490 184 Z
+         M 639 206 L 645 206 L 646 254 L 638 254 Z M 633 188 L 642 181 L 651 188 Z
+         M 754 209 L 758 209 L 759 242 L 753 242 Z
+         M 1259 195 L 1269 195 L 1272 296 L 1256 296 Z M 1249 169 L 1264 157 L 1279 169 L 1275 175 L 1253 175 Z
+         M 1085 206 L 1091 206 L 1092 258 L 1084 258 Z M 1079 188 L 1088 181 L 1097 188 Z" />
+
+    <!-- Bright luminous ivory-gold lantern glass cores inside each gas lamp -->
+    <path data-role="otaru-lamp-core" data-flow="radial" fill="#FFF7D4"
+      d="M 124 166 L 148 166 L 145 191 L 127 191 Z
+         M 318 176 L 338 176 L 336 197 L 320 197 Z
+         M 490 183 L 506 183 L 504 202 L 492 202 Z
+         M 635 190 L 649 190 L 647 206 L 637 206 Z
+         M 751 196 L 761 196 L 760 209 L 752 209 Z
+         M 1253 173 L 1275 173 L 1272 196 L 1256 196 Z
+         M 1081 190 L 1095 190 L 1093 206 L 1083 206 Z" />
+
+    <!-- Snow-capped stone mooring bollards along the foreground canal edge -->
+    <path data-role="otaru-bollard" data-flow="vertical" fill="#2A3648"
+      d="M 48 308 L 66 308 L 68 334 L 46 334 Z M 228 286 L 242 286 L 244 308 L 226 308 Z M 1368 296 L 1384 296 L 1386 322 L 1366 322 Z" />
+    <path data-role="otaru-snow-roof" data-flow="horizontal" fill="#FFFBF0"
+      d="M 45 304 Q 57 297, 69 304 Q 57 312, 45 304 Z M 225 283 Q 235 277, 245 283 Q 235 289, 225 283 Z M 1365 292 Q 1376 286, 1387 292 Q 1376 299, 1365 292 Z" />
+  </g>
+
+  <g id="outline" fill="none" stroke="#16110E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Mid layer: Crisp snow-mantled warehouse rooflines & gables (soft indigo-sumi so snow edges stay luminous) -->
+    <path data-layer="mid" data-weight="1.05" data-ink="indigo"
+      d="M 4 86 L 112 26 L 254 94 M 228 118 L 340 64 L 452 118 M 432 148 L 524 108 L 618 148 M 604 174 L 686 146 L 766 174
+         M 1000 168 L 1094 126 L 1192 166 M 1168 106 L 1318 38 L 1436 92" />
+
+    <!-- Mid layer: Stone warehouse walls, masonry block courses (石墙纹理) & architectural corners -->
+    <path data-layer="mid" data-weight="0.88" data-ink="sumi"
+      d="M 244 108 L 244 280 M 444 132 L 444 264 M 614 156 L 614 250 M 764 182 L 764 240
+         M 1004 174 L 1004 242 M 1184 120 L 1184 270" />
+    <!-- Horizontal stone block courses & subtle vertical masonry joints -->
+    <path data-layer="mid" data-weight="0.62" data-ink="sumi"
+      d="M 8 138 L 238 134 M 8 202 L 238 198 M 8 260 L 238 256
+         M 248 158 L 438 154 M 248 214 L 438 210
+         M 446 180 L 608 176 M 446 220 L 608 216
+         M 1190 148 L 1434 154 M 1190 210 L 1434 218" />
+
+    <!-- Mid layer: Multi-pane warehouse window frames & cross-bar mullions (窗格) -->
+    <path data-layer="mid" data-weight="0.72" data-ink="sumi"
+      d="M 38 148 L 78 148 L 78 194 L 38 194 Z M 58 148 L 58 194 M 38 171 L 78 171
+         M 96 148 L 136 148 L 136 194 L 96 194 Z M 116 148 L 116 194 M 96 171 L 136 171
+         M 156 146 L 196 146 L 196 192 L 156 192 Z M 176 146 L 176 192 M 156 169 L 196 169
+         M 94 78 L 130 78 L 130 116 L 94 116 Z M 112 78 L 112 116 M 94 97 L 130 97
+         M 270 168 L 300 168 L 300 206 L 270 206 Z M 285 168 L 285 206 M 270 187 L 300 187
+         M 326 168 L 358 168 L 358 206 L 326 206 Z M 342 168 L 342 206 M 326 187 L 358 187
+         M 384 166 L 414 166 L 414 204 L 384 204 Z M 399 166 L 399 204 M 384 185 L 414 185
+         M 464 188 L 488 188 L 488 218 L 464 218 Z M 476 188 L 476 218
+         M 516 186 L 542 186 L 542 216 L 516 216 Z M 529 186 L 529 216
+         M 1216 158 L 1254 158 L 1254 202 L 1216 202 Z M 1235 158 L 1235 202 M 1216 180 L 1254 180
+         M 1278 160 L 1318 160 L 1318 206 L 1278 206 Z M 1298 160 L 1298 206 M 1278 183 L 1318 183
+         M 1344 162 L 1384 162 L 1384 208 L 1344 208 Z M 1364 162 L 1364 208 M 1344 185 L 1384 185" />
+
+    <!-- Mid layer: Sweeping canal stone embankment curves -->
+    <path data-layer="mid" data-weight="0.92" data-ink="indigo"
+      d="M 6 326 C 244 300, 516 272, 780 244 M 1000 246 C 1146 270, 1296 296, 1434 320" />
+
+    <!-- Near layer: Crisp cast-iron gas lamp posts & lantern hoods -->
+    <path data-layer="near" data-weight="0.96" data-ink="sumi"
+      d="M 136 166 L 136 306 M 122 162 L 136 151 L 150 162
+         M 328 176 L 328 284 M 316 172 L 328 163 L 340 172
+         M 498 183 L 498 266 M 488 180 L 498 173 L 508 180
+         M 642 190 L 642 252 M 756 196 L 756 240
+         M 1264 173 L 1264 294 M 1250 169 L 1264 158 L 1278 169
+         M 1088 190 L 1088 256" />
+  </g>
+</svg>

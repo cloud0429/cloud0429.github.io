@@ -1,0 +1,101 @@
+---
+import { ClientRouter } from "astro:transitions";
+import "@fontsource/instrument-serif/400.css";
+import "@fontsource/instrument-serif/400-italic.css";
+import { portfolio, siteName } from "../../data/profile";
+import { label, text } from "./components/localize";
+import "./styles/tokens.css";
+import "./styles/editorial.css";
+import "./styles/transitions.css";
+
+const brand = `${siteName.zh} · ${siteName.en}`;
+const titleZh = brand;
+const titleEn = brand;
+---
+<!doctype html>
+<html lang="zh-CN" data-v4-page>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={portfolio.motto.zh} {...text(portfolio.motto.zh, portfolio.motto.en)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title {...text(titleZh, titleEn)}>{titleZh}</title>
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="v4-skip" href="#main-content" {...text("跳转到正文", "Skip to content")}>跳转到正文</a>
+    <slot />
+    <canvas id="v4-season-particles" aria-hidden="true"></canvas>
+    <div id="v4-grain" aria-hidden="true"></div>
+    <div id="v4-cursor" aria-hidden="true">
+      <svg class="v4-cursor-tip" viewBox="0 0 28 28" fill="none">
+        <path class="v4-cursor-bristles" d="M1 1c1 6 3 11 9 13l4-4C12 4 7 2 1 1Z" fill="var(--v4-cursor-paint)" />
+        <path d="m10 14 4-4 3 3-4 4z" fill="#a89271" />
+        <path d="m13 17 4-4 9 11a1.4 1.4 0 0 1-2 2z" fill="currentColor" />
+      </svg>
+    </div>
+    <script>
+      import { destroyV4, initV4 } from "./motion/index";
+
+      type Language = "zh" | "en";
+      const storageKey = "v4-language";
+      let language: Language = "zh";
+
+      try {
+        if (localStorage.getItem(storageKey) === "en") language = "en";
+      } catch {
+        // Chinese is the default when storage is unavailable.
+      }
+
+      function applyLanguage() {
+        if (!document.documentElement.hasAttribute("data-v4-page")) return;
+
+        document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
+
+        for (const element of document.querySelectorAll<HTMLElement>("[data-v4-en]")) {
+          const value = element.getAttribute(`data-v4-${language}`) ?? "";
+          if (element instanceof HTMLMetaElement) element.content = value;
+          else if (element.textContent !== value) element.textContent = value;
+        }
+        for (const element of document.querySelectorAll("[data-v4-label-en]")) {
+          element.setAttribute("aria-label", element.getAttribute(`data-v4-label-${language}`) ?? "");
+        }
+        for (const element of document.querySelectorAll<HTMLElement>("[data-v4-paint-en]")) {
+          element.dataset.v4PainterText = element.getAttribute(`data-v4-paint-${language}`) ?? "";
+        }
+        for (const control of document.querySelectorAll<HTMLButtonElement>("[data-v4-language]")) {
+          control.setAttribute("aria-pressed", String(control.dataset.v4Language === language));
+        }
+        document.querySelector<HTMLElement>(".v4-language")?.removeAttribute("hidden");
+
+        const link = document.querySelector<HTMLAnchorElement>("#v4-email");
+        if (link?.dataset.name && link.dataset.domain) {
+          link.href = `mailto:${link.dataset.name}@${link.dataset.domain}`;
+        }
+      }
+
+      document.addEventListener("click", (event) => {
+        const control = event.target instanceof Element
+          ? event.target.closest<HTMLButtonElement>("[data-v4-language]")
+          : null;
+        const next = control?.dataset.v4Language;
+        if ((next !== "zh" && next !== "en") || next === language) return;
+
+        // Restore the original text nodes before translating SplitText and marquee content.
+        destroyV4();
+        language = next;
+        applyLanguage();
+        initV4();
+
+        try {
+          localStorage.setItem(storageKey, language);
+        } catch {
+          // The current page can still switch languages.
+        }
+      });
+
+      applyLanguage();
+      document.addEventListener("astro:after-swap", applyLanguage);
+    </script>
+  </body>
+</html>

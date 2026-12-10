@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <!-- V4.4 Spring Hero: Classical Myojin Vermilion Torii Framing Monumental Mount Fuji (~45% height) with Delicate 5-Petal Sakura Clusters -->
+  <g id="far" data-layer="far">
+    <!-- Silky Hiroshige ichimonji spring sky bokashi (softly dissolving into warm linen ma/留白) -->
+    <path data-role="sky" data-flow="horizontal" fill="#5D7FA3" opacity="0.52"
+      d="M 0 0 L 1440 0 L 1440 390 Q 1080 364, 720 388 Q 360 412, 0 382 Z" />
+
+    <!-- Soft warm spring morning sun veiled in upper-right sky -->
+    <path data-role="spring-sun" data-flow="radial" fill="#F5DFC2" opacity="0.72"
+      d="M 1090 156 C 1126 156, 1155 185, 1155 221 C 1155 257, 1126 286, 1090 286 C 1054 286, 1025 257, 1025 221 C 1025 185, 1054 156, 1090 156 Z" />
+
+    <!-- Distant pale mountain mist foothills behind Fuji flanks -->
+    <path data-role="spring-range" data-flow="horizontal" fill="#9BB0C2" opacity="0.46"
+      d="M 24 680 Q 180 638, 360 668 Q 540 694, 720 672 Q 920 644, 1120 672 Q 1280 692, 1416 654 L 1416 762 L 24 762 Z" />
+
+    <!-- Monumental Mount Fuji indigo body: summit y=322 -> base y=732 (~45.5% of 900px height), sweeping concave volcanic flanks -->
+    <path data-role="fuji-body" data-flow="slope" fill="#2B4A6F"
+      d="M 676 322 Q 698 331, 720 326 Q 742 331, 764 322 C 834 422, 996 574, 1272 716 L 1310 734 L 130 734 L 168 716 C 444 574, 606 422, 676 322 Z" />
+
+    <!-- Mount Fuji natural asymmetric scalloped snow cap (yukishiro glacial tongues) -->
+    <path data-role="fuji-snow" data-flow="slope" fill="#FFFBF0"
+      d="M 676 322 Q 698 331, 720 326 Q 742 331, 764 322 C 804 382, 858 446, 916 498 Q 882 478, 854 522 Q 824 472, 792 536 Q 764 484, 734 544 Q 704 478, 672 528 Q 644 476, 610 534 Q 584 482, 550 518 Q 536 488, 520 502 C 580 448, 636 384, 676 322 Z" />
+
+    <!-- Sculptural cool indigo-blue snow shadow facets on right flank (matching Winter Fuji depth) -->
+    <path data-role="fuji-snow-shadow" data-flow="slope" fill="#8EA8C6" opacity="0.58"
+      d="M 744 328 C 788 386, 846 446, 902 496 Q 872 484, 844 514 C 798 456, 762 392, 732 330 Z" />
+    <path data-role="fuji-snow-shadow" data-flow="slope" fill="#B2C6DB" opacity="0.52"
+      d="M 706 330 C 724 394, 752 460, 788 526 Q 764 494, 738 522 C 718 460, 704 396, 698 332 Z" />
+
+    <!-- Soft horizontal kasumi morning mist veiling foothills & grounding the Torii -->
+    <path data-role="kasumi" data-flow="horizontal" fill="#F6F0E4" opacity="0.90"
+      d="M 80 694 Q 310 662, 560 688 Q 760 712, 990 680 Q 1180 656, 1360 690 L 1380 784 Q 1080 762, 720 778 Q 360 794, 60 770 Z" />
+    <path data-role="kasumi" data-flow="horizontal" fill="#FFFBF0" opacity="0.68"
+      d="M 150 638 Q 290 616, 430 636 Q 355 662, 150 660 Z" />
+    <path data-role="kasumi" data-flow="horizontal" fill="#FFFBF0" opacity="0.68"
+      d="M 1010 634 Q 1150 612, 1295 636 Q 1210 664, 1010 658 Z" />
+  </g>
+
+  <g id="mid" data-layer="mid">
+    <!-- Left Hashira: slender tapered vermilion pillar with classical korobi inward lean (top w=32 -> bottom w=40) -->
+    <path data-role="torii-wood" data-flow="vertical" fill="#E9492A"
+      d="M 454 198 L 486 198 L 464 704 L 424 704 Z" />
+    <!-- Right Hashira: mirrored slender tapered vermilion pillar -->
+    <path data-role="torii-wood" data-flow="vertical" fill="#E9492A"
+      d="M 954 198 L 986 198 L 1016 704 L 976 704 Z" />
+
+    <!-- Nemaki: sleek cylindrical dark protective base sleeves (tight to shaft, NO boot flare) -->
+    <path data-role="torii-base" data-flow="vertical" fill="#1E1714"
+      d="M 421 700 L 467 700 L 470 768 Q 444 772, 418 768 Z" />
+    <path data-role="torii-base" data-flow="vertical" fill="#1E1714"
+      d="M 973 700 L 1019 700 L 1022 768 Q 996 772, 970 768 Z" />
+
+    <!-- Daiwa: crisp dark ring collars crowning each pillar right beneath shimaki -->
+    <path data-role="torii-cap" data-flow="horizontal" fill="#1E1714"
+      d="M 449 194 L 491 194 L 490 207 L 450 207 Z" />
+    <path data-role="torii-cap" data-flow="horizontal" fill="#1E1714"
+      d="M 949 194 L 991 194 L 990 207 L 950 207 Z" />
+
+    <!-- Nuki: graceful lower vermilion tie-beam penetrating cleanly through both pillars -->
+    <path data-role="torii-wood" data-flow="horizontal" fill="#E9492A"
+      d="M 358 262 Q 720 270, 1082 262 L 1078 288 Q 720 296, 362 288 Z" />
+
+    <!-- Kusabi: tidy dark locking wedges where nuki meets each hashira -->
+    <path data-role="torii-cap" data-flow="horizontal" fill="#231A16"
+      d="M 444 258 L 490 258 L 489 265 L 445 265 Z" />
+    <path data-role="torii-cap" data-flow="horizontal" fill="#231A16"
+      d="M 950 258 L 996 258 L 995 265 L 951 265 Z" />
+
+    <!-- Gakuzuka: centered dark-framed shrine tablet connecting shimaki and nuki -->
+    <path data-role="torii-plaque" data-flow="vertical" fill="#1E1714"
+      d="M 698 194 L 742 194 L 739 268 L 701 268 Z" />
+
+    <!-- Shimaki: vermilion secondary curved crossbeam tucked snugly beneath kasagi -->
+    <path data-role="torii-wood" data-flow="horizontal" fill="#E9492A"
+      d="M 304 134 C 442 168, 580 178, 720 178 C 860 178, 998 168, 1136 134 L 1126 156 C 992 186, 856 196, 720 196 C 584 196, 448 186, 314 156 Z" />
+
+    <!-- Kasagi: iconic curved dark-sumi top lintel with gracefully upturned sori wing tips -->
+    <path data-role="torii-cap" data-flow="horizontal" fill="#1C1613"
+      d="M 262 100 C 414 146, 566 154, 720 154 C 874 154, 1026 146, 1178 100 L 1160 134 C 1016 172, 868 180, 720 180 C 572 180, 424 172, 280 134 Z" />
+  </g>
+
+  <g id="near" data-layer="near">
+    <!-- Upper-left gnarled Japanese cherry bough entering with calligraphic grace -->
+    <path data-role="sakura-branch" data-flow="branch" fill="#2B1F1A"
+      d="M -12 52 C 52 72, 114 102, 174 138 C 220 166, 266 190, 322 204 L 319 211 C 260 198, 210 176, 162 146 C 102 112, 42 84, -14 68 Z" />
+    <path data-role="sakura-branch" data-flow="branch" fill="#2B1F1A"
+      d="M 122 116 C 166 98, 214 90, 264 94 L 262 100 C 216 98, 172 108, 130 124 Z" />
+    <path data-role="sakura-branch" data-flow="branch" fill="#2B1F1A"
+      d="M 96 112 C 122 154, 148 198, 182 238 L 176 243 C 142 204, 114 162, 88 118 Z" />
+    <path data-role="sakura-branch" data-flow="branch" fill="#2B1F1A"
+      d="M 196 152 C 218 184, 240 218, 266 246 L 260 250 C 234 222, 210 190, 188 158 Z" />
+
+    <!-- Upper-right slender balancing sakura branch -->
+    <path data-role="sakura-branch" data-flow="branch" fill="#2B1F1A"
+      d="M 1454 78 C 1386 102, 1320 132, 1252 156 C 1224 166, 1196 172, 1170 174 L 1172 180 C 1200 178, 1230 172, 1260 162 C 1328 140, 1392 114, 1456 94 Z" />
+    <path data-role="sakura-branch" data-flow="branch" fill="#2B1F1A"
+      d="M 1344 120 C 1316 154, 1288 188, 1262 216 L 1268 220 C 1294 192, 1324 160, 1352 126 Z" />
+
+    <!-- Delicate sakura blossom cluster zones (rendered as clusters of fine 5-petal painterly blooms, never blobs) -->
+    <path data-role="sakura-blossom" data-flow="radial" fill="#F3C6CF"
+      d="M 28 50 C 66 26, 128 34, 144 74 C 154 106, 116 132, 76 122 C 36 114, 10 82, 28 50 Z" />
+    <path data-role="sakura-blossom" data-flow="radial" fill="#F7DCE2"
+      d="M 142 74 C 182 54, 248 56, 276 86 C 296 112, 268 146, 224 148 C 176 150, 124 114, 142 74 Z" />
+    <path data-role="sakura-blossom" data-flow="radial" fill="#F3C6CF"
+      d="M 232 162 C 264 144, 318 156, 336 188 C 348 214, 318 242, 282 238 C 242 234, 212 192, 232 162 Z" />
+    <path data-role="sakura-blossom" data-flow="radial" fill="#F6D5DC"
+      d="M 118 176 C 148 162, 198 178, 210 214 C 220 244, 190 272, 156 266 C 122 258, 98 210, 118 176 Z" />
+    <path data-role="sakura-blossom" data-flow="radial" fill="#F7DCE2"
+      d="M 216 218 C 240 208, 278 220, 286 244 C 292 264, 268 282, 244 276 C 218 270, 202 238, 216 218 Z" />
+
+    <!-- Right companion blossom cluster zones -->
+    <path data-role="sakura-blossom" data-flow="radial" fill="#F3C6CF"
+      d="M 1310 68 C 1352 46, 1410 62, 1420 100 C 1428 134, 1388 156, 1346 146 C 1304 136, 1282 94, 1310 68 Z" />
+    <path data-role="sakura-blossom" data-flow="radial" fill="#F7DCE2"
+      d="M 1186 136 C 1218 118, 1274 128, 1290 162 C 1302 190, 1272 222, 1234 214 C 1194 206, 1164 164, 1186 136 Z" />
+  </g>
+
+  <g id="outline" fill="none" stroke="#16110E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Far layer outlines: Mount Fuji calligraphic ridge (ending softly inside the kasumi mist, zero protruding tails) & snowline -->
+    <path data-layer="far" data-weight="1.05" data-ink="indigo"
+      d="M 308 648 C 504 540, 622 414, 676 322 Q 698 331, 720 326 Q 742 331, 764 322 C 818 414, 936 540, 1132 648" />
+    <path data-layer="far" data-weight="0.72" data-ink="indigo"
+      d="M 526 500 Q 540 486, 554 516 Q 584 482, 610 532 Q 644 476, 672 526 Q 704 478, 734 542 Q 764 484, 792 534 Q 824 472, 854 520 Q 882 478, 912 496" />
+
+    <!-- Mid layer outlines: Classical Myojin Torii calligraphic contours -->
+    <path data-layer="mid" data-weight="1.25"
+      d="M 262 100 C 414 146, 566 154, 720 154 C 874 154, 1026 146, 1178 100 L 1160 134 C 1016 172, 868 180, 720 180 C 572 180, 424 172, 280 134 Z" />
+    <path data-layer="mid" data-weight="1.05"
+      d="M 304 134 L 314 156 C 448 186, 584 196, 720 196 C 856 196, 992 186, 1126 156 L 1136 134" />
+    <path data-layer="mid" data-weight="1.08"
+      d="M 358 262 Q 720 270, 1082 262 L 1078 288 Q 720 296, 362 288 Z" />
+    <path data-layer="mid" data-weight="1.12"
+      d="M 454 198 L 424 704 M 486 198 L 464 704" />
+    <path data-layer="mid" data-weight="1.12"
+      d="M 954 198 L 976 704 M 986 198 L 1016 704" />
+    <path data-layer="mid" data-weight="1.0"
+      d="M 421 700 L 467 700 L 470 768 Q 444 772, 418 768 Z" />
+    <path data-layer="mid" data-weight="1.0"
+      d="M 973 700 L 1019 700 L 1022 768 Q 996 772, 970 768 Z" />
+    <path data-layer="mid" data-weight="1.05"
+      d="M 698 194 L 742 194 L 739 268 L 701 268 Z" />
+
+    <!-- Near layer outlines: Fine calligraphic ink contour hugging cherry boughs (no outlines around blossoms!) -->
+    <path data-layer="near" data-weight="0.72" data-ink="bark"
+      d="M 4 58 C 60 76, 118 106, 174 138 C 220 166, 266 190, 318 205" />
+    <path data-layer="near" data-weight="0.62" data-ink="bark"
+      d="M 122 116 C 166 98, 214 90, 262 95 M 96 112 C 122 154, 148 198, 180 238" />
+    <path data-layer="near" data-weight="0.66" data-ink="bark"
+      d="M 1436 84 C 1378 106, 1318 134, 1252 156 C 1224 166, 1196 172, 1172 175" />
+  </g>
+</svg>

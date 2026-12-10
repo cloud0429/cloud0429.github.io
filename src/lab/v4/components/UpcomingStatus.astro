@@ -1,0 +1,12 @@
+---
+import type { Bilingual } from "../../../data/profile";
+import { localized } from "./localize";
+
+interface Props { eta?: Bilingual }
+const { eta } = Astro.props;
+const message = {
+  zh: eta ? `即将上线 · ${eta.zh}` : "即将上线",
+  en: eta ? `Coming soon · ${eta.en}` : "Coming soon",
+};
+---
+<span class="v4-upcoming-status v4-meta" {...localized(message)}>{message.zh}</span>

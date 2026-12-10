@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 420" width="1440" height="420">
+  <!-- V4.4 Winter Fuji: Panoramic Snow-Mantled Mount Fuji with Aligned Calligraphic Brush Contours -->
+  <g id="far" data-layer="far">
+    <!-- Serene winter indigo-mist bokashi upper band fading into pale gofun horizon -->
+    <path data-role="winter-sky" data-flow="horizontal" fill="#46698F" opacity="0.62"
+      d="M 0 0 L 1440 0 L 1440 245 Q 1080 220, 720 242 Q 360 264, 0 232 Z" />
+
+    <!-- Pale luminous winter moon / frosty sun orb in quiet left sky -->
+    <path data-role="winter-moon" data-flow="radial" fill="#FFFBF0" opacity="0.92"
+      d="M 278 58 C 304 58, 326 80, 326 106 C 326 132, 304 154, 278 154 C 252 154, 230 132, 230 106 C 230 80, 252 58, 278 58 Z" />
+
+    <!-- Distant frozen blue-slate mountain range foothills dissolving into indigo Colophon below -->
+    <path data-role="winter-range" data-flow="horizontal" fill="#3B5B80" opacity="0.72"
+      d="M 0 326 Q 190 278, 380 314 Q 560 342, 720 318 Q 920 288, 1130 322 Q 1290 346, 1440 302 L 1440 420 L 0 420 Z" />
+  </g>
+
+  <g id="mid" data-layer="mid">
+    <!-- Snow-mantled Mount Fuji majestic wide silhouette rising across the panoramic horizon -->
+    <path data-role="winter-fuji-base" data-flow="slope" fill="#2B4A6F"
+      d="M 678 66 Q 700 74, 720 69 Q 742 74, 762 66 C 836 144, 1004 268, 1296 382 L 1340 404 L 100 404 L 144 382 C 436 268, 604 144, 678 66 Z" />
+
+    <!-- Expansive luminous gofun snow mantle (~76% winter snow coverage with scalloped gullies) -->
+    <path data-role="winter-fuji-snow" data-flow="slope" fill="#FFFBF0"
+      d="M 678 66 Q 700 74, 720 69 Q 742 74, 762 66 C 824 134, 962 242, 1172 338 Q 1106 320, 1046 352 Q 978 312, 910 358 Q 842 316, 774 360 Q 710 314, 644 358 Q 576 316, 506 354 Q 440 318, 372 346 Q 320 324, 268 338 C 478 242, 616 134, 678 66 Z" />
+
+    <!-- Sculptural cool indigo shadow ridges on the right-hand snow flanks -->
+    <path data-role="winter-fuji-shadow" data-flow="slope" fill="#7D9BBE" opacity="0.64"
+      d="M 744 72 C 796 140, 904 236, 1054 326 Q 1004 310, 956 328 C 846 244, 770 150, 732 74 Z" />
+    <path data-role="winter-fuji-shadow" data-flow="slope" fill="#9BB3CF" opacity="0.56"
+      d="M 702 74 C 722 148, 764 240, 836 330 Q 802 314, 772 328 C 726 244, 702 154, 694 76 Z" />
+
+    <!-- Drifting winter kasumi mist ribbons softening foothills into indigo base -->
+    <path data-role="winter-mist" data-flow="horizontal" fill="#E6EEF5" opacity="0.82"
+      d="M 40 356 Q 320 328, 620 354 Q 950 382, 1390 348 L 1440 398 Q 1040 380, 720 396 Q 360 412, 0 388 Z" />
+    <path data-role="winter-mist" data-flow="horizontal" fill="#EDF2F7" opacity="0.68"
+      d="M 980 282 Q 1160 264, 1360 284 Q 1240 308, 980 304 Z" />
+  </g>
+
+  <g id="near" data-layer="near">
+    <!-- Classic Hokusai snow-laden Japanese black pine bough entering from right -->
+    <path data-role="winter-pine-wood" data-flow="branch" fill="#1E1B18"
+      d="M 1448 208 C 1344 218, 1242 242, 1134 278 C 1084 294, 1038 314, 998 336 L 1006 346 C 1048 326, 1094 308, 1144 292 C 1250 258, 1352 236, 1448 228 Z" />
+    <path data-role="winter-pine-wood" data-flow="branch" fill="#1E1B18"
+      d="M 1252 248 C 1204 214, 1148 188, 1084 176 L 1080 185 C 1140 198, 1192 224, 1238 256 Z" />
+
+    <!-- Deep pine needle pads beneath snow cushions -->
+    <path data-role="winter-pine-needle" data-flow="radial" fill="#23372C"
+      d="M 1034 176 C 1058 154, 1122 152, 1152 176 C 1132 198, 1058 200, 1034 176 Z" />
+    <path data-role="winter-pine-needle" data-flow="radial" fill="#23372C"
+      d="M 1184 220 C 1218 194, 1296 190, 1338 220 C 1312 248, 1218 250, 1184 220 Z" />
+    <path data-role="winter-pine-needle" data-flow="radial" fill="#23372C"
+      d="M 956 332 C 986 306, 1058 304, 1094 332 C 1070 358, 986 360, 956 332 Z" />
+
+    <!-- Soft thick gofun snow cushions resting on top of the pine pads -->
+    <path data-role="winter-pine-snow" data-flow="horizontal" fill="#FFFBF0"
+      d="M 1038 174 C 1058 150, 1124 148, 1148 174 Q 1094 182, 1038 174 Z" />
+    <path data-role="winter-pine-snow" data-flow="horizontal" fill="#FFFBF0"
+      d="M 1188 218 C 1220 188, 1298 186, 1334 218 Q 1262 228, 1188 218 Z" />
+    <path data-role="winter-pine-snow" data-flow="horizontal" fill="#FFFBF0"
+      d="M 960 330 C 988 302, 1058 300, 1090 330 Q 1026 338, 960 330 Z" />
+
+    <!-- Balancing left snow-laden pine bough tip -->
+    <path data-role="winter-pine-wood" data-flow="branch" fill="#1E1B18"
+      d="M -8 206 C 62 218, 132 238, 202 264 L 196 274 C 126 248, 56 230, -8 220 Z" />
+    <path data-role="winter-pine-needle" data-flow="radial" fill="#23372C"
+      d="M 122 256 C 150 232, 218 230, 250 256 C 228 280, 150 282, 122 256 Z" />
+    <path data-role="winter-pine-snow" data-flow="horizontal" fill="#FFFBF0"
+      d="M 126 254 C 154 228, 218 226, 246 254 Q 186 264, 126 254 Z" />
+  </g>
+
+  <g id="outline" fill="none" stroke="#16110E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Mid layer: Mount Fuji calligraphic ridge (aligned strictly to snow flank, ending gently at the mist y=338, NEVER protruding past base!) -->
+    <path data-layer="mid" data-weight="1.28" data-ink="indigo"
+      d="M 272 336 C 478 242, 616 134, 678 66 Q 700 74, 720 69 Q 742 74, 762 66 C 824 134, 962 242, 1168 336" />
+    <!-- Scalloped snowline brush contour (soft indigo-sumi so it blends into snow rather than looking like wire) -->
+    <path data-layer="mid" data-weight="0.78" data-ink="indigo"
+      d="M 276 338 Q 324 324, 372 346 Q 440 318, 506 354 Q 576 316, 644 358 Q 710 314, 774 360 Q 842 316, 910 358 Q 978 312, 1046 352 Q 1106 320, 1164 338" />
+
+    <!-- Near layer: Pine bough & snow cushion contours strictly aligned to the painted pine strokes inside viewport -->
+    <path data-layer="near" data-weight="1.12" data-ink="bark"
+      d="M 1432 216 C 1338 226, 1242 248, 1138 284 C 1090 300, 1044 318, 1006 339" />
+    <path data-layer="near" data-weight="0.92" data-ink="bark"
+      d="M 1246 250 C 1200 218, 1146 192, 1086 180 M 8 213 C 68 224, 132 244, 196 268" />
+    <path data-layer="near" data-weight="0.78" data-ink="indigo"
+      d="M 1040 173 C 1060 151, 1122 149, 1146 173 M 1190 217 C 1222 189, 1296 187, 1332 217 M 962 329 C 990 303, 1056 301, 1088 329 M 128 253 C 156 229, 216 227, 244 253" />
+  </g>
+</svg>

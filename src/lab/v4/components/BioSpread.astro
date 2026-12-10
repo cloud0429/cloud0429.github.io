@@ -1,0 +1,49 @@
+---
+import type { CollectionEntry } from "astro:content";
+import UpcomingStatus from "./UpcomingStatus.astro";
+import { localized, text } from "./localize";
+
+interface Props { notes: CollectionEntry<"notes">[] }
+const { notes } = Astro.props;
+
+const fallback = "/lab/v4/scenes/summer-kiyomizu.webp";
+const layers = [
+  { name: "far", depth: -0.18 },
+  { name: "mid", depth: 0 },
+  { name: "near", depth: 0.1 },
+] as const;
+---
+<section id="notes" class="v4-bio v4-field-notes" data-v4-pace aria-labelledby="v4-notes-title" data-v4-theme-surface="paper" data-parallax-scope>
+  <div class="v4-wrap v4-bio-grid">
+    <div class="v4-bio-images">
+      <h2 id="v4-notes-title" class="v4-bio-label" {...text("知行录", "Field Notes")}>知行录</h2>
+      <figure class="v4-portrait">
+        <div
+          class="v4-scene v4-scene--summer-kiyomizu v4-portrait-paint"
+          data-v4-painter="scene"
+          data-v4-scene="summer-kiyomizu"
+          data-v4-interact="sway"
+          data-v4-cursor-mode="canvas"
+          aria-hidden="true"
+        >
+          <div class="v4-painter-fallback" style={`--v4-scene-fallback: url("${fallback}")`}>
+            <img src={fallback} alt="" decoding="async" hidden />
+          </div>
+          {layers.map(({ name, depth }) => (
+            <div data-v4-layer={name} data-depth={depth}><canvas></canvas></div>
+          ))}
+        </div>
+      </figure>
+    </div>
+    <div class="v4-bio-copy v4-notes-list" data-depth="0">
+      {notes.map(({ data }) => (
+        <article data-v4-status={data.status}>
+          {data.date && <time datetime={data.date} class="v4-meta v4-accent">{data.date}</time>}
+          {data.status === "upcoming" && <UpcomingStatus eta={data.eta} />}
+          <h3 {...localized(data.title)}>{data.title.zh}</h3>
+          <p {...localized(data.summary)}>{data.summary.zh}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

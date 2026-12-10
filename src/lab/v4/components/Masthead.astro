@@ -1,0 +1,29 @@
+---
+import { siteName } from "../../../data/profile";
+import { label, text } from "./localize";
+
+const nav = [
+  ["#notes", "知行录", "Field Notes"],
+  ["#projects", "项目", "Projects"],
+  ["#cv", "简历", "CV"],
+];
+---
+<header class="v4-masthead" data-v4-theme-surface="paper">
+  <div class="v4-wrap v4-masthead-inner">
+    <div class="v4-brand">
+      <a href="#season-spring" aria-current="page" data-v4-cursor-mode="link"><span lang="zh-CN">{siteName.zh}</span> <span class="v4-micro" lang="ja-Latn">{siteName.en}</span></a>
+    </div>
+    <nav {...label("主导航", "Main navigation")}>
+      {nav.map(([href, zh, en]) => (
+        <a href={href} data-v4-cursor-mode="link" {...text(zh, en)}>{zh}</a>
+      ))}
+    </nav>
+    <div class="v4-masthead-tools">
+      <div class="v4-language" role="group" {...label("页面语言", "Page language")} hidden>
+        <button type="button" lang="zh-CN" aria-label="简体中文" aria-pressed="true" data-v4-language="zh" data-v4-cursor-mode="link">中</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" lang="en" aria-label="English" aria-pressed="false" data-v4-language="en" data-v4-cursor-mode="link">EN</button>
+      </div>
+    </div>
+  </div>
+</header>

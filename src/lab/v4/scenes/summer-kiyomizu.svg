@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <!-- V4.5 Summer Kiyomizu-dera: Vertical Ukiyo-e Oil Composition — Cliffside Kakezukuri Wooden Stage, Curved Hinoki Roof, Distant Vermilion Sanju-no-to Pagoda & Lush Bamboo-Green Higashiyama Forest -->
+
+  <g id="far" data-layer="far">
+    <!-- Organic Hiroshige summer morning sky bokashi (oval-feathered wash dissolving seamlessly into warm linen paper — zero hard box edges!) -->
+    <path data-role="kiyomizu-sky" data-flow="horizontal" fill="#9BB3B6" opacity="0.46"
+      d="M 118 56 C 254 22, 514 26, 678 68 C 742 98, 760 176, 738 258 C 708 320, 560 336, 392 342 C 218 348, 86 322, 62 246 C 46 174, 62 84, 118 56 Z" />
+
+    <!-- Distant hazy Higashiyama wooded mountain ridge (tucked softly behind pagoda & mist, ending cleanly above lower mist) -->
+    <path data-role="kiyomizu-hill-far" data-flow="horizontal" fill="#7D9878" opacity="0.56"
+      d="M 52 332 C 118 274, 198 256, 276 280 C 354 302, 434 252, 534 224 C 618 204, 692 232, 742 278 C 756 324, 746 382, 720 420 L 66 422 C 46 392, 42 358, 52 332 Z" />
+
+    <!-- Distant Vermilion Three-Storied Pagoda (Sanju-no-to) perched on the upper-left wooded ridge -->
+    <!-- Finial spire (Sorin) -->
+    <path data-role="kiyomizu-pagoda-spire" data-flow="vertical" fill="#2A211C"
+      d="M 176 96 L 184 96 L 186 154 L 174 154 Z" />
+    <!-- Tier 3 (top) gracefully upturned roof -->
+    <path data-role="kiyomizu-pagoda-roof" data-flow="horizontal" fill="#463E39"
+      d="M 180 144 C 160 162, 138 176, 110 176 L 120 194 C 148 189, 166 188, 180 188 C 194 188, 212 189, 240 194 L 250 176 C 222 176, 200 162, 180 144 Z" />
+    <!-- Tier 3 vermilion story -->
+    <path data-role="kiyomizu-pagoda-shu" data-flow="vertical" fill="#E9492A"
+      d="M 150 190 L 210 190 L 212 230 L 148 230 Z" />
+    <!-- Tier 2 (middle) upturned roof -->
+    <path data-role="kiyomizu-pagoda-roof" data-flow="horizontal" fill="#433B36"
+      d="M 146 224 C 130 238, 114 246, 94 246 L 104 266 C 142 260, 164 259, 180 259 C 196 259, 218 260, 256 266 L 266 246 C 246 246, 230 238, 214 224 Z" />
+    <!-- Tier 2 vermilion story -->
+    <path data-role="kiyomizu-pagoda-shu" data-flow="vertical" fill="#E9492A"
+      d="M 140 262 L 220 262 L 222 306 L 138 306 Z" />
+    <!-- Tier 1 (lower) upturned roof -->
+    <path data-role="kiyomizu-pagoda-roof" data-flow="horizontal" fill="#3F3732"
+      d="M 134 300 C 116 314, 98 322, 78 322 L 88 342 C 132 336, 160 335, 180 335 C 200 335, 228 336, 272 342 L 282 322 C 262 322, 244 314, 226 300 Z" />
+    <!-- Tier 1 vermilion base hall -->
+    <path data-role="kiyomizu-pagoda-shu" data-flow="vertical" fill="#D94224"
+      d="M 132 338 L 228 338 L 230 388 L 130 388 Z" />
+
+    <!-- Soft distant forest canopy cradling the pagoda base -->
+    <path data-role="kiyomizu-forest-far" data-flow="radial" fill="#638458" opacity="0.86"
+      d="M 52 384 C 98 352, 152 362, 198 370 C 254 352, 314 366, 362 406 C 324 434, 134 440, 56 424 Z" />
+
+    <!-- Luminous drifting summer valley kasumi mist cleanly separating pagoda ridge from foreground stage -->
+    <path data-role="kiyomizu-mist" data-flow="horizontal" fill="#F6F0E4" opacity="0.90"
+      d="M 40 416 Q 176 392, 314 416 Q 402 430, 466 414 Q 422 486, 294 498 Q 160 510, 42 480 Z" />
+    <path data-role="kiyomizu-mist" data-flow="horizontal" fill="#FFFBF0" opacity="0.72"
+      d="M 526 154 Q 634 134, 738 158 Q 716 196, 622 200 Q 554 202, 514 180 Z" />
+
+    <!-- Far wooded valley backing the ravine behind the wooden stage -->
+    <path data-role="kiyomizu-forest-far" data-flow="radial" fill="#5D7E52" opacity="0.82"
+      d="M 68 548 C 194 496, 368 504, 548 486 C 646 474, 718 492, 748 548 C 760 648, 750 778, 716 864 C 556 908, 268 906, 84 858 C 52 762, 48 638, 68 548 Z" />
+  </g>
+
+  <g id="mid" data-layer="mid">
+    <!-- Organic staggered mid-ground wooded cliff slopes flanking the wooden scaffolding -->
+    <path data-role="kiyomizu-foliage-mid" data-flow="radial" fill="#547549"
+      d="M 58 564 C 102 512, 186 504, 258 544 C 296 578, 292 688, 284 804 C 194 842, 102 826, 56 774 C 36 706, 38 614, 58 564 Z" />
+    <path data-role="kiyomizu-foliage-mid" data-flow="radial" fill="#4C6D42"
+      d="M 656 468 C 702 448, 742 478, 756 544 C 770 634, 760 742, 732 822 C 682 850, 642 824, 624 762 C 616 668, 624 538, 656 468 Z" />
+
+    <!-- Deep shadowed ravine pocket directly beneath the stage so the lit ochre timber lattice pops dramatically -->
+    <path data-role="kiyomizu-ravine-shade" data-flow="vertical" fill="#2A3424"
+      d="M 274 544 L 708 540 L 692 842 Q 498 894, 286 862 Z" />
+
+    <!-- Subtle recessed dark-umber second-row timber pillars (depth without clutter) -->
+    <path data-role="kiyomizu-wood-dark" data-flow="vertical" fill="#4A2A19"
+      d="M 326 550 L 339 550 L 339 852 L 326 852 Z M 394 550 L 407 550 L 407 862 L 394 862 Z M 462 550 L 475 550 L 475 864 L 462 864 Z M 530 550 L 543 550 L 543 850 L 530 850 Z M 596 550 L 609 550 L 609 826 L 596 826 Z" />
+
+    <!-- Primary front-row towering Kakezukuri wooden pillars (clean architectural rhythm in warm ochre & burnt sienna) -->
+    <path data-role="kiyomizu-pillar" data-flow="vertical" fill="#A65D2E"
+      d="M 282 544 L 304 544 L 306 878 L 280 878 Z" />
+    <path data-role="kiyomizu-pillar" data-flow="vertical" fill="#B06634"
+      d="M 352 544 L 372 544 L 374 888 L 350 888 Z" />
+    <path data-role="kiyomizu-pillar" data-flow="vertical" fill="#A2592B"
+      d="M 422 544 L 442 544 L 444 892 L 420 892 Z" />
+    <path data-role="kiyomizu-pillar" data-flow="vertical" fill="#AC6231"
+      d="M 490 544 L 510 544 L 510 884 L 488 884 Z" />
+    <path data-role="kiyomizu-pillar" data-flow="vertical" fill="#9D5529"
+      d="M 556 544 L 574 544 L 574 862 L 554 862 Z" />
+    <path data-role="kiyomizu-pillar" data-flow="vertical" fill="#924E25"
+      d="M 620 544 L 638 544 L 638 828 L 618 828 Z" />
+    <path data-role="kiyomizu-pillar" data-flow="vertical" fill="#824420"
+      d="M 678 544 L 694 544 L 694 790 L 676 790 Z" />
+
+    <!-- Horizontal interlocking Nuki tie-beams binding all pillars across 4 soaring tiers -->
+    <path data-role="kiyomizu-beam" data-flow="horizontal" fill="#BA703A"
+      d="M 270 584 Q 490 580, 704 574 L 704 590 Q 490 596, 270 600 Z" />
+    <path data-role="kiyomizu-beam" data-flow="horizontal" fill="#AE6432"
+      d="M 274 654 Q 488 650, 696 644 L 696 659 Q 488 665, 274 670 Z" />
+    <path data-role="kiyomizu-beam" data-flow="horizontal" fill="#A0592B"
+      d="M 278 726 Q 484 722, 686 716 L 686 730 Q 484 736, 278 740 Z" />
+    <path data-role="kiyomizu-beam" data-flow="horizontal" fill="#924E25"
+      d="M 282 794 Q 476 790, 654 784 L 654 798 Q 476 804, 282 808 Z" />
+
+    <!-- Heavy cantilevered stage support beam & deep shadow band -->
+    <path data-role="kiyomizu-wood-dark" data-flow="horizontal" fill="#4B2B19"
+      d="M 252 532 Q 490 528, 720 520 L 718 548 Q 490 556, 254 560 Z" />
+
+    <!-- Iconic sunlit Kiyomizu Stage veranda deck & wooden balustrade (Koran) -->
+    <path data-role="kiyomizu-stage-wood" data-flow="horizontal" fill="#CC8242"
+      d="M 238 492 Q 488 488, 730 480 L 728 503 Q 488 511, 240 515 Z" />
+    <path data-role="kiyomizu-wood-dark" data-flow="horizontal" fill="#5A351E"
+      d="M 248 513 Q 488 509, 722 502 L 722 526 Q 488 532, 250 536 Z" />
+    <!-- Vertical balustrade posts along the stage front -->
+    <path data-role="kiyomizu-stage-wood" data-flow="vertical" fill="#D08846"
+      d="M 246 488 L 260 488 L 260 536 L 246 536 Z M 328 488 L 340 488 L 340 534 L 328 534 Z M 410 486 L 422 486 L 422 532 L 410 532 Z M 490 484 L 502 484 L 502 530 L 490 530 Z M 570 482 L 582 482 L 582 528 L 570 528 Z M 650 480 L 662 480 L 662 524 L 650 524 Z M 714 478 L 726 478 L 726 522 L 714 522 Z" />
+
+    <!-- Main Hall recessed timber sanctuary beneath the deep hinoki eaves -->
+    <path data-role="kiyomizu-hall-wall" data-flow="horizontal" fill="#44291A"
+      d="M 290 426 L 710 416 L 710 484 Q 500 490, 290 494 Z" />
+    <path data-role="kiyomizu-pillar" data-flow="vertical" fill="#925128"
+      d="M 312 430 L 330 430 L 330 492 L 312 492 Z M 402 428 L 420 428 L 420 490 L 402 490 Z M 496 424 L 514 424 L 514 488 L 496 488 Z M 590 422 L 608 422 L 608 486 L 590 486 Z M 676 420 L 694 420 L 694 482 L 676 482 Z" />
+
+    <!-- Grand Hinoki-bark Roof (Hiwadabuki) — sweeping curved lower porch eaves (Hisashi) with graceful upturned sori tips -->
+    <path data-role="kiyomizu-roof" data-flow="horizontal" fill="#433C37"
+      d="M 278 378 L 728 370 C 744 392, 762 406, 782 408 L 764 434 C 654 442, 484 446, 218 444 L 198 416 C 232 412, 258 398, 278 378 Z" />
+
+    <!-- Grand Hinoki-bark Upper Monumental Curved Roof (graceful concave swoop & flared corner eaves) -->
+    <path data-role="kiyomizu-roof" data-flow="slope" fill="#4C443E"
+      d="M 398 242 Q 528 250, 666 238 C 692 296, 728 344, 778 368 L 760 394 C 632 404, 464 408, 236 400 L 218 372 C 292 344, 354 296, 398 242 Z" />
+
+    <!-- Sculptural sunlit cypress-bark roof planes giving architectural thickness & gentle glow -->
+    <path data-role="kiyomizu-roof-light" data-flow="slope" fill="#70655B" opacity="0.82"
+      d="M 404 252 Q 526 260, 656 248 C 674 288, 696 322, 724 350 C 606 360, 454 364, 282 356 C 336 324, 376 290, 404 252 Z" />
+    <path data-role="kiyomizu-roof-light" data-flow="horizontal" fill="#665C53" opacity="0.72"
+      d="M 284 390 C 464 396, 616 394, 738 384 L 750 404 C 622 414, 464 416, 254 412 Z" />
+
+    <!-- Sweeping dark charcoal roof ridge beam (Mune) with upturned gable ends -->
+    <path data-role="kiyomizu-roof-ridge" data-flow="horizontal" fill="#2D2723"
+      d="M 380 226 Q 530 244, 684 222 L 672 250 Q 530 264, 392 252 Z" />
+
+    <!-- Sunlit foliage bursts peeking along mid cliffside -->
+    <path data-role="kiyomizu-foliage-sunlit" data-flow="radial" fill="#82A268"
+      d="M 88 566 C 132 532, 204 536, 246 572 C 228 610, 142 614, 88 566 Z" />
+    <path data-role="kiyomizu-foliage-sunlit" data-flow="radial" fill="#7D9E64"
+      d="M 670 518 C 704 492, 744 504, 756 544 C 740 574, 692 570, 670 518 Z" />
+  </g>
+
+  <g id="near" data-layer="near">
+    <!-- Delicate overhanging summer bamboo/maple sprig entering softly from upper-right (graceful curved lanceolate leaves echoing the bamboo grove) -->
+    <path data-role="kiyomizu-branch-near" data-flow="branch" fill="#32241C"
+      d="M 762 102 C 724 114, 686 130, 650 152 L 654 158 C 690 138, 728 122, 766 112 Z" />
+    <path data-role="kiyomizu-foliage-near" data-flow="branch" fill="#4E7143"
+      d="M 734 116 C 698 130, 666 150, 640 176 C 678 160, 710 140, 740 122 Z" />
+    <path data-role="kiyomizu-foliage-sunlit" data-flow="branch" fill="#7CA063"
+      d="M 744 120 C 718 148, 700 178, 690 212 C 716 184, 736 154, 752 124 Z" />
+    <path data-role="kiyomizu-foliage-near" data-flow="branch" fill="#46693D"
+      d="M 678 142 C 646 158, 618 178, 596 202 C 630 186, 660 166, 684 148 Z" />
+    <path data-role="kiyomizu-foliage-sunlit" data-flow="branch" fill="#84A869"
+      d="M 686 146 C 668 172, 658 198, 656 226 C 674 200, 686 174, 694 150 Z" />
+
+    <!-- Foreground lush summer forest surging organically from the ravine around the base of the wooden stage -->
+    <!-- Bottom-left rich bamboo-green canopy cloud (irregular feathered outer contour — zero straight vertical clip!) -->
+    <path data-role="kiyomizu-foliage-near" data-flow="radial" fill="#4A6B40"
+      d="M 68 762 C 112 708, 198 706, 260 752 C 316 758, 366 794, 384 850 C 388 902, 326 942, 246 940 C 166 938, 92 912, 62 862 C 42 828, 46 786, 68 762 Z" />
+    <path data-role="kiyomizu-foliage-sunlit" data-flow="radial" fill="#7C9E63"
+      d="M 102 758 C 146 724, 218 728, 250 768 C 260 802, 210 828, 160 822 C 110 816, 78 786, 102 758 Z" />
+    <path data-role="kiyomizu-foliage-sunlit" data-flow="radial" fill="#89AC6D"
+      d="M 232 802 C 270 772, 336 782, 356 818 C 362 852, 314 876, 270 868 C 228 860, 210 826, 232 802 Z" />
+
+    <!-- Bottom-right emerald-green cliffside canopy cloud framing the descending timber lattice -->
+    <path data-role="kiyomizu-foliage-near" data-flow="radial" fill="#42633A"
+      d="M 522 818 C 558 768, 620 750, 672 758 C 714 736, 750 762, 754 816 C 758 872, 718 926, 654 938 C 578 950, 498 920, 490 872 C 486 848, 504 834, 522 818 Z" />
+    <path data-role="kiyomizu-foliage-sunlit" data-flow="radial" fill="#77995F"
+      d="M 564 804 C 604 770, 676 774, 704 812 C 712 844, 662 870, 612 862 C 566 856, 542 828, 564 804 Z" />
+
+    <!-- Center-bottom deep ravine foliage tucking softly beneath the middle pillars -->
+    <path data-role="kiyomizu-foliage-near" data-flow="radial" fill="#517347"
+      d="M 358 878 C 402 846, 474 844, 522 876 C 542 912, 494 946, 438 944 C 378 944, 336 910, 358 878 Z" />
+
+    <!-- Subtle foreground gnarled branches tucked cleanly inside the lower foliage -->
+    <path data-role="kiyomizu-branch-near" data-flow="branch" fill="#2E221A"
+      d="M 102 876 C 144 858, 186 846, 230 840 L 232 847 C 188 854, 148 866, 108 884 Z" />
+    <path data-role="kiyomizu-branch-near" data-flow="branch" fill="#2E221A"
+      d="M 712 868 C 668 848, 622 840, 576 838 L 574 846 C 618 848, 664 856, 706 876 Z" />
+
+    <!-- Soft lower kasumi mist dissolving the ravine organically into the warm linen paper -->
+    <path data-role="kiyomizu-mist-low" data-flow="horizontal" fill="#F6F0E4" opacity="0.82"
+      d="M 64 918 Q 236 896, 404 916 Q 574 936, 736 912 L 744 968 Q 578 978, 400 972 Q 222 966, 56 964 Z" />
+  </g>
+
+  <g id="outline" fill="none" stroke="#16110E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Far layer: Crisp ukiyo-e keyblock outlines for the distant Three-Storied Pagoda -->
+    <path data-layer="far" data-weight="0.72" data-ink="sumi"
+      d="M 180 98 L 180 150" />
+    <path data-layer="far" data-weight="0.82" data-ink="sumi"
+      d="M 112 178 C 140 176, 160 162, 180 144 C 200 162, 220 176, 248 178 M 122 193 C 154 188, 206 188, 238 193" />
+    <path data-layer="far" data-weight="0.84" data-ink="sumi"
+      d="M 96 248 C 116 246, 132 238, 146 224 M 214 224 C 228 238, 244 246, 264 248 M 106 265 C 146 260, 214 260, 254 265" />
+    <path data-layer="far" data-weight="0.86" data-ink="sumi"
+      d="M 80 324 C 100 322, 118 314, 134 300 M 226 300 C 242 314, 260 322, 280 324 M 90 341 C 138 335, 222 335, 270 341" />
+    <path data-layer="far" data-weight="0.66" data-ink="bark"
+      d="M 150 193 L 149 225 M 210 193 L 211 225 M 140 265 L 139 301 M 220 265 L 221 301 M 132 341 L 131 378 M 228 341 L 229 378" />
+
+    <!-- Mid layer: Sweeping Hinoki roof calligraphic ridge & concave upturned eaves -->
+    <path data-layer="mid" data-weight="1.22" data-ink="sumi"
+      d="M 382 230 Q 530 246, 682 226 M 394 250 Q 530 262, 670 248" />
+    <path data-layer="mid" data-weight="1.18" data-ink="sumi"
+      d="M 398 244 C 354 296, 292 344, 220 374 L 238 399 C 464 407, 632 403, 758 393 L 776 368 C 728 344, 692 296, 666 240" />
+    <path data-layer="mid" data-weight="1.08" data-ink="sumi"
+      d="M 276 380 C 258 400, 232 412, 200 418 L 220 443 C 484 445, 654 441, 762 433 L 780 408 C 762 406, 744 392, 728 372" />
+
+    <!-- Mid layer: Kiyomizu stage balustrade & cantilevered deck -->
+    <path data-layer="mid" data-weight="1.06" data-ink="bark"
+      d="M 240 493 Q 488 489, 728 481 M 242 514 Q 488 510, 726 503 M 254 550 Q 490 546, 716 538" />
+
+    <!-- Mid layer: Towering Kakezukuri wooden pillars (strictly aligned & ending inside lower foliage) -->
+    <path data-layer="mid" data-weight="0.96" data-ink="bark"
+      d="M 284 550 L 283 830 M 303 550 L 304 826" />
+    <path data-layer="mid" data-weight="0.94" data-ink="bark"
+      d="M 353 550 L 352 848 M 371 550 L 372 848" />
+    <path data-layer="mid" data-weight="0.94" data-ink="bark"
+      d="M 423 550 L 422 862 M 441 550 L 442 862" />
+    <path data-layer="mid" data-weight="0.92" data-ink="bark"
+      d="M 491 550 L 490 858 M 509 550 L 509 856" />
+    <path data-layer="mid" data-weight="0.88" data-ink="bark"
+      d="M 557 550 L 556 822 M 573 550 L 573 818" />
+    <path data-layer="mid" data-weight="0.86" data-ink="bark"
+      d="M 621 550 L 620 794 M 637 550 L 637 790" />
+    <path data-layer="mid" data-weight="0.80" data-ink="bark"
+      d="M 679 550 L 678 764 M 693 550 L 693 762" />
+
+    <!-- Mid layer: Interlocking horizontal Nuki tie-beams -->
+    <path data-layer="mid" data-weight="0.92" data-ink="bark"
+      d="M 272 586 Q 490 582, 702 576 M 272 598 Q 490 594, 702 588" />
+    <path data-layer="mid" data-weight="0.88" data-ink="bark"
+      d="M 276 656 Q 488 652, 694 646 M 276 668 Q 488 664, 694 658" />
+    <path data-layer="mid" data-weight="0.86" data-ink="bark"
+      d="M 280 728 Q 484 724, 684 718 M 280 738 Q 484 734, 684 728" />
+    <path data-layer="mid" data-weight="0.82" data-ink="bark"
+      d="M 284 796 Q 476 792, 650 786" />
+
+    <!-- Near layer: Subtle calligraphic accents tucked strictly inside the upper-right sprig & lower ravine branches -->
+    <path data-layer="near" data-weight="0.60" data-ink="bark"
+      d="M 758 106 C 722 118, 686 134, 654 154 M 734 120 C 702 136, 672 154, 646 172 M 678 146 C 650 162, 624 180, 602 198" />
+    <path data-layer="near" data-weight="0.58" data-ink="bark"
+      d="M 108 878 C 148 860, 188 850, 228 844 M 704 870 C 662 852, 618 844, 578 842" />
+  </g>
+</svg>

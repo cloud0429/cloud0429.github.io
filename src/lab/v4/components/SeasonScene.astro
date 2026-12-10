@@ -1,0 +1,111 @@
+---
+interface Props {
+  scene:
+    | "spring-hero"
+    | "summer-bamboo"
+    | "summer-chime"
+    | "summer-fence"
+    | "summer-kiyomizu"
+    | "autumn-maple"
+    | "autumn-tsutenkyo"
+    | "winter-fuji"
+    | "winter-otaru";
+}
+
+const { scene } = Astro.props;
+const fallback = `/lab/v4/scenes/${scene}.webp`;
+const isSpring = scene === "spring-hero";
+const isBamboo = scene === "summer-bamboo";
+const isZeroParallax = scene === "summer-fence" || scene === "summer-chime";
+const interactions = {
+  "spring-hero": "wind",
+  "summer-bamboo": "sway",
+  "summer-chime": "chime",
+  "summer-fence": "fence",
+  "summer-kiyomizu": "sway",
+  "autumn-maple": "shake",
+  "autumn-tsutenkyo": "shake",
+  "winter-fuji": "melt",
+  "winter-otaru": "melt",
+} as const;
+const layers = isZeroParallax
+  ? [
+      { name: "far", depth: 0 },
+      { name: "mid", depth: 0 },
+      { name: "near", depth: 0 },
+    ]
+  : [
+      { name: "far", depth: isSpring ? -0.35 : -0.2 },
+      { name: "mid", depth: 0 },
+      { name: "near", depth: isSpring ? 0.3 : 0.12 },
+    ];
+const chimeFallback = "/lab/v4/scenes/summer-chime.webp";
+const fenceFallback = "/lab/v4/scenes/summer-fence.webp";
+const flatLayers = [
+  { name: "far", depth: 0 },
+  { name: "mid", depth: 0 },
+  { name: "near", depth: 0 },
+];
+---
+{isBamboo ? (
+  <div class="v4-scene--summer-stack" aria-hidden="true">
+    <div
+      class="v4-scene v4-scene--summer-bamboo"
+      data-v4-painter="scene"
+      data-v4-scene="summer-bamboo"
+      data-v4-interact="sway"
+      data-v4-cursor-mode="canvas"
+    >
+      <div class="v4-painter-fallback" style={`--v4-scene-fallback: url("${fallback}")`}>
+        <img src={fallback} alt="" hidden />
+      </div>
+      {layers.map(({ name, depth }) => (
+        <div data-v4-layer={name} data-depth={depth}><canvas></canvas></div>
+      ))}
+    </div>
+    <div
+      class="v4-scene v4-scene--summer-chime"
+      data-v4-painter="scene"
+      data-v4-scene="summer-chime"
+      data-v4-interact="chime"
+      data-v4-cursor-mode="canvas"
+    >
+      <div class="v4-painter-fallback" style={`--v4-scene-fallback: url("${chimeFallback}")`}>
+        <img src={chimeFallback} alt="" hidden />
+      </div>
+      {flatLayers.map(({ name, depth }) => (
+        <div data-v4-layer={name} data-depth={depth}><canvas></canvas></div>
+      ))}
+    </div>
+    <div
+      class="v4-scene v4-scene--summer-fence"
+      data-v4-painter="scene"
+      data-v4-scene="summer-fence"
+      data-v4-interact="fence"
+      data-v4-cursor-mode="canvas"
+    >
+      <div class="v4-painter-fallback" style={`--v4-scene-fallback: url("${fenceFallback}")`}>
+        <img src={fenceFallback} alt="" hidden />
+      </div>
+      {flatLayers.map(({ name, depth }) => (
+        <div data-v4-layer={name} data-depth={depth}><canvas></canvas></div>
+      ))}
+    </div>
+  </div>
+) : (
+  <div
+    class:list={["v4-scene", `v4-scene--${scene}`]}
+    data-v4-painter="scene"
+    data-v4-scene={scene}
+    data-v4-interact={interactions[scene]}
+    data-v4-cursor-mode="canvas"
+    aria-hidden="true"
+  >
+    <div class="v4-painter-fallback" style={`--v4-scene-fallback: url("${fallback}")`}>
+      <img src={fallback} alt="" hidden />
+    </div>
+    {layers.map(({ name, depth }) => (
+      <div data-v4-layer={name} data-depth={depth}><canvas></canvas></div>
+    ))}
+  </div>
+)}

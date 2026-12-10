@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 240" width="1440" height="240">
+  <!-- Autumn Maple: Panoramic Sweeping Japanese Maple Bough for Charcoal Gallery Wall (#16110E) -->
+  <g id="far" data-layer="far">
+    <!-- Subtle warm ember-lacquer atmospheric glow along the bough axis -->
+    <path data-role="autumn-glow" data-flow="horizontal" fill="#3D1F15" opacity="0.56"
+      d="M 0 18 Q 360 0, 720 34 Q 1080 62, 1440 16 L 1440 226 Q 1060 238, 700 208 Q 340 180, 0 222 Z" />
+
+    <!-- Distant shadowy secondary autumn twigs -->
+    <path data-role="maple-far-branch" data-flow="branch" fill="#36241C" opacity="0.72"
+      d="M 110 198 C 280 158, 460 132, 668 122 L 670 130 C 464 142, 286 168, 118 208 Z" />
+    <path data-role="maple-far-branch" data-flow="branch" fill="#36241C" opacity="0.72"
+      d="M 790 88 C 960 58, 1130 44, 1340 50 L 1340 58 C 1132 54, 964 68, 796 96 Z" />
+
+    <!-- Distant shadowed crimson maple leaf silhouettes -->
+    <path data-role="maple-far-leaf" data-flow="radial" fill="#6F1F1B" opacity="0.65"
+      d="M 270 176 L 246 164 L 262 154 L 248 128 L 274 140 L 284 114 L 296 142 L 324 130 L 308 156 L 330 168 L 296 172 L 286 190 Z" />
+    <path data-role="maple-far-leaf" data-flow="radial" fill="#7D261C" opacity="0.62"
+      d="M 594 142 L 570 130 L 586 120 L 572 94 L 598 106 L 608 80 L 620 108 L 648 96 L 632 122 L 654 134 L 620 138 L 610 156 Z" />
+    <path data-role="maple-far-leaf" data-flow="radial" fill="#6C1E1A" opacity="0.64"
+      d="M 1030 78 L 1006 66 L 1022 56 L 1008 30 L 1034 42 L 1044 16 L 1056 44 L 1084 32 L 1068 58 L 1090 70 L 1056 74 L 1046 92 Z" />
+  </g>
+
+  <g id="mid" data-layer="mid">
+    <!-- Primary gnarled maple bough sweeping edge-to-edge across the 1440x240 gallery frieze -->
+    <path data-role="maple-branch" data-flow="branch" fill="#4C3528"
+      d="M -20 82 C 148 108, 304 148, 488 144 C 668 140, 826 88, 1020 104 C 1188 118, 1326 154, 1460 134 L 1460 148 C 1324 168, 1184 134, 1016 120 C 824 104, 668 158, 484 162 C 298 166, 140 126, -20 104 Z" />
+    <!-- Upper-left fork -->
+    <path data-role="maple-branch" data-flow="branch" fill="#4C3528"
+      d="M 226 128 C 314 92, 412 64, 526 48 L 528 57 C 418 74, 324 102, 240 138 Z" />
+    <!-- Mid-lower fork -->
+    <path data-role="maple-branch" data-flow="branch" fill="#4C3528"
+      d="M 628 134 C 710 166, 796 190, 902 198 L 900 207 C 790 200, 702 176, 616 144 Z" />
+    <!-- Right ascending fork -->
+    <path data-role="maple-branch" data-flow="branch" fill="#4C3528"
+      d="M 960 110 C 1066 74, 1178 48, 1308 38 L 1310 47 C 1184 58, 1074 84, 972 120 Z" />
+
+    <!-- Iconic 7-lobed Japanese Maple (Momiji) Clusters sweeping across the full horizontal banner -->
+    <!-- Far left -->
+    <path data-role="maple-leaf" data-flow="radial" fill="#B7282E"
+      d="M 104 128 L 64 114 L 88 100 L 58 66 L 98 76 L 102 32 L 126 70 L 166 44 L 148 82 L 190 82 L 154 106 L 170 128 L 130 120 L 116 146 Z" />
+    <path data-role="maple-highlight" data-flow="radial" fill="#E9492A"
+      d="M 206 168 L 172 156 L 190 144 L 166 116 L 200 124 L 206 88 L 224 118 L 258 98 L 242 130 L 276 132 L 246 150 L 260 170 L 228 162 L 214 184 Z" />
+
+    <!-- Left-center upper cluster -->
+    <path data-role="maple-highlight" data-flow="radial" fill="#E9492A"
+      d="M 382 104 L 344 92 L 366 78 L 338 46 L 378 56 L 382 14 L 406 50 L 444 26 L 426 62 L 466 62 L 432 84 L 448 104 L 408 98 L 394 122 Z" />
+    <path data-role="maple-gold" data-flow="radial" fill="#D4862E"
+      d="M 498 86 L 466 74 L 484 62 L 462 34 L 494 42 L 500 10 L 518 38 L 550 18 L 534 50 L 566 50 L 538 70 L 550 88 L 518 82 L 506 102 Z" />
+
+    <!-- Center cluster -->
+    <path data-role="maple-leaf" data-flow="radial" fill="#B7282E"
+      d="M 526 176 L 484 162 L 510 148 L 478 112 L 520 122 L 526 76 L 552 114 L 594 86 L 574 126 L 618 124 L 578 152 L 598 176 L 554 168 L 538 196 Z" />
+    <path data-role="maple-highlight" data-flow="radial" fill="#E9492A"
+      d="M 688 152 L 652 138 L 674 126 L 646 94 L 684 104 L 690 62 L 712 96 L 748 72 L 732 108 L 768 108 L 736 130 L 752 150 L 714 144 L 700 168 Z" />
+    <path data-role="maple-gold" data-flow="radial" fill="#D98B32"
+      d="M 812 204 L 778 192 L 798 180 L 774 150 L 808 158 L 814 122 L 834 152 L 866 132 L 850 164 L 884 164 L 854 184 L 868 204 L 834 196 L 820 218 Z" />
+
+    <!-- Right-center cluster -->
+    <path data-role="maple-leaf" data-flow="radial" fill="#B7282E"
+      d="M 946 136 L 904 122 L 928 108 L 896 74 L 938 84 L 944 38 L 970 76 L 1012 48 L 992 88 L 1036 86 L 996 114 L 1016 138 L 972 130 L 956 158 Z" />
+    <path data-role="maple-highlight" data-flow="radial" fill="#E9492A"
+      d="M 1118 120 L 1080 106 L 1102 94 L 1074 62 L 1112 72 L 1118 30 L 1140 64 L 1176 40 L 1160 76 L 1198 76 L 1164 98 L 1180 118 L 1142 112 L 1128 136 Z" />
+
+    <!-- Far right cluster -->
+    <path data-role="maple-gold" data-flow="radial" fill="#D4862E"
+      d="M 1244 82 L 1212 70 L 1230 58 L 1206 30 L 1238 38 L 1244 8 L 1262 34 L 1294 16 L 1278 46 L 1312 46 L 1282 66 L 1296 84 L 1264 78 L 1252 98 Z" />
+    <path data-role="maple-leaf" data-flow="radial" fill="#B7282E"
+      d="M 1322 178 L 1280 164 L 1304 150 L 1274 116 L 1316 126 L 1322 82 L 1346 118 L 1388 92 L 1368 130 L 1412 128 L 1372 156 L 1392 178 L 1348 170 L 1334 198 Z" />
+  </g>
+
+  <g id="near" data-layer="near">
+    <!-- Crisp foreground momiji accents for rich depth parallax -->
+    <path data-role="maple-highlight" data-flow="radial" fill="#E9492A"
+      d="M 326 208 L 284 192 L 310 176 L 278 136 L 322 148 L 328 96 L 356 138 L 402 108 L 380 152 L 426 150 L 384 182 L 404 206 L 360 198 L 342 228 Z" />
+    <path data-role="maple-leaf" data-flow="radial" fill="#C42B2F"
+      d="M 1066 206 L 1024 190 L 1050 174 L 1018 136 L 1062 148 L 1068 96 L 1096 138 L 1142 108 L 1120 152 L 1166 150 L 1124 182 L 1144 206 L 1100 198 L 1082 228 Z" />
+    <!-- Drifting autumn leaves -->
+    <path data-role="maple-gold" data-flow="radial" fill="#E09438"
+      d="M 758 64 L 734 54 L 748 44 L 730 22 L 754 30 L 758 6 L 774 28 L 798 12 L 786 36 L 810 36 L 788 52 L 798 66 L 772 60 L 762 76 Z" />
+    <path data-role="maple-highlight" data-flow="radial" fill="#E9492A"
+      d="M 152 204 L 128 194 L 142 184 L 124 162 L 148 170 L 152 144 L 168 166 L 192 150 L 180 174 L 204 174 L 182 190 L 192 204 L 166 198 L 156 214 Z" />
+  </g>
+
+  <g id="outline" fill="none" stroke="#16110E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Bough ink contours (mid layer) -->
+    <path data-layer="mid" data-weight="1.3"
+      d="M -20 82 C 148 108, 304 148, 488 144 C 668 140, 826 88, 1020 104 C 1188 118, 1326 154, 1460 134" />
+    <path data-layer="mid" data-weight="1.05"
+      d="M 226 128 C 314 92, 412 64, 526 48 M 628 134 C 710 166, 796 190, 902 198 M 960 110 C 1066 74, 1178 48, 1308 38" />
+    <!-- Palmate leaf radial veins (mid layer) -->
+    <path data-layer="mid" data-weight="0.85"
+      d="M 116 118 L 102 36 M 116 118 L 62 70 M 116 118 L 162 48 M 394 94 L 382 18 M 394 94 L 342 50 M 394 94 L 440 30" />
+    <path data-layer="mid" data-weight="0.85"
+      d="M 538 164 L 526 80 M 538 164 L 482 116 M 538 164 L 590 90 M 700 140 L 690 66 M 700 140 L 650 98 M 700 140 L 744 76" />
+    <path data-layer="mid" data-weight="0.85"
+      d="M 956 126 L 944 42 M 956 126 L 900 78 M 956 126 L 1008 52 M 1128 108 L 1118 34 M 1334 166 L 1322 86 M 1334 166 L 1384 96" />
+    <!-- Near layer crisp maple outlines & veins -->
+    <path data-layer="near" data-weight="1.0"
+      d="M 326 208 L 284 192 L 310 176 L 278 136 L 322 148 L 328 96 L 356 138 L 402 108 L 380 152 L 426 150 L 384 182 L 404 206 L 360 198 L 342 228 Z" />
+    <path data-layer="near" data-weight="0.85"
+      d="M 342 192 L 328 102 M 342 192 L 282 140 M 342 192 L 398 112" />
+    <path data-layer="near" data-weight="1.0"
+      d="M 1066 206 L 1024 190 L 1050 174 L 1018 136 L 1062 148 L 1068 96 L 1096 138 L 1142 108 L 1120 152 L 1166 150 L 1124 182 L 1144 206 L 1100 198 L 1082 228 Z" />
+    <path data-layer="near" data-weight="0.85"
+      d="M 1082 192 L 1068 102 M 1082 192 L 1022 140 M 1082 192 L 1138 112" />
+  </g>
+</svg>

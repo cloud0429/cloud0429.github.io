@@ -1,0 +1,32 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../lab/v4/Layout.astro";
+import Masthead from "../lab/v4/components/Masthead.astro";
+import SeasonScene from "../lab/v4/components/SeasonScene.astro";
+import Hero from "../lab/v4/components/Hero.astro";
+import BioSpread from "../lab/v4/components/BioSpread.astro";
+import ProjectsGallery from "../lab/v4/components/ProjectsGallery.astro";
+import Colophon from "../lab/v4/components/Colophon.astro";
+
+const [projects, notes] = await Promise.all([
+  getCollection("ibProjects"),
+  getCollection("notes"),
+]);
+for (const entries of [projects, notes]) {
+  entries.sort((a, b) => a.data.order - b.data.order);
+}
+---
+<Layout>
+  <Masthead />
+  <main id="main-content" tabindex="-1">
+    <Hero />
+    <div id="season-summer" class="v4-summer" data-v4-season="summer" data-parallax-scope>
+      <div class="v4-summer-copy">
+        <BioSpread notes={notes} />
+      </div>
+      <SeasonScene scene="summer-bamboo" />
+    </div>
+    <ProjectsGallery projects={projects} />
+  </main>
+  <Colophon />
+</Layout>

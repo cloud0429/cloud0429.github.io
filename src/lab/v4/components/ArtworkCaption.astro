@@ -1,0 +1,12 @@
+---
+import type { Artwork } from "../data/artworks";
+
+interface Props { artwork: Artwork; number: number; note?: string }
+const { artwork, number, note } = Astro.props;
+---
+<figcaption class="v4-art-caption">
+  <span lang="en">FIG. {String(number).padStart(2, "0")} · {artwork.artist},</span>
+  <a href={artwork.sourceUrl} target="_blank" rel="noopener noreferrer">《{artwork.titleZh}》</a>
+  <span lang="en">({artwork.date}) · {artwork.museumShort} · CC0</span>
+  {note && <span class="v4-art-note">{note}</span>}
+</figcaption>

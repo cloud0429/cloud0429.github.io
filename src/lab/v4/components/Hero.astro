@@ -1,0 +1,18 @@
+---
+import { portfolio } from "../../../data/profile";
+import SeasonScene from "./SeasonScene.astro";
+import { localized, text } from "./localize";
+---
+<section id="season-spring" class="v4-hero" aria-labelledby="v4-name" data-v4-season="spring" data-v4-theme-surface="paper" data-parallax-scope>
+  <span id="cover" class="v4-season-alias" aria-hidden="true"></span>
+  <div class="v4-cover-rule" data-v4-opening="rule" aria-hidden="true"></div>
+  <h1 id="v4-name" class="v4-visually-hidden" {...localized(portfolio.name)}>{portfolio.name.zh}</h1>
+  <div class="v4-hero-paint">
+    <p class="v4-cover-inscription v4-cover-inscription--left" {...text("知行合一", "Unite knowing and doing")}>知行合一</p>
+    <SeasonScene scene="spring-hero" />
+    <p class="v4-cover-inscription v4-cover-inscription--right" {...text("格物致知", "Inquire to understand")}>格物致知</p>
+  </div>
+  <div class="v4-cover-copy">
+    <a class="v4-scroll-link v4-micro" href="#notes" data-v4-cursor-mode="link" {...text("知行录 ↓", "Field Notes ↓")}>知行录 ↓</a>
+  </div>
+</section>

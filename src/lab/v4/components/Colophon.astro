@@ -1,0 +1,46 @@
+---
+import { portfolio, siteName } from "../../../data/profile";
+import SeasonScene from "./SeasonScene.astro";
+import { artworks } from "../data/artworks";
+import { localized, painted, text } from "./localize";
+
+const { github, email } = portfolio.contact;
+const title = { zh: "与我联系", en: "Get in Touch" };
+---
+<footer id="season-winter" class="v4-colophon" aria-labelledby="v4-contact-title" data-v4-season="winter" data-v4-theme-surface="ink" data-parallax-scope>
+  <span id="contact" class="v4-season-alias" aria-hidden="true"></span>
+  <div class="v4-pace v4-pace--winter" data-v4-pace>
+    <SeasonScene scene="winter-otaru" />
+  </div>
+  <div class="v4-wrap">
+    <div class="v4-heading-paint" data-depth="0" data-v4-painter="heading" {...painted(title)}>
+      <h2 id="v4-contact-title" class="v4-heading-text" {...localized(title)}>{title.zh}</h2>
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    <div id="cv" class="v4-colophon-cv">
+      <h3 id="v4-cv-title" {...text("简历", "CV")}>简历</h3>
+      <p><strong {...localized(portfolio.name)}>{portfolio.name.zh}</strong> · <span {...localized(portfolio.role)}>{portfolio.role.zh}</span></p>
+    </div>
+    <div class="v4-contact-band">
+      <ul>
+        {email && <li><a href={`mailto:${email}`} data-v4-cursor-mode="link">{email}</a></li>}
+        {github && <li><a href={`https://github.com/${github}`} data-v4-cursor-mode="link">GitHub ↗</a></li>}
+      </ul>
+    </div>
+    <p class="v4-ukiyoe-credit" {...text("浮世绘调色参考：北斋、广重、春信（AIC · CC0）", "Ukiyo-e palette references: Hokusai, Hiroshige, and Harunobu (AIC · CC0)")}>浮世绘调色参考：北斋、广重、春信（AIC · CC0）</p>
+    <details class="v4-credits" id="artwork-credits">
+      <summary {...text("笔触色彩取自梵高、莫奈、塞尚、透纳的公有领域画作（Met / AIC · CC0）", "Brush palettes draw on public-domain paintings by Van Gogh, Monet, Cézanne, and Turner (Met / AIC · CC0)")}>笔触色彩取自梵高、莫奈、塞尚、透纳的公有领域画作（Met / AIC · CC0）</summary>
+      <ul>
+        {Object.values(artworks).map((artwork) => (
+          <li><a href={artwork.sourceUrl} target="_blank" rel="noopener noreferrer" {...text(`《${artwork.titleZh}》`, artwork.title)}>《{artwork.titleZh}》</a><br /><span lang="en">{artwork.artist} · {artwork.date} · {artwork.museumShort} · CC0</span></li>
+        ))}
+      </ul>
+    </details>
+  </div>
+  <div class="v4-colophon-bar">
+    <div class="v4-wrap v4-micro">
+      <p>© <span lang="zh-CN">{siteName.zh}</span> <span lang="ja-Latn">{siteName.en}</span> · <span lang="en">Instrument Serif (OFL)</span></p>
+      <a href="#season-spring" data-v4-cursor-mode="link" {...text("↑ 回到封面", "↑ Back to cover")}>↑ 回到封面</a>
+    </div>
+  </div>
+</footer>

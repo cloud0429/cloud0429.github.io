@@ -1,0 +1,110 @@
+[
+  {
+    "id": "olist-payments",
+    "order": 1,
+    "title": {
+      "zh": "Olist 巴西电商：支付与履约分析",
+      "en": "Olist Brazilian E-commerce: Payments and Fulfillment"
+    },
+    "summary": {
+      "zh": "不同支付方式和订单履约情况之间有什么关系？用数据检验问题，并按「核心结论 → 数据证据 → 业务 / 支付 / 风控建议」呈现分析。",
+      "en": "How do payment methods relate to order fulfillment? The analysis will present key findings, supporting data, and recommendations for business operations, payments, and risk management."
+    },
+    "tags": [
+      {
+        "zh": "SQL",
+        "en": "SQL"
+      },
+      {
+        "zh": "Python",
+        "en": "Python"
+      },
+      {
+        "zh": "Excel",
+        "en": "Excel"
+      }
+    ],
+    "vignette": "maple-1",
+    "status": "upcoming",
+    "eta": {
+      "zh": "预计 2027 年 1 月",
+      "en": "Expected Jan 2027"
+    }
+  },
+  {
+    "id": "payment-monitoring",
+    "order": 2,
+    "title": {
+      "zh": "支付监控看板",
+      "en": "Payment Monitoring Dashboard"
+    },
+    "summary": {
+      "zh": "GMV 趋势、支付方式与分期占比如何变化？用 Tableau Public 查看取消率和延迟率，定位值得进一步排查的时段。",
+      "en": "How do GMV, payment method shares, and installment shares change over time? The Tableau Public dashboard will track cancellation and delay rates to identify periods worth investigating."
+    },
+    "tags": [
+      {
+        "zh": "Tableau Public",
+        "en": "Tableau Public"
+      }
+    ],
+    "vignette": "maple-2",
+    "status": "upcoming",
+    "eta": {
+      "zh": "预计 2027 年 1 月",
+      "en": "Expected Jan 2027"
+    }
+  },
+  {
+    "id": "japan-ecommerce",
+    "order": 3,
+    "title": {
+      "zh": "日本电商选品与差评痛点分析",
+      "en": "Product Selection and Negative Review Analysis in Japanese E-commerce"
+    },
+    "summary": {
+      "zh": "亚马逊日本站或乐天的日文差评反映了哪些反复出现的痛点？用 AI 对评论聚类，结合日文一手资料，判断哪些需求值得在选品时优先关注。",
+      "en": "What recurring problems appear in Japanese-language reviews on Amazon Japan or Rakuten? AI-assisted clustering and primary Japanese-language sources will help prioritize customer needs for product selection."
+    },
+    "tags": [
+      {
+        "zh": "日本市场",
+        "en": "Japanese market"
+      },
+      {
+        "zh": "评论聚类",
+        "en": "Review clustering"
+      }
+    ],
+    "vignette": "maple-3",
+    "status": "upcoming",
+    "eta": {
+      "zh": "预计 2027 年 2 月",
+      "en": "Expected Feb 2027"
+    }
+  },
+  {
+    "id": "payment-statistics",
+    "order": 4,
+    "title": {
+      "zh": "统计检验实践：支付方式与取消率、物流延迟与差评",
+      "en": "Statistical Testing: Payment Methods and Cancellations, Shipping Delays and Negative Reviews"
+    },
+    "summary": {
+      "zh": "支付方式与订单取消率有关吗？物流延迟是否更常伴随差评？用卡方检验或逻辑回归评估这些关联。",
+      "en": "Are payment methods associated with cancellation rates? Are negative reviews more common when shipments are delayed? Chi-square tests or logistic regression will assess these associations."
+    },
+    "tags": [
+      {
+        "zh": "统计检验",
+        "en": "Statistical testing"
+      }
+    ],
+    "vignette": "maple-4",
+    "status": "upcoming",
+    "eta": {
+      "zh": "预计 2027 年 2 月",
+      "en": "Expected Feb 2027"
+    }
+  }
+]
