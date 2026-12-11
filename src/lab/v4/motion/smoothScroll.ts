@@ -1,21 +1,26 @@
 /**
- * Smooth Scroll Controller: Lenis 1.3 + GSAP ScrollTrigger synchronization.
+ * Scroll Controller: native browser scrolling + GSAP ScrollTrigger.
  *
- * - Keeps `:root` `--v4-scroll-progress` (0..1) updated in both smooth & reduced modes.
- * - Disables Lenis under `prefers-reduced-motion: reduce` (native browser scroll).
- * - Cleans up ticker, Lenis instance, and anchor listeners on Astro View Transitions swap.
+ * Lenis smooth scrolling was removed: on a Mac trackpad its extra easing stacked on top of the
+ * trackpad's own momentum, so the page kept sliding after the fingers stopped. Native scrolling
+ * is smoother and follows the hand.
+ *
+ * - Keeps `:root` `--v4-scroll-progress` (0..1) updated.
+ * - Same-page anchor links still glide (native smooth scroll), landing at the start of a pinned
+ *   section rather than inside its pin spacer. Under `prefers-reduced-motion` they jump.
+ * - Cleans up listeners on Astro View Transitions swap.
+ *
+ * `lenis` stays in the controller shape (always null) so callers fall back to native scrolling.
  */
 
-import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Lenis from "lenis";
 
 export interface SmoothScrollOptions {
   reduced: boolean;
 }
 
 export interface SmoothScrollController {
-  lenis: Lenis | null;
+  lenis: null;
   destroy: () => void;
 }
 
@@ -28,49 +33,25 @@ function updateRootScrollProgress(): void {
 
 export function initSmoothScroll(options: SmoothScrollOptions): SmoothScrollController {
   let destroyed = false;
-  updateRootScrollProgress();
+  let progressFrame: number | null = null;
+  const behavior: ScrollBehavior = options.reduced ? "auto" : "smooth";
 
-  // Reduced motion: restore native browser scrolling, only track CSS scroll progress passively
-  if (options.reduced) {
-    const onNativeScroll = () => {
+  const scheduleProgress = () => {
+    if (destroyed || progressFrame !== null) return;
+    progressFrame = window.requestAnimationFrame(() => {
+      progressFrame = null;
       if (!destroyed) updateRootScrollProgress();
-    };
-    window.addEventListener("scroll", onNativeScroll, { passive: true });
-    window.addEventListener("resize", onNativeScroll, { passive: true });
-    return {
-      lenis: null,
-      destroy() {
-        if (destroyed) return;
-        destroyed = true;
-        window.removeEventListener("scroll", onNativeScroll);
-        window.removeEventListener("resize", onNativeScroll);
-      },
-    };
-  }
-
-  const lenis = new Lenis({
-    duration: 1.15,
-    smoothWheel: true,
-    syncTouch: false,
-  });
-
-  const onLenisScroll = () => {
-    if (destroyed) return;
-    ScrollTrigger.update();
-    updateRootScrollProgress();
+    });
   };
-  lenis.on("scroll", onLenisScroll);
+  updateRootScrollProgress();
+  window.addEventListener("scroll", scheduleProgress, { passive: true });
+  window.addEventListener("resize", scheduleProgress, { passive: true });
 
-  const onTicker = (time: number) => {
-    if (!destroyed) {
-      lenis.raf(time * 1000);
-    }
-  };
-  gsap.ticker.add(onTicker);
-  gsap.ticker.lagSmoothing(0);
-
-  // Smoothly scroll same-page anchor links (e.g. #publications, #top) through Lenis
   const onAnchorClick = (e: MouseEvent) => {
+    // Runs in the capture phase, before Astro's ClientRouter: once this handler calls
+    // preventDefault the router leaves the click alone instead of jumping instantly to the hash
+    // (which would cut the native glide short).
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const target = e.target as Element | null;
     const anchor = target?.closest<HTMLAnchorElement>('a[href^="#"]');
     if (!anchor) return;
@@ -79,7 +60,7 @@ export function initSmoothScroll(options: SmoothScrollOptions): SmoothScrollCont
 
     if (href === "#" || href === "#top") {
       e.preventDefault();
-      lenis.scrollTo(0, { duration: 1.1 });
+      window.scrollTo({ top: 0, behavior });
       return;
     }
 
@@ -87,31 +68,26 @@ export function initSmoothScroll(options: SmoothScrollOptions): SmoothScrollCont
     let fragment = id;
     try { fragment = decodeURIComponent(id); } catch { /* Keep a literal malformed fragment. */ }
     const dest = document.getElementById(fragment);
-    if (dest) {
-      e.preventDefault();
-      lenis.resize();
-      const scrollMarginTop = parseFloat(window.getComputedStyle(dest).scrollMarginTop) || 0;
-      const pinTrigger = ScrollTrigger.getAll().find((st) => st.pin === dest);
-      if (pinTrigger) {
-        const destY = Math.max(0, Math.round(pinTrigger.start - scrollMarginTop));
-        lenis.scrollTo(destY, { duration: 1.15, force: true });
-      } else {
-        lenis.scrollTo(dest, { duration: 1.15, force: true });
-      }
-    }
+    if (!dest) return;
+    e.preventDefault();
+    const scrollMarginTop = parseFloat(window.getComputedStyle(dest).scrollMarginTop) || 0;
+    const pinTrigger = ScrollTrigger.getAll().find((st) => st.pin === dest);
+    const top = pinTrigger
+      ? pinTrigger.start - scrollMarginTop
+      : dest.getBoundingClientRect().top + window.scrollY - scrollMarginTop;
+    window.scrollTo({ top: Math.max(0, Math.round(top)), behavior });
   };
-  document.addEventListener("click", onAnchorClick);
+  document.addEventListener("click", onAnchorClick, true);
 
   return {
-    lenis,
+    lenis: null,
     destroy() {
       if (destroyed) return;
       destroyed = true;
-      document.removeEventListener("click", onAnchorClick);
-      gsap.ticker.remove(onTicker);
-      gsap.ticker.lagSmoothing(500, 33);
-      lenis.off("scroll", onLenisScroll);
-      lenis.destroy();
+      if (progressFrame !== null) window.cancelAnimationFrame(progressFrame);
+      window.removeEventListener("scroll", scheduleProgress);
+      window.removeEventListener("resize", scheduleProgress);
+      document.removeEventListener("click", onAnchorClick, true);
     },
   };
 }

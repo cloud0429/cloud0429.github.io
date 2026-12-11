@@ -137,6 +137,36 @@ function loadImageCached(src: string): Promise<HTMLImageElement | null> {
   return p;
 }
 
+/**
+ * Let the browser render a frame between heavy painter setup steps (~15 ms each).
+ * `scheduler.yield()` is not enough: its continuations run back to back before the next
+ * render, so several steps still landed in one 80 ms frame. Waiting for the next animation
+ * frame, then a macrotask, guarantees a paint between steps.
+ */
+function yieldToMain(): Promise<void> {
+  return new Promise((resolve) => {
+    window.requestAnimationFrame(() => setTimeout(resolve, 0));
+  });
+}
+
+// PaletteSampler is immutable once built, so every painting of one season can share it
+// instead of re-reading the same reference prints (each read costs ~15 ms of getImageData).
+const paletteCache = new Map<string, PaletteSampler>();
+
+function seasonPaletteCached(
+  season: Parameters<typeof PaletteSampler.fromSeasonImages>[0],
+  images: HTMLImageElement[],
+  maxSwatches: number,
+): PaletteSampler {
+  const key = `${season}|${maxSwatches}|${images.map((img) => img.src).join(",")}`;
+  let palette = paletteCache.get(key);
+  if (!palette) {
+    palette = PaletteSampler.fromSeasonImages(season, images, maxSwatches);
+    paletteCache.set(key, palette);
+  }
+  return palette;
+}
+
 function resolveGuideKind(container: HTMLElement, role: string): GuideKind {
   if (role === "scene" || role === "vignette" || container.dataset.v4Scene || container.dataset.v4Vignette) {
     return "svg";
@@ -241,10 +271,22 @@ export function mountPainters(options: MountPainterOptions): PainterController {
     const seasonUrls = paletteFor("autumn");
     container.style.setProperty("--v4-paint-progress", "0");
 
-    void Promise.all(seasonUrls.map((url) => loadImageCached(url))).then((list) => {
+    void Promise.all(seasonUrls.map((url) => loadImageCached(url))).then(async (list) => {
       if (destroyed) return;
       const images = list.filter((img): img is HTMLImageElement => img !== null);
-      const palette = PaletteSampler.fromSeasonImages("autumn", images, 16);
+      const palette = seasonPaletteCached("autumn", images, 16);
+      await yieldToMain();
+      if (destroyed) return;
+
+      // Pre-build the guide off the critical frame, at the size BrushEngine will measure.
+      const rect = container.getBoundingClientRect();
+      const guideW = Math.max(48, Math.round(rect.width || canvas.clientWidth || 400));
+      const guideH = Math.max(32, Math.round(rect.height || canvas.clientHeight || 160));
+      const prebuiltGuide = await SvgSceneGuideSource.createAsync(
+        { scene: vigDef, width: guideW, height: guideH, palette, seed: vigDef.seed, theme: vigDef.theme },
+        yieldToMain,
+      );
+      if (destroyed) return;
 
       const strokeListeners = new Set<() => void>();
       const emitStrokes = () => {
@@ -271,6 +313,7 @@ export function mountPainters(options: MountPainterOptions): PainterController {
               seed,
               theme: vigDef.theme,
             }),
+          sharedGuide: prebuiltGuide,
           targetStrokesOverride: mobileFastMode ? Math.round(totalStrokes * 0.55) : totalStrokes,
           mobileFastMode,
           interactive: false,
@@ -382,10 +425,10 @@ export function mountPainters(options: MountPainterOptions): PainterController {
       list.filter((img): img is HTMLImageElement => img !== null),
     );
 
-    void imagesPromise.then((images) => {
+    void imagesPromise.then(async (images) => {
       if (destroyed) return;
 
-      const palette = PaletteSampler.fromSeasonImages(sceneDef.season, images, 18);
+      const palette = seasonPaletteCached(sceneDef.season, images, 18);
 
       const createSceneGuide: GuideFactory = (w, h, seed) =>
         new SvgSceneGuideSource({
@@ -518,7 +561,13 @@ export function mountPainters(options: MountPainterOptions): PainterController {
         if (farLayer && midLayer && nearLayer && farCanvas && midCanvas && nearCanvas) {
           const midW = Math.max(64, Math.round(midLayer.clientWidth || container.clientWidth || 1200));
           const midH = Math.max(64, Math.round(midLayer.clientHeight || container.clientHeight || 680));
-          let currentSharedGuide = createSceneGuide(midW, midH, sceneDef.seed) as SvgSceneGuideSource;
+          await yieldToMain();
+          if (destroyed) return;
+          let currentSharedGuide = await SvgSceneGuideSource.createAsync(
+            { scene: sceneDef, width: midW, height: midH, palette, seed: sceneDef.seed, theme },
+            yieldToMain,
+          );
+          if (destroyed) return;
 
           const farOffsetX = midLayer.offsetLeft - farLayer.offsetLeft;
           const farOffsetY = midLayer.offsetTop - farLayer.offsetTop;
@@ -550,6 +599,7 @@ export function mountPainters(options: MountPainterOptions): PainterController {
             onFirstFrame: markActive,
             onStrokesPainted: emitStrokes,
           });
+          await yieldToMain();
 
           const midEngine = new BrushEngine({
             canvas: midCanvas,
@@ -573,6 +623,7 @@ export function mountPainters(options: MountPainterOptions): PainterController {
             onFirstFrame: markActive,
             onStrokesPainted: emitStrokes,
           });
+          await yieldToMain();
 
           const nearEngine = new BrushEngine({
             canvas: nearCanvas,

@@ -231,10 +231,10 @@ export class SvgSceneGuideSource implements GuideSource {
   readonly height: number;
   readonly priming: string;
   readonly theme: PainterTheme;
-  readonly primaryAnchors: Float32Array;
-  readonly primaryAnchorCount: number;
-  readonly detailAnchors: Float32Array;
-  readonly detailAnchorCount: number;
+  primaryAnchors!: Float32Array;
+  primaryAnchorCount!: number;
+  detailAnchors!: Float32Array;
+  detailAnchorCount!: number;
 
   private readonly palette: PaletteSampler;
   private readonly simplex: Simplex2D;
@@ -250,10 +250,24 @@ export class SvgSceneGuideSource implements GuideSource {
   private readonly rolesById: string[] = [""]; // index 0 = empty
   private readonly roleIdMap = new Map<string, number>();
   private readonly roleYBounds = new Map<number, [number, number]>();
-  private readonly layers: Record<SceneLayerName, LayerGrid>;
-  private readonly outlineSegments: Record<SceneLayerName, OutlineStrokeSegment[]>;
+  private layers!: Record<SceneLayerName, LayerGrid>;
+  private outlineSegments!: Record<SceneLayerName, OutlineStrokeSegment[]>;
 
-  constructor(options: SvgSceneGuideOptions) {
+  /**
+   * Build a guide across several tasks so the analysis (SVG parse, three layer rasters,
+   * outline extraction) never blocks one frame for 50–100 ms while the page is scrolling.
+   * The result is identical to the synchronous constructor.
+   */
+  static async createAsync(
+    options: SvgSceneGuideOptions,
+    pause: () => Promise<void>,
+  ): Promise<SvgSceneGuideSource> {
+    const guide = new SvgSceneGuideSource(options, true);
+    for (const _ of guide.buildPhases(options.seed)) await pause();
+    return guide;
+  }
+
+  constructor(options: SvgSceneGuideOptions, deferBuild = false) {
     this.scene = options.scene;
     this.width = Math.max(64, options.width);
     this.height = Math.max(64, options.height);
@@ -303,7 +317,15 @@ export class SvgSceneGuideSource implements GuideSource {
     this.gw = Math.max(96, Math.round(this.width * gScale));
     this.gh = Math.max(64, Math.round(this.height * gScale));
 
-    const { shapes, outlines } = parseSvgDocument(options.scene.svg);
+    if (!deferBuild) {
+      for (const _ of this.buildPhases(options.seed)) {
+        // Run every phase synchronously.
+      }
+    }
+  }
+
+  private *buildPhases(seed: number): Generator<void> {
+    const { shapes, outlines } = parseSvgDocument(this.scene.svg);
 
     // Assign deterministic role IDs
     for (const s of shapes) {
@@ -314,13 +336,16 @@ export class SvgSceneGuideSource implements GuideSource {
       }
     }
 
-    this.layers = {
-      far: this.rasterizeLayer(shapes.filter((s) => s.layer === "far")),
-      mid: this.rasterizeLayer(shapes.filter((s) => s.layer === "mid")),
-      near: this.rasterizeLayer(shapes.filter((s) => s.layer === "near")),
-    };
+    yield;
+    const far = this.rasterizeLayer(shapes.filter((s) => s.layer === "far"));
+    yield;
+    const mid = this.rasterizeLayer(shapes.filter((s) => s.layer === "mid"));
+    yield;
+    const near = this.rasterizeLayer(shapes.filter((s) => s.layer === "near"));
+    this.layers = { far, mid, near };
+    yield;
 
-    this.outlineSegments = this.extractOutlineSegments(outlines, options.seed + 911);
+    this.outlineSegments = this.extractOutlineSegments(outlines, seed + 911);
 
     // Expose combined mid+far anchors for generic GuideSource consumers
     this.primaryAnchors = this.layers.mid.anchors;

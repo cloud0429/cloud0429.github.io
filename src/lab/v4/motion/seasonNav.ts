@@ -7,18 +7,16 @@
  * - Preserves any initial `aria-current` token value authored by layout HTML/CSS
  *   (e.g. `"true"` or `"location"`, defaulting to `"true"` if none is initially set).
  * - Smoothly scrolls to `#season-spring`, `#season-summer`, `#season-autumn`, `#season-winter`
- *   using Lenis `scrollTo` (or native scroll when `prefers-reduced-motion: reduce`),
+ *   using native smooth scrolling (an instant jump under `prefers-reduced-motion: reduce`),
  *   accounting cleanly for GSAP ScrollTrigger pinned sections.
  */
 
-import type Lenis from "lenis";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Season } from "../data/ukiyoe";
 import type { MotionHandle } from "./openingAndText";
 
 export interface SeasonNavOptions {
   reduced: boolean;
-  lenis: Lenis | null;
 }
 
 const SEASONS: readonly Season[] = ["spring", "summer", "autumn", "winter"];
@@ -191,20 +189,10 @@ export function initSeasonNav(options: SeasonNavOptions): MotionHandle {
 
       const destY = season === "spring" ? 0 : computeTargetScrollY(target);
 
-      if (options.lenis && !options.reduced) {
-        // Ensure Lenis limit reflects any GSAP ScrollTrigger pin-spacer height before scrolling
-        options.lenis.resize();
-        options.lenis.scrollTo(destY, {
-          duration: 1.15,
-          force: true,
-          easing: (t: number) => 1 - Math.pow(1 - t, 3),
-        });
-      } else {
-        window.scrollTo({
-          top: destY,
-          behavior: options.reduced ? "auto" : "smooth",
-        });
-      }
+      window.scrollTo({
+        top: destY,
+        behavior: options.reduced ? "auto" : "smooth",
+      });
     };
 
     link.addEventListener("click", onClick);
@@ -213,10 +201,6 @@ export function initSeasonNav(options: SeasonNavOptions): MotionHandle {
 
   window.addEventListener("scroll", scheduleSync, { passive: true });
   window.addEventListener("resize", scheduleSync, { passive: true });
-  if (options.lenis) {
-    options.lenis.on("scroll", scheduleSync);
-    cleanups.push(() => options.lenis?.off("scroll", scheduleSync));
-  }
 
   // Initial sync on mount
   syncNow();
