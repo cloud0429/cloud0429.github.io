@@ -1,0 +1,165 @@
+/* 一刻花火 · focus timer on /notes/ */
+.v4-focus {
+  --focus-night: #0e1630;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+  margin-block: 0.5rem 3rem;
+  padding-block: 2rem;
+  border-block: 1px solid #88745255;
+}
+@media (min-width: 640px) {
+  .v4-focus { grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr); align-items: center; }
+}
+
+/* The little framed painting */
+.v4-focus-frame { position: relative; margin: 0; }
+.v4-focus-canvas {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 50% 105%, #2a2440 0%, transparent 60%),
+    linear-gradient(#0a1028, var(--focus-night) 62%, #121c34 62%, #0b0d16);
+  border: 6px solid #2a2019;
+  outline: 1px solid #887452;
+  outline-offset: 3px;
+  box-shadow: 0 10px 24px -14px #16110e;
+}
+.v4-focus-canvas img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.v4-focus-empty i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff2da;
+  opacity: 0.55;
+}
+.v4-focus-empty i:nth-child(1) { left: 22%; top: 24%; }
+.v4-focus-empty i:nth-child(2) { left: 61%; top: 14%; opacity: 0.35; }
+.v4-focus-empty i:nth-child(3) { left: 80%; top: 36%; opacity: 0.4; }
+.v4-focus-seal {
+  position: absolute;
+  inset: -0.6rem -0.6rem auto auto;
+  writing-mode: vertical-rl;
+  padding: 0.3rem 0.18rem;
+  font: 600 0.72rem/1 var(--v4-font-serif-zh);
+  letter-spacing: 0.12em;
+  color: var(--v4-ivory);
+  background: var(--v4-vermilion-ink);
+  border-radius: 2px;
+  transform: rotate(4deg);
+}
+.v4-focus-frame figcaption {
+  margin-top: 0.85rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: var(--v4-muted);
+}
+
+/* Copy and controls: everything reads as text, not as buttons */
+.v4-focus-kicker { margin: 0; font-size: 0.78rem; letter-spacing: 0.14em; color: var(--v4-vermilion-ink); }
+.v4-focus-title {
+  margin: 0.35rem 0 0.6rem;
+  font: 400 clamp(1.9rem, 4vw, 2.6rem)/1.1 var(--v4-font-serif-zh);
+  letter-spacing: 0.08em;
+}
+.v4-focus-lede { margin: 0 0 1.1rem; color: var(--v4-muted); line-height: 1.8; }
+.v4-focus button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.v4-focus-durations { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: baseline; color: var(--v4-muted); }
+.v4-focus-durations button { padding-block: 0.25rem; color: var(--v4-muted); text-underline-offset: 0.35em; }
+.v4-focus-durations button[aria-pressed="true"] {
+  color: var(--v4-ink);
+  text-decoration: underline 2px var(--v4-vermilion-ink);
+}
+.v4-focus-start {
+  margin-top: 1rem;
+  font: 400 1.35rem/1.2 var(--v4-font-serif-zh) !important;
+  letter-spacing: 0.1em;
+  color: var(--v4-vermilion-ink) !important;
+  text-decoration: underline 1px transparent;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 0.2s ease;
+}
+.v4-focus-start:hover, .v4-focus-start:focus-visible { text-decoration-color: currentColor; }
+.v4-focus-stats { margin: 1rem 0 0; font-size: 0.82rem; color: var(--v4-muted); letter-spacing: 0.04em; }
+.v4-focus-save { display: inline-block; margin-top: 0.35rem; font-size: 0.85rem; color: var(--v4-vermilion-ink); }
+.v4-focus-save[hidden] { display: none; }
+
+/* Full-screen stage: the page dims from paper to night, then the painting appears */
+.v4-focus-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  opacity: 0;
+  background-color: var(--v4-paper);
+  color: var(--v4-ivory);
+  transition: background-color 1s ease, opacity 0.4s ease 1s;
+}
+.v4-focus-stage[hidden] { display: none; }
+.v4-focus-stage.is-open {
+  opacity: 1;
+  background-color: var(--focus-night, #0e1630);
+  transition: opacity 0.4s ease, background-color 1.2s ease 0.3s;
+}
+.v4-focus-scene {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.v4-focus-stage.is-open .v4-focus-scene { opacity: 1; transition: opacity 1s ease 1s; }
+.v4-focus-sizer { position: absolute; left: 0; top: 0; width: 50%; height: 50%; visibility: hidden; pointer-events: none; }
+.v4-focus-scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.v4-focus-hud {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0 16px max(1.5rem, env(safe-area-inset-bottom));
+  text-align: center;
+  text-shadow: 0 1px 12px #05070f;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.v4-focus-stage.is-open .v4-focus-hud { opacity: 1; transition-delay: 1.4s; }
+.v4-focus-status { margin: 0; font-size: 0.8rem; letter-spacing: 0.2em; color: #e9d9bd; }
+.v4-focus-clock {
+  display: block;
+  font: 400 clamp(2.6rem, 7vw, 4.2rem)/1.1 var(--v4-font-serif-en);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+.v4-focus-controls, .v4-focus-confirm { margin: 0.4rem 0 0; font-size: 0.85rem; color: #e9d9bd; }
+.v4-focus-controls { display: flex; justify-content: center; gap: 0.75rem; }
+.v4-focus-stage button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0.35rem 0.15rem;
+  cursor: pointer;
+  text-underline-offset: 0.3em;
+}
+.v4-focus-stage button:hover, .v4-focus-stage button:focus-visible { text-decoration: underline; }
+.v4-focus-confirm button { margin-inline-start: 0.75rem; color: var(--v4-ivory); }
+.v4-focus-confirm[hidden] { display: none; }
+.v4-focus-back { display: none; }
+.v4-focus-stage[data-focus-state="done"] .v4-focus-end,
+.v4-focus-stage[data-focus-state="done"] .v4-focus-controls > span { display: none; }
+.v4-focus-stage[data-focus-state="done"] .v4-focus-back { display: inline; }
+
+html.v4-focus-open, html.v4-focus-open body { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .v4-focus-stage, .v4-focus-stage.is-open,
+  .v4-focus-scene, .v4-focus-stage.is-open .v4-focus-scene,
+  .v4-focus-hud, .v4-focus-stage.is-open .v4-focus-hud { transition-duration: 0.01s; transition-delay: 0s; }
+}

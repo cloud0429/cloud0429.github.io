@@ -1,0 +1,75 @@
+---
+import { text, label } from "./localize";
+import "../styles/focus.css";
+---
+<section class="v4-focus" data-v4-focus aria-labelledby="v4-focus-title">
+  <figure class="v4-focus-frame">
+    <div class="v4-focus-canvas">
+      <img data-focus-thumb alt="" hidden />
+      <span class="v4-focus-empty" data-focus-empty aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+    </div>
+    <span class="v4-focus-seal" aria-hidden="true">一刻</span>
+    <figcaption data-focus-caption>河上还没有花火</figcaption>
+  </figure>
+
+  <div class="v4-focus-body">
+    <p class="v4-focus-kicker" {...text("专注 · 每一刻都画下来", "Focus · every minute becomes paint")}>专注 · 每一刻都画下来</p>
+    <h2 id="v4-focus-title" class="v4-focus-title" {...text("一刻花火", "Fireworks Focus")}>一刻花火</h2>
+    <p class="v4-focus-lede" {...text("坐下来，河面便慢慢入夜；专注一刻，夜空就多绽开一朵花火。中途离开，画就停在那里。", "Sit down and the river slowly turns to night; stay focused and the sky fills with fireworks, one by one. Leave early and the painting stays unfinished.")}>坐下来，河面便慢慢入夜；专注一刻，夜空就多绽开一朵花火。中途离开，画就停在那里。</p>
+
+    <div class="v4-focus-durations" role="group" {...label("时长", "Duration")}>
+      <button type="button" data-focus-minutes="25" aria-pressed="true" {...text("25 分", "25 min")}>25 分</button>
+      <span aria-hidden="true">·</span>
+      <button type="button" data-focus-minutes="45" aria-pressed="false" {...text("45 分", "45 min")}>45 分</button>
+      <span aria-hidden="true">·</span>
+      <button type="button" data-focus-minutes="60" aria-pressed="false" {...text("60 分", "60 min")}>60 分</button>
+    </div>
+
+    <button type="button" class="v4-focus-start" data-focus-start {...text("开始 →", "Begin →")}>开始 →</button>
+
+    <p class="v4-focus-stats" data-focus-stats aria-live="polite"></p>
+    <a class="v4-focus-save" data-focus-save hidden {...text("收下这幅画 ↓", "Keep this painting ↓")}>收下这幅画 ↓</a>
+  </div>
+
+  <div class="v4-focus-stage" data-focus-stage data-focus-state="running" role="dialog" aria-modal="true" {...label("一刻花火", "Fireworks Focus")} hidden>
+    <div class="v4-focus-scene" data-focus-scene>
+      <div class="v4-focus-sizer" data-focus-sizer aria-hidden="true"></div>
+      <canvas data-focus-bg aria-hidden="true"></canvas>
+      <canvas data-focus-fw aria-hidden="true"></canvas>
+    </div>
+    <div class="v4-focus-hud">
+      <p class="v4-focus-status" data-focus-status aria-live="polite"></p>
+      <time class="v4-focus-clock" data-focus-remaining>25:00</time>
+      <p class="v4-focus-controls">
+        <button type="button" data-focus-sound aria-pressed="true">声音 · 开</button>
+        <span aria-hidden="true">／</span>
+        <button type="button" class="v4-focus-end" data-focus-end {...text("结束", "End")}>结束</button>
+        <button type="button" class="v4-focus-back" data-focus-back {...text("回到知行录 →", "Back to Field Notes →")}>回到知行录 →</button>
+      </p>
+      <p class="v4-focus-confirm" data-focus-confirm hidden>
+        <span {...text("画还没画完，确定结束吗？", "The painting isn't finished. End now?")}>画还没画完，确定结束吗？</span>
+        <button type="button" data-focus-confirm-yes {...text("结束", "End")}>结束</button>
+        <button type="button" data-focus-confirm-no {...text("继续专注", "Keep going")}>继续专注</button>
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { mountFocusTimer } from "../focus/focusTimer";
+
+  let cleanup: (() => void) | null = null;
+  const mount = () => {
+    cleanup?.();
+    cleanup = null;
+    const root = document.querySelector<HTMLElement>("[data-v4-focus]");
+    if (root) cleanup = mountFocusTimer(root);
+  };
+  document.addEventListener("astro:page-load", mount);
+  document.addEventListener("astro:before-swap", () => {
+    cleanup?.();
+    cleanup = null;
+  });
+</script>

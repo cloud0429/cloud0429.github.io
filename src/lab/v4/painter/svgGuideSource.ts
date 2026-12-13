@@ -73,6 +73,13 @@ const FULL_BLEED_ROLES = new Set([
   "otaru-horizon-mist",
   "otaru-water",
   "otaru-water-deep",
+  "hanabi-sky",
+  "hanabi-cloud-far",
+  "hanabi-haze",
+  "hanabi-hills",
+  "hanabi-water",
+  "hanabi-bank",
+  "hanabi-bank-rim",
 ]);
 
 interface ParsedShape {
@@ -153,6 +160,341 @@ function applyVortex(
   const swirlX = -dy / dist;
   const swirlY = dx / dist;
   return [fx + swirlX * influence * 1.4, fy + swirlY * influence * 1.4];
+}
+
+type RoleColorSpec = {
+  r: number;
+  g: number;
+  b: number;
+  alphaScale: number;
+  strokeScale: number;
+  widthScale: number;
+  secondaryRgb?: [number, number, number];
+  secondaryRatio?: number;
+};
+
+/** Pigments for the 一刻花火 night river. Returns null for unknown hanabi roles. */
+function hanabiRoleColor(role: string, noiseT: number, ty: number, rng: () => number): RoleColorSpec | null {
+  const mix = (a: [number, number, number], b: [number, number, number], t: number) => lerpRgb(a, b, clamp01(t));
+  switch (role) {
+    case "hanabi-sky": {
+      // Deep velvety midnight indigo zenith -> rich Prussian blue -> warm dusky horizon
+      // Keep alphaScale = 0.70 so broad night-sky oil brushwork stays velvety without harsh white ridges
+      const rgb = noiseT < 0.56
+        ? mix([10, 18, 46], [22, 36, 76], noiseT / 0.56)
+        : mix([22, 36, 76], [48, 50, 90], (noiseT - 0.56) / 0.44);
+      return {
+        r: rgb[0],
+        g: rgb[1],
+        b: rgb[2],
+        alphaScale: 0.70,
+        strokeScale: 1.96,
+        widthScale: 2.08,
+        secondaryRgb: [16, 26, 58],
+        secondaryRatio: 0.34,
+      };
+    }
+    case "hanabi-cloud-far": {
+      const rgb = mix([22, 32, 66], [46, 50, 90], clamp01(0.25 + noiseT * 0.55 + rng() * 0.2));
+      return {
+        r: rgb[0],
+        g: rgb[1],
+        b: rgb[2],
+        alphaScale: 0.46,
+        strokeScale: 1.76,
+        widthScale: 1.66,
+        secondaryRgb: [16, 24, 52],
+        secondaryRatio: 0.28,
+      };
+    }
+    case "hanabi-haze": {
+      // Soft dusky plum-amber horizon mist (translucent glaze, never muddy blobs)
+      const rgb = mix([54, 46, 82], [116, 76, 94], clamp01(ty * 0.65 + rng() * 0.35));
+      return {
+        r: rgb[0],
+        g: rgb[1],
+        b: rgb[2],
+        alphaScale: 0.44,
+        strokeScale: 1.76,
+        widthScale: 1.64,
+        secondaryRgb: [78, 58, 86],
+        secondaryRatio: 0.26,
+      };
+    }
+    case "hanabi-hills": {
+      const rgb = mix([24, 34, 62], [14, 20, 44], clamp01(noiseT * 0.85));
+      return {
+        r: rgb[0],
+        g: rgb[1],
+        b: rgb[2],
+        alphaScale: 0.68,
+        strokeScale: 1.38,
+        widthScale: 1.18,
+        secondaryRgb: [18, 26, 52],
+        secondaryRatio: 0.26,
+      };
+    }
+    case "hanabi-town-far":
+    case "hanabi-skyline":
+      return {
+        r: 13,
+        g: 17,
+        b: 32,
+        alphaScale: 0.96,
+        strokeScale: 0.84,
+        widthScale: 0.66,
+        secondaryRgb: [28, 32, 52],
+        secondaryRatio: 0.22,
+      };
+    case "hanabi-distant-light": {
+      const rgb: [number, number, number] = rng() < 0.62 ? [255, 214, 124] : [248, 166, 76];
+      return { r: rgb[0], g: rgb[1], b: rgb[2], alphaScale: 0.68, strokeScale: 0.40, widthScale: 0.44 };
+    }
+    case "hanabi-water": {
+      // Calm reflective night river: twilight slate-indigo horizon -> deep river navy -> near-bank obsidian
+      const rgb = noiseT < 0.45
+        ? mix([34, 48, 86], [19, 32, 66], noiseT / 0.45)
+        : mix([19, 32, 66], [10, 17, 38], (noiseT - 0.45) / 0.55);
+      return {
+        r: rgb[0],
+        g: rgb[1],
+        b: rgb[2],
+        alphaScale: 0.70,
+        strokeScale: 1.88,
+        widthScale: 1.80,
+        secondaryRgb: [28, 44, 80],
+        secondaryRatio: 0.30,
+      };
+    }
+    case "hanabi-water-sheen": {
+      const rgb = mix([54, 72, 116], [84, 86, 128], clamp01(0.25 + rng() * 0.55));
+      return {
+        r: rgb[0],
+        g: rgb[1],
+        b: rgb[2],
+        alphaScale: 0.44,
+        strokeScale: 1.66,
+        widthScale: 0.74,
+        secondaryRgb: [38, 54, 92],
+        secondaryRatio: 0.26,
+      };
+    }
+    case "hanabi-water-shadow":
+      return {
+        r: 10,
+        g: 16,
+        b: 34,
+        alphaScale: 0.66,
+        strokeScale: 1.24,
+        widthScale: 0.88,
+      };
+    case "hanabi-bridge-pier":
+      return {
+        r: 22,
+        g: 18,
+        b: 28,
+        alphaScale: 1.02,
+        strokeScale: 0.70,
+        widthScale: 0.48,
+        secondaryRgb: [46, 36, 44],
+        secondaryRatio: 0.22,
+      };
+    case "hanabi-bridge-deck":
+    case "hanabi-bridge":
+      return {
+        r: 32,
+        g: 24,
+        b: 32,
+        alphaScale: 1.02,
+        strokeScale: 0.84,
+        widthScale: 0.56,
+        secondaryRgb: [68, 48, 44],
+        secondaryRatio: 0.24,
+      };
+    case "hanabi-bridge-lit": {
+      // Warm amber lantern glow grazing the arched wooden bridge fascia
+      const rgb = mix([128, 76, 44], [192, 122, 62], rng() * 0.75);
+      return {
+        r: rgb[0],
+        g: rgb[1],
+        b: rgb[2],
+        alphaScale: 0.68,
+        strokeScale: 0.82,
+        widthScale: 0.44,
+        secondaryRgb: [228, 158, 80],
+        secondaryRatio: 0.28,
+      };
+    }
+    case "hanabi-bridge-rail":
+      return {
+        r: 28,
+        g: 22,
+        b: 32,
+        alphaScale: 1.02,
+        strokeScale: 0.60,
+        widthScale: 0.40,
+        secondaryRgb: [72, 56, 60],
+        secondaryRatio: 0.24,
+      };
+    case "hanabi-lantern-glow": {
+      const rgb = mix([252, 178, 80], [234, 114, 48], rng() * 0.68);
+      return { r: rgb[0], g: rgb[1], b: rgb[2], alphaScale: 0.60, strokeScale: 0.66, widthScale: 0.74 };
+    }
+    case "hanabi-lantern-core":
+    case "hanabi-lantern": {
+      const roll = rng();
+      const rgb: [number, number, number] =
+        roll < 0.42 ? [255, 246, 206] : roll < 0.82 ? [255, 198, 92] : [244, 126, 58];
+      return { r: rgb[0], g: rgb[1], b: rgb[2], alphaScale: 0.68, strokeScale: 0.44, widthScale: 0.48 };
+    }
+    case "hanabi-reflect-gold":
+    case "hanabi-reflect": {
+      // Shimmering horizontal golden lantern & yakatabune reflections (alphaScale <= 0.68 -> no dark grooves)
+      const roll = rng();
+      const rgb: [number, number, number] =
+        roll < 0.34 ? [255, 228, 142] : roll < 0.78 ? [246, 178, 68] : [214, 120, 46];
+      return {
+        r: rgb[0],
+        g: rgb[1],
+        b: rgb[2],
+        alphaScale: lerp(0.68, 0.38, clamp01(ty * 0.85)),
+        strokeScale: 0.96,
+        widthScale: 0.48,
+        secondaryRgb: [255, 238, 176],
+        secondaryRatio: 0.32,
+      };
+    }
+    case "hanabi-boat-hull":
+    case "hanabi-boat":
+      return {
+        r: 20,
+        g: 15,
+        b: 22,
+        alphaScale: 1.04,
+        strokeScale: 0.76,
+        widthScale: 0.52,
+        secondaryRgb: [56, 40, 42],
+        secondaryRatio: 0.22,
+      };
+    case "hanabi-boat-roof":
+      return {
+        r: 32,
+        g: 26,
+        b: 40,
+        alphaScale: 1.02,
+        strokeScale: 0.76,
+        widthScale: 0.48,
+        secondaryRgb: [64, 56, 78],
+        secondaryRatio: 0.24,
+      };
+    case "hanabi-boat-window": {
+      const roll = rng();
+      const rgb: [number, number, number] =
+        roll < 0.40 ? [255, 234, 154] : roll < 0.82 ? [248, 184, 76] : [224, 132, 48];
+      return {
+        r: rgb[0],
+        g: rgb[1],
+        b: rgb[2],
+        alphaScale: 0.68,
+        strokeScale: 0.52,
+        widthScale: 0.46,
+        secondaryRgb: [255, 248, 212],
+        secondaryRatio: 0.34,
+      };
+    }
+    case "hanabi-bank":
+      return {
+        r: 8,
+        g: 10,
+        b: 18,
+        alphaScale: 0.98,
+        strokeScale: 1.62,
+        widthScale: 1.56,
+        secondaryRgb: [16, 20, 34],
+        secondaryRatio: 0.24,
+      };
+    case "hanabi-bank-rim":
+      return {
+        r: 36,
+        g: 46,
+        b: 74,
+        alphaScale: 0.64,
+        strokeScale: 1.06,
+        widthScale: 0.48,
+        secondaryRgb: [58, 66, 94],
+        secondaryRatio: 0.22,
+      };
+    case "hanabi-crowd":
+      return {
+        r: 6,
+        g: 7,
+        b: 14,
+        alphaScale: 1.08,
+        strokeScale: 0.64,
+        widthScale: 0.96,
+        secondaryRgb: [20, 20, 34],
+        secondaryRatio: 0.20,
+      };
+    case "hanabi-crowd-rim": {
+      // Warm firelight/lantern rim catchlight separating dark yukata silhouettes from river
+      const rgb = mix([172, 104, 80], [236, 168, 102], rng() * 0.78);
+      return {
+        r: rgb[0],
+        g: rgb[1],
+        b: rgb[2],
+        alphaScale: 0.70,
+        strokeScale: 0.62,
+        widthScale: 0.48,
+        secondaryRgb: [248, 194, 132],
+        secondaryRatio: 0.28,
+      };
+    }
+    case "hanabi-fan": {
+      const roll = rng();
+      const rgb: [number, number, number] =
+        roll < 0.56 ? [216, 72, 50] : roll < 0.84 ? [238, 124, 78] : [248, 226, 194];
+      return {
+        r: rgb[0],
+        g: rgb[1],
+        b: rgb[2],
+        alphaScale: 0.96,
+        strokeScale: 0.46,
+        widthScale: 0.94,
+        secondaryRgb: [252, 224, 186],
+        secondaryRatio: 0.22,
+      };
+    }
+    case "hanabi-willow-bough":
+      return {
+        r: 18,
+        g: 24,
+        b: 22,
+        alphaScale: 1.02,
+        strokeScale: 0.82,
+        widthScale: 0.56,
+        secondaryRgb: [36, 44, 36],
+        secondaryRatio: 0.22,
+      };
+    case "hanabi-willow-leaf":
+    case "hanabi-willow": {
+      const roll = rng();
+      const rgb = roll < 0.22
+        ? ([78, 110, 74] as [number, number, number])
+        : mix([20, 56, 40], [48, 90, 62], rng());
+      return {
+        r: rgb[0],
+        g: rgb[1],
+        b: rgb[2],
+        alphaScale: 0.96,
+        strokeScale: 0.78,
+        widthScale: 0.54,
+        secondaryRgb: [14, 36, 26],
+        secondaryRatio: 0.24,
+      };
+    }
+    default:
+      return null;
+  }
 }
 
 function parseSvgDocument(svgString: string): {
@@ -309,10 +651,12 @@ export class SvgSceneGuideSource implements GuideSource {
       this.tileHeightCanvas = drawnH;
     }
 
-    // Analysis grid resolution (higher precision for botanical 7-lobed maple leaves & tall bamboo strips)
-    const isBotanicalMaple =
-      options.scene.id === "autumn-tsutenkyo" || options.scene.id.startsWith("maple-");
-    const maxDim = this.tileCountY > 1 || isBotanicalMaple ? 640 : 440;
+    // Analysis grid resolution (higher precision for botanical 7-lobed maple leaves, tall bamboo strips & summer-hanabi architecture)
+    const isHighResScene =
+      options.scene.id === "autumn-tsutenkyo" ||
+      options.scene.id.startsWith("maple-") ||
+      options.scene.id === "summer-hanabi";
+    const maxDim = this.tileCountY > 1 || isHighResScene ? 640 : 440;
     const gScale = Math.min(1, maxDim / Math.max(this.width, this.height));
     this.gw = Math.max(96, Math.round(this.width * gScale));
     this.gh = Math.max(64, Math.round(this.height * gScale));
@@ -528,12 +872,13 @@ export class SvgSceneGuideSource implements GuideSource {
     const idData = idCtx.getImageData(0, 0, w, h).data;
     const maskData = maskCtx.getImageData(0, 0, w, h).data;
 
+    const idAlphaCutoff = this.scene.id === "summer-hanabi" ? 255 : 240;
     for (let y = 0; y < h; y++) {
       for (let x = 0; x < w; x++) {
         const i = y * w + x;
         const a = maskData[i * 4 + 3] / 255;
         mask[i] = a;
-        if (idData[i * 4 + 3] >= 240 && a > 0.08) {
+        if (idData[i * 4 + 3] >= idAlphaCutoff && a > 0.08) {
           const rid = idData[i * 4];
           const fid = Math.min(6, Math.round(idData[i * 4 + 1] / 32));
           roleId[i] = rid;
@@ -671,6 +1016,18 @@ export class SvgSceneGuideSource implements GuideSource {
       "otaru-lamp-core",
       "otaru-lamp-far",
       "otaru-bollard",
+      "hanabi-lantern",
+      "hanabi-lantern-glow",
+      "hanabi-lantern-core",
+      "hanabi-distant-light",
+      "hanabi-bridge-lit",
+      "hanabi-bridge-rail",
+      "hanabi-boat-roof",
+      "hanabi-boat-window",
+      "hanabi-reflect-gold",
+      "hanabi-crowd-rim",
+      "hanabi-fan",
+      "hanabi-willow-leaf",
       "fence-rail",
       "fence-knot",
       "fence-branch",
@@ -728,7 +1085,10 @@ export class SvgSceneGuideSource implements GuideSource {
           role === "spring-range" ||
           role === "tsutenkyo-sky" ||
           role === "tsutenkyo-hill-far" ||
-          role === "otaru-sky"
+          role === "otaru-sky" ||
+          role === "hanabi-sky" ||
+          role === "hanabi-water" ||
+          role === "hanabi-bank"
         ) {
           if ((x + y) % 2 === 0) {
             rawAnchors.push(nx, ny);
@@ -809,7 +1169,23 @@ export class SvgSceneGuideSource implements GuideSource {
             role === "chime-highlight" ||
             role === "chime-clapper" ||
             role === "chime-tanzaku" ||
-            role === "chime-tanzaku-accent"
+            role === "chime-tanzaku-accent" ||
+            role === "hanabi-distant-light" ||
+            role === "hanabi-bridge-pier" ||
+            role === "hanabi-bridge-deck" ||
+            role === "hanabi-bridge-lit" ||
+            role === "hanabi-bridge-rail" ||
+            role === "hanabi-boat-hull" ||
+            role === "hanabi-boat-roof" ||
+            role === "hanabi-boat-window" ||
+            role === "hanabi-reflect-gold" ||
+            role === "hanabi-lantern-glow" ||
+            role === "hanabi-lantern-core" ||
+            role === "hanabi-crowd" ||
+            role === "hanabi-crowd-rim" ||
+            role === "hanabi-fan" ||
+            role === "hanabi-willow-bough" ||
+            role === "hanabi-willow-leaf"
           ) {
             rawAnchors.push(nx, ny);
             // Extra jewel-like density on small architectural/luminous details so they read crisply
@@ -833,7 +1209,16 @@ export class SvgSceneGuideSource implements GuideSource {
               role === "fence-knot" ||
               role === "chime-motif" ||
               role === "chime-highlight" ||
-              role === "chime-tanzaku-accent"
+              role === "chime-tanzaku-accent" ||
+              role === "hanabi-distant-light" ||
+              role === "hanabi-bridge-rail" ||
+              role === "hanabi-boat-hull" ||
+              role === "hanabi-boat-window" ||
+              role === "hanabi-lantern-core" ||
+              role === "hanabi-crowd" ||
+              role === "hanabi-crowd-rim" ||
+              role === "hanabi-fan" ||
+              role === "hanabi-willow-leaf"
             ) {
               rawAnchors.push(nx, ny);
             }
@@ -2944,6 +3329,12 @@ export class SvgSceneGuideSource implements GuideSource {
         strokeScale: 0.56,
         widthScale: 0.52,
       };
+    }
+
+    // ----- 一刻花火 SUMMER NIGHT RIVER (focus timer; fireworks are painted on top separately) -----
+    if (role.startsWith("hanabi-")) {
+      const spec = hanabiRoleColor(role, noiseT, ty, rng);
+      if (spec) return spec;
     }
 
     // Default seasonal swatch fallback

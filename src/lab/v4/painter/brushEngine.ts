@@ -1758,6 +1758,18 @@ export class BrushEngine {
       this.drawOtaruSnowFlakeDab(startX, startY, dimScale);
       return;
     }
+    if (roleName === "hanabi-lantern-glow") {
+      this.drawOtaruLampGlowStroke(startX, startY, r, g, b, false, passIndex, dimScale * 0.92);
+      return;
+    }
+    if (roleName === "hanabi-lantern-core") {
+      this.drawOtaruLampGlowStroke(startX, startY, r, g, b, true, passIndex, dimScale * 0.84);
+      return;
+    }
+    if (roleName === "hanabi-distant-light") {
+      this.drawOtaruLampGlowStroke(startX, startY, r, g, b, true, passIndex, dimScale * 0.44);
+      return;
+    }
 
     let strokeLen = (pass.lenMin + this.rng() * (pass.lenMax - pass.lenMin)) * dimScale;
     let strokeWidth = (pass.widthMin + this.rng() * (pass.widthMax - pass.widthMin)) * dimScale;

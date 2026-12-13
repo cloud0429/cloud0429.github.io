@@ -22,6 +22,7 @@ import maple1Svg from "./maple-1.svg?raw";
 import maple2Svg from "./maple-2.svg?raw";
 import maple3Svg from "./maple-3.svg?raw";
 import maple4Svg from "./maple-4.svg?raw";
+import summerHanabiSvg from "./summer-hanabi.svg?raw";
 
 export type SceneId =
   | "spring-hero"
@@ -34,11 +35,12 @@ export type SceneId =
   | "winter-fuji"
   | "winter-otaru";
 export type VignetteId = "maple-1" | "maple-2" | "maple-3" | "maple-4";
+export type FocusSceneId = "summer-hanabi";
 
 export type SceneFitMode = "contain-cover" | "cover" | "contain" | "vertical-tile";
 
 export interface SceneDefinition {
-  readonly id: SceneId | VignetteId;
+  readonly id: SceneId | VignetteId | FocusSceneId;
   readonly season: Season;
   readonly svg: string;
   readonly viewBoxWidth: number;
@@ -330,3 +332,20 @@ export function getVignetteDefinition(id: string | undefined | null): SceneDefin
   if (!isVignetteId(id)) return null;
   return VIGNETTES[id];
 }
+
+/** 一刻花火: the focus-timer night river (fireworks are painted on top by hanabiPainter.ts). */
+export const FOCUS_SCENE: SceneDefinition = {
+  id: "summer-hanabi",
+  season: "summer",
+  svg: summerHanabiSvg,
+  viewBoxWidth: 1440,
+  viewBoxHeight: 900,
+  theme: "dark",
+  priming: "#0B1432",
+  seed: 184211,
+  fitMode: "cover",
+  anchorX: 0.5,
+  anchorY: 0.62,
+  strokeCounts: { far: 1500, mid: 1800, near: 900 },
+  fallbackSrc: "",
+};
