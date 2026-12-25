@@ -1,0 +1,916 @@
+/* ==========================================================================
+   求职情报 · /notes/career/ & /notes/ entry block
+   Derived strictly from tokens.css, editorial.css, reading.css, and focus.css.
+   No boxed buttons or card chrome; pure washi, hairlines, and textual controls.
+   ========================================================================== */
+
+/* --- 1. Entry block on /notes/ (matches FocusTimer & NihongoEntry rhythm) --- */
+.v4-ci-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+  margin-block: -3rem 3rem;
+  padding-block: 2rem;
+  border-bottom: 1px solid #88745255;
+}
+@media (min-width: 640px) {
+  .v4-ci-entry {
+    grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+.v4-ci-entry-frame {
+  position: relative;
+  margin: 0;
+}
+.v4-ci-entry-canvas {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background:
+    radial-gradient(110% 80% at 32% 58%, rgb(232 184 104 / 38%) 0%, transparent 62%),
+    linear-gradient(#1f3b58 0%, #37577a 42%, #c98a52 60%, #1d3650 61%, #142234 100%);
+  border: 6px solid #2a2019;
+  outline: 1px solid #887452;
+  outline-offset: 3px;
+  box-shadow: 0 10px 24px -14px #16110e;
+}
+.v4-ci-entry-canvas img,
+.v4-ci-entry-canvas canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.v4-ci-entry-canvas[data-painted="true"] img {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.v4-ci-entry-frame figcaption {
+  margin-top: 0.85rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: var(--v4-muted);
+  font-variant-numeric: tabular-nums;
+}
+.v4-ci-entry-kicker {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  color: var(--v4-vermilion-ink);
+}
+.v4-ci-entry-title {
+  margin: 0.35rem 0 0.6rem !important;
+  font: 400 clamp(1.9rem, 4vw, 2.6rem)/1.1 var(--v4-font-serif-zh) !important;
+  letter-spacing: 0.08em;
+}
+.v4-ci-entry-lede {
+  margin: 0 0 1.1rem !important;
+  color: var(--v4-muted);
+  line-height: 1.8;
+}
+.v4-ci-entry-go {
+  display: inline-block;
+  margin-top: 0.2rem;
+  font: 400 1.35rem/1.2 var(--v4-font-serif-zh);
+  letter-spacing: 0.1em;
+  color: var(--v4-vermilion-ink);
+}
+.v4-ci-entry-stats {
+  margin: 0.9rem 0 0 !important;
+  font-size: 0.82rem;
+  color: var(--v4-muted);
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- 2. Main Career Intel Page (/notes/career/) --- */
+.v4-ci {
+  margin-top: 0.25rem;
+}
+
+/* Reset all buttons inside Career Intel to pure textual controls */
+.v4-ci button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Framed harbor oil-painting banner (same timber frame + seal as FocusTimer) */
+.v4-ci-banner-wrap {
+  position: relative;
+  margin: 0 0 1.75rem !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+.v4-ci-banner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1200 / 320;
+  min-height: 9.5rem;
+  max-height: 16rem;
+  overflow: hidden;
+  background:
+    radial-gradient(80% 90% at 30% 56%, rgb(240 192 108 / 42%) 0%, transparent 62%),
+    linear-gradient(#1f3b58 0%, #37577a 42%, #c98a52 60%, #1d3650 61%, #142234 100%);
+  border: 6px solid #2a2019;
+  outline: 1px solid #887452;
+  outline-offset: 3px;
+  box-shadow: 0 12px 28px -18px #16110e;
+}
+.v4-ci-banner img,
+.v4-ci-banner canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.v4-ci-banner[data-painted="true"] img {
+  opacity: 0;
+  transition: opacity 0.55s ease;
+}
+.v4-ci-seal {
+  position: absolute;
+  inset: -0.6rem -0.6rem auto auto;
+  writing-mode: vertical-rl;
+  padding: 0.32rem 0.2rem;
+  font: 600 0.74rem/1 var(--v4-font-serif-zh);
+  letter-spacing: 0.14em;
+  color: var(--v4-ivory);
+  background: var(--v4-vermilion-ink);
+  border-radius: 2px;
+  transform: rotate(3.5deg);
+  pointer-events: none;
+}
+.v4-ci-banner-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  margin-top: 0.9rem;
+  color: var(--v4-muted);
+}
+.v4-ci-banner-caption {
+  margin: 0 !important;
+  font-size: var(--v4-text-micro);
+  letter-spacing: 0.04em;
+}
+.v4-ci-issues {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+}
+.v4-ci-sep {
+  color: var(--v4-rule);
+  user-select: none;
+}
+
+/* Textual interactive controls (brush underline on hover / active, FocusTimer grammar) */
+.v4-ci-ctrl {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.22em;
+  color: var(--v4-muted);
+  transition: color 180ms ease;
+}
+.v4-ci-ctrl::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 0.24em;
+  background: var(--v4-vermilion-ink);
+  mask: var(--v4-underline) left center / 0% 100% no-repeat;
+  transition: mask-size 240ms ease-out;
+  pointer-events: none;
+}
+.v4-ci-ctrl:hover,
+.v4-ci-ctrl:focus-visible {
+  color: var(--v4-ink);
+}
+.v4-ci-ctrl:hover::after,
+.v4-ci-ctrl:focus-visible::after,
+.v4-ci-ctrl[aria-pressed="true"]::after {
+  mask-size: 100% 100%;
+}
+.v4-ci-ctrl[aria-pressed="true"] {
+  color: var(--v4-ink);
+  font-weight: 600;
+}
+.v4-ci-ctrl--accent {
+  color: var(--v4-vermilion-ink);
+}
+.v4-ci-ctrl--accent:hover,
+.v4-ci-ctrl--accent:focus-visible {
+  color: var(--v4-vermilion-ink);
+}
+.v4-ci-ctrl[data-copied="true"] {
+  color: var(--wa-take);
+}
+.v4-ci-ctrl[data-copied="true"]::after {
+  background: var(--wa-take);
+  mask-size: 100% 100%;
+}
+
+/* --- 3. Empty state --- */
+.v4-ci-empty {
+  margin-block: 1.5rem 2.5rem;
+  padding: 2rem 1.5rem;
+  background: rgb(236 227 210 / 52%);
+  border-block: 1px solid #88745255;
+  border-inline-start: 2px solid var(--v4-vermilion-ink);
+}
+.v4-ci-empty h2 {
+  margin: 0.35rem 0 0.75rem !important;
+  font: 400 clamp(1.5rem, 3vw, 2.1rem)/1.25 var(--v4-font-serif-zh) !important;
+  letter-spacing: 0.04em;
+}
+.v4-ci-empty p {
+  margin: 0.5rem 0 0 !important;
+  color: var(--v4-muted);
+  max-width: 46rem;
+}
+
+/* --- 4. Top Executive Brief («本期要点» · AI 分析建议 · 非客观事实) --- */
+.v4-ci-ai-surface {
+  position: relative;
+  margin-block: 1.5rem 2.25rem;
+  padding: clamp(1.35rem, 3vw, 2.25rem) clamp(1.1rem, 3vw, 2.1rem);
+  background:
+    linear-gradient(180deg, rgb(236 227 210 / 82%), rgb(233 223 204 / 62%)),
+    var(--v4-paper-alt);
+  border-top: 1px solid #88745266;
+  border-bottom: 1px solid #88745266;
+  border-inline-start: 3px solid var(--v4-vermilion-ink);
+}
+
+.v4-ci-ai-banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1.25rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid #88745255;
+}
+.v4-ci-ai-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 !important;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--v4-vermilion-ink);
+}
+.v4-ci-dab {
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  flex: none;
+  background: var(--v4-dab-vermilion) center / contain no-repeat;
+}
+.v4-ci-dab--ochre {
+  background-image: var(--v4-dab-ochre);
+}
+.v4-ci-dab--prussian {
+  background-image: var(--v4-dab-prussian);
+}
+.v4-ci-ai-head-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+}
+.v4-ci-ai-title {
+  margin: 0 !important;
+  font: 400 clamp(1.55rem, 2.8vw, 2.15rem)/1.18 var(--v4-font-serif-zh) !important;
+  letter-spacing: 0.04em;
+}
+.v4-ci-ai-note {
+  margin: 0 0 1.25rem !important;
+  font-size: 0.86rem;
+  color: var(--v4-muted);
+}
+
+.v4-ci-summary-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem 2.5rem;
+}
+@media (min-width: 860px) {
+  .v4-ci-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.v4-ci-summary-block h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin: 0 0 0.75rem !important;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid #88745255;
+  font: 400 1.12rem/1.35 var(--v4-font-serif-zh);
+  color: var(--v4-ink);
+}
+.v4-ci-summary-idx {
+  font: italic 400 1.2rem/1 var(--v4-font-serif-en);
+  color: var(--v4-vermilion-ink);
+}
+.v4-ci-summary-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 !important;
+}
+.v4-ci-summary-list li {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  gap: 0.5rem;
+  padding-block: 0.55rem;
+  border-bottom: 1px solid #88745233;
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+.v4-ci-summary-list li:last-child {
+  border-bottom: 0;
+}
+.v4-ci-num {
+  font: italic 400 1.05rem/1.45 var(--v4-font-serif-en);
+  color: var(--v4-vermilion-ink);
+  font-variant-numeric: tabular-nums;
+}
+.v4-ci-summary-refs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin-inline-start: 0.45rem;
+  font-size: 0.82rem;
+}
+
+.v4-ci-project-title {
+  margin: 0.25rem 0 0.5rem !important;
+  font: 600 1.06rem/1.45 var(--v4-font-serif-zh);
+  color: var(--v4-ink);
+}
+.v4-ci-project-body {
+  margin: 0 !important;
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: var(--v4-muted);
+}
+
+/* --- 5. Anchor Navigation & Copy All Ribbon --- */
+.v4-ci-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem 1.5rem;
+  padding-block: 0.95rem;
+  margin-block: 0 1.75rem;
+  border-block: 1px solid #88745255;
+  font-size: 0.92rem;
+}
+.v4-ci-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 0.65rem;
+  color: var(--v4-muted);
+}
+.v4-ci-nav-links a {
+  color: var(--v4-muted);
+  white-space: nowrap;
+}
+.v4-ci-nav-links a:hover,
+.v4-ci-nav-links a:focus-visible {
+  color: var(--v4-ink);
+}
+.v4-ci-nav-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.65rem;
+  font-size: 0.88rem;
+}
+
+/* --- 6. Part Dividers (Facts / Sample Stats / AI Analysis) --- */
+.v4-ci-part-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem 1.25rem;
+  margin: 2.5rem 0 0.75rem;
+  padding-top: 1.25rem;
+  background: var(--v4-divider-ochre) top / 100% 6px no-repeat;
+}
+.v4-ci-part-head:first-of-type {
+  margin-top: 0.5rem;
+}
+.v4-ci-part-label {
+  margin: 0 !important;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  color: var(--v4-vermilion-ink);
+}
+.v4-ci-part-desc {
+  margin: 0 !important;
+  font-size: 0.84rem;
+  color: var(--v4-muted);
+}
+
+/* --- 7. Textual Filter Strips (· separated) --- */
+.v4-ci-filter-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-block: 0.85rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid #88745244;
+}
+.v4-ci-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.65rem;
+  font-size: 0.88rem;
+  color: var(--v4-muted);
+}
+.v4-ci-filter-name {
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  color: var(--v4-ink);
+  margin-inline-end: 0.25rem;
+  white-space: nowrap;
+}
+
+/* --- 8. Table Section Headings (reusing .v4-chapter-heading anatomy, scaled cleanly for reading room) --- */
+.v4-ci-section {
+  margin-block: 1.75rem 2.75rem;
+  scroll-margin-top: 5.5rem;
+}
+.v4-ci-section .v4-chapter-heading {
+  padding-block: 0.85rem 1.05rem;
+  margin-bottom: 0.9rem;
+  gap: 0.65rem 1.25rem;
+  background: var(--v4-divider-ink) bottom / 100% 4px no-repeat;
+}
+.v4-ci-section .v4-chapter-heading::before {
+  width: 5.5rem;
+  height: 3rem;
+  left: -0.5rem;
+  opacity: 0.2;
+}
+.v4-ci-section .v4-chapter-number {
+  font-size: clamp(2.1rem, 3.6vw, 3rem);
+}
+.v4-ci-section .v4-chapter-heading h2 {
+  margin: 0 !important;
+  font: 600 clamp(1.32rem, 2.1vw, 1.72rem)/1.2 var(--v4-font-serif-zh);
+  letter-spacing: 0.02em;
+}
+.v4-ci-section .v4-chapter-heading .v4-subtitle {
+  font-size: clamp(0.98rem, 1.3vw, 1.18rem);
+  color: var(--v4-muted);
+}
+.v4-ci-section .v4-chapter-aside {
+  gap: 0.65rem;
+  font-size: 0.84rem;
+  color: var(--v4-muted);
+}
+
+/* --- 9. Editorial Tables (Desktop) --- */
+.v4-ci-table-wrap {
+  position: relative;
+  width: 100%;
+  border-bottom: 1.5px solid var(--v4-ink);
+}
+.v4-ci-table-wrap--scroll {
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: 82vh;
+  -webkit-overflow-scrolling: touch;
+}
+.v4-ci-scroll-note {
+  margin: 0 0 0.5rem !important;
+  font-size: 0.78rem;
+  color: var(--v4-muted);
+  letter-spacing: 0.04em;
+}
+
+.v4-ci-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  line-height: 1.58;
+  color: var(--v4-ink);
+  text-align: left;
+}
+.v4-ci-table--jobs {
+  min-width: 96rem;
+}
+
+.v4-ci-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 0.62rem 0.58rem;
+  font: 600 0.76rem/1.35 var(--v4-font-serif-zh);
+  letter-spacing: 0.04em;
+  color: var(--v4-ink);
+  background: var(--v4-paper);
+  border-top: 1.5px solid var(--v4-ink);
+  border-bottom: 1.5px solid var(--v4-ink);
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+.v4-ci-ai-surface .v4-ci-table thead th {
+  background: var(--v4-paper-alt);
+}
+
+.v4-ci-table tbody tr {
+  border-bottom: 1px solid #88745244;
+  transition: background-color 180ms ease;
+}
+.v4-ci-table tbody tr:nth-child(even) {
+  background: rgb(236 227 210 / 28%);
+}
+.v4-ci-ai-surface .v4-ci-table tbody tr:nth-child(even) {
+  background: rgb(246 240 228 / 36%);
+}
+.v4-ci-table tbody tr:hover {
+  background: rgb(236 227 210 / 64%);
+}
+.v4-ci-table tbody tr[hidden] {
+  display: none;
+}
+
+.v4-ci-table td {
+  padding: 0.65rem 0.58rem;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+/* Column typography helpers */
+.v4-ci-cell-mono {
+  font-family: var(--v4-font-mono), var(--v4-font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+.v4-ci-cell-num {
+  font-family: var(--v4-font-mono), var(--v4-font-sans);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+.v4-ci-cell-title {
+  font-weight: 600;
+  color: var(--v4-ink);
+  min-width: 7.5rem;
+}
+.v4-ci-cell-long {
+  min-width: 10.5rem;
+  max-width: 21rem;
+}
+.v4-ci-cell-mid {
+  min-width: 5.2rem;
+}
+.v4-ci-cell-compact {
+  white-space: nowrap;
+}
+.v4-ci-table--jobs .v4-ci-cell-title {
+  min-width: 11rem;
+}
+.v4-ci-table--jobs .v4-ci-cell-long {
+  min-width: 16rem;
+  max-width: 24rem;
+}
+.v4-ci-table--jobs .v4-ci-cell-mid {
+  min-width: 7.5rem;
+}
+.v4-ci-table--advice .v4-ci-cell-long {
+  min-width: 8.5rem;
+  max-width: 16rem;
+}
+.v4-ci-muted {
+  color: var(--v4-muted);
+}
+.v4-ci-subline {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--v4-muted);
+  white-space: normal;
+}
+
+/* Links inside tables */
+.v4-ci-ext-link {
+  color: var(--v4-vermilion-ink);
+  white-space: nowrap;
+  font-size: 0.82rem;
+}
+.v4-ci-jump-link {
+  font-family: var(--v4-font-mono), var(--v4-font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--wa-ai);
+  white-space: nowrap;
+}
+.v4-ci-ref-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.v4-ci-ref-pair {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+
+/* Special editorial annotations (NO pill boxes — pure typographic / hairline accents) */
+.v4-ci-older {
+  display: inline-block;
+  margin-top: 0.22rem;
+  font-family: var(--v4-font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--v4-oil-sienna);
+  border-bottom: 1px dotted var(--v4-oil-sienna);
+}
+.v4-ci-source-type {
+  display: block;
+  margin-top: 0.18rem;
+  font-size: 0.74rem;
+  color: var(--v4-muted);
+}
+.v4-ci-job-id {
+  display: inline-block;
+  margin-inline-end: 0.35rem;
+  font-family: var(--v4-font-mono), var(--v4-font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--wa-ai);
+  letter-spacing: 0.04em;
+}
+.v4-ci-status-verified {
+  display: inline-block;
+  margin-top: 0.22rem;
+  font-size: 0.74rem;
+  color: var(--wa-take);
+}
+.v4-ci-status-unknown {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.28rem;
+  padding-inline-start: 0.45rem;
+  border-inline-start: 2.5px solid var(--v4-vermilion-ink);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--v4-vermilion-ink);
+}
+.v4-ci-row--unknown {
+  background: rgb(233 73 42 / 6%) !important;
+}
+.v4-ci-row--unknown:hover {
+  background: rgb(233 73 42 / 11%) !important;
+}
+
+/* Jump target highlight animation */
+.v4-ci-row--flash {
+  animation: v4-ci-row-flash 2.2s ease-out;
+}
+@keyframes v4-ci-row-flash {
+  0%, 28% { background: rgb(233 73 42 / 20%); }
+  100% { background: transparent; }
+}
+
+/* Priority indicator */
+.v4-ci-priority {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.v4-ci-priority--high { color: var(--v4-vermilion-ink); }
+.v4-ci-priority--mid { color: var(--wa-ai); }
+.v4-ci-priority--low { color: var(--v4-muted); font-weight: 400; }
+
+/* Subtle frequency bar in Table 4 (mirrors .v4-installment-chart in reading.css) */
+.v4-ci-freq-bar {
+  display: block;
+  width: 4.5rem;
+  height: 0.3rem;
+  margin-top: 0.3rem;
+  margin-inline-start: auto;
+  background: rgb(136 116 82 / 24%);
+}
+.v4-ci-freq-bar i {
+  display: block;
+  height: 100%;
+  background: var(--v4-vermilion-ink);
+}
+
+/* Expandable clamped long text on desktop */
+.v4-ci-clamp {
+  cursor: pointer;
+}
+.v4-ci-clamp-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.v4-ci-clamp[data-expanded="true"] .v4-ci-clamp-text {
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+.v4-ci-clamp-toggle {
+  display: inline-block;
+  margin-top: 0.25rem;
+  font-size: 0.78rem;
+  color: var(--v4-vermilion-ink) !important;
+  letter-spacing: 0.04em;
+}
+.v4-ci-clamp-toggle:hover,
+.v4-ci-clamp-toggle:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.v4-ci-no-match {
+  padding: 1.25rem 0.5rem;
+  font-size: 0.9rem;
+  color: var(--v4-muted);
+  border-bottom: 1px solid #88745244;
+}
+.v4-ci-no-match[hidden] {
+  display: none;
+}
+
+/* --- 10. Footer Methodology & Source Principles (extends .v4-reading-related) --- */
+.v4-ci-footer {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1.5px solid var(--v4-ink);
+  color: var(--v4-muted);
+  font-size: 0.86rem;
+  line-height: 1.75;
+}
+.v4-ci-footer h2 {
+  margin: 0 0 0.75rem !important;
+  font: 600 1.05rem/1.3 var(--v4-font-serif-zh);
+  color: var(--v4-ink);
+}
+.v4-ci-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.65rem 2rem;
+}
+@media (min-width: 768px) {
+  .v4-ci-footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.v4-ci-footer p {
+  margin: 0 !important;
+}
+.v4-ci-footer strong {
+  color: var(--v4-ink);
+  font-weight: 600;
+}
+.v4-ci-footer-caution {
+  margin-top: 0.85rem !important;
+  padding-inline-start: 0.85rem;
+  border-inline-start: 2px solid var(--v4-vermilion-ink);
+  color: var(--v4-ink);
+}
+
+/* --- 11. Narrow Screen (< 900px): Vertical Editorial Cards, Zero Horizontal Overflow --- */
+@media (max-width: 899px) {
+  .v4-ci-scroll-note {
+    display: none;
+  }
+  .v4-ci-table-wrap {
+    max-height: none;
+    overflow: visible;
+    border-bottom: 0;
+  }
+  .v4-ci-table,
+  .v4-ci-table--jobs,
+  .v4-ci-table--industry,
+  .v4-ci-table--competitors {
+    min-width: 0;
+    width: 100%;
+    display: block;
+  }
+  .v4-ci-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .v4-ci-table tbody {
+    display: block;
+  }
+  .v4-ci-table tbody tr {
+    display: block;
+    padding: 0.95rem 0 1.05rem;
+    border-top: 1px solid #88745255;
+    border-bottom: 0;
+    background: transparent !important;
+  }
+  .v4-ci-table tbody tr.v4-ci-row--unknown {
+    padding-inline-start: 0.75rem;
+    border-inline-start: 2.5px solid var(--v4-vermilion-ink);
+    background: rgb(233 73 42 / 5%) !important;
+  }
+  .v4-ci-table tbody tr:last-child {
+    border-bottom: 1px solid #88745255;
+  }
+  .v4-ci-table tbody tr[hidden] {
+    display: none;
+  }
+  .v4-ci-table td {
+    display: grid;
+    grid-template-columns: minmax(5.2rem, 6.4rem) minmax(0, 1fr);
+    gap: 0.4rem 0.85rem;
+    padding: 0.34rem 0;
+    border: 0;
+    text-align: left;
+  }
+  .v4-ci-table td::before {
+    content: attr(data-label);
+    font: 600 0.74rem/1.6 var(--v4-font-serif-zh);
+    letter-spacing: 0.04em;
+    color: var(--v4-muted);
+  }
+  .v4-ci-cell-mono,
+  .v4-ci-cell-num,
+  .v4-ci-cell-compact {
+    white-space: normal;
+    text-align: left;
+  }
+  .v4-ci-cell-title,
+  .v4-ci-cell-long,
+  .v4-ci-cell-mid {
+    min-width: 0;
+    max-width: none;
+  }
+  .v4-ci-freq-bar {
+    margin-inline-start: 0;
+  }
+  .v4-ci-section .v4-chapter-heading {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .v4-ci-section .v4-chapter-aside {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+  .v4-ci-ai-surface {
+    padding: 1.15rem 0.9rem;
+  }
+}
+
+/* --- 12. Reduced Motion --- */
+@media (prefers-reduced-motion: reduce) {
+  .v4-ci-ctrl::after,
+  .v4-ci-entry-canvas[data-painted="true"] img,
+  .v4-ci-banner[data-painted="true"] img {
+    transition: none;
+  }
+  .v4-ci-row--flash {
+    animation: none;
+    background: rgb(233 73 42 / 14%);
+  }
+}
+
+/* 一键更新 */
+.v4-ci-update { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1rem; margin: 0.9rem 0 0.4rem; }
+.v4-ci-update-go { color: var(--v4-vermilion-ink) !important; font-weight: 600 !important; }
+.v4-ci-update-go:disabled { opacity: 0.5; cursor: progress; }
+.v4-ci-update-status { font-size: 0.85rem; color: var(--v4-muted); }

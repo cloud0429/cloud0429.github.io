@@ -1,0 +1,95 @@
+/* 知行录「行」· 万里云程（Trip MCP 外链入口） */
+.v4-trip-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+  margin-block: -3rem 3rem; /* 与相邻入口成对抵消，单独去掉会和千帆待发重叠 */
+  padding-block: 2rem;
+  border-bottom: 1px solid #88745255;
+}
+@media (min-width: 640px) {
+  .v4-trip-entry {
+    grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+/* 清掉 .v4-reading-copy figure 的默认边框和内边距，避免双边框 */
+.v4-trip-entry .v4-trip-entry-frame {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.v4-trip-entry-canvas {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: linear-gradient(#5e8ca8 0%, #efb88a 58%, #f3e6d8 78%);
+  border: 6px solid #2a2019;
+  outline: 1px solid #887452;
+  outline-offset: 3px;
+  box-shadow: 0 10px 24px -14px var(--v4-ink);
+}
+.v4-trip-entry-canvas :is(img, canvas) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.v4-trip-entry-canvas[data-painted="true"] img {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+/* 作画尺寸：引擎按 640×400 下笔，再由 canvas 缩进画框 */
+.v4-trip-entry-stage {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 640px;
+  height: 400px;
+  visibility: hidden;
+  pointer-events: none;
+}
+.v4-trip-entry-seal {
+  position: absolute;
+  inset: -0.6rem -0.6rem auto auto;
+  writing-mode: vertical-rl;
+  padding: 0.3rem 0.18rem;
+  font: 600 0.72rem/1 var(--v4-font-serif-zh);
+  letter-spacing: 0.12em;
+  color: var(--v4-ivory);
+  background: var(--v4-vermilion-ink);
+  border-radius: 2px;
+  transform: rotate(4deg);
+  pointer-events: none;
+}
+.v4-trip-entry-frame figcaption {
+  margin-top: 0.85rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: var(--v4-muted);
+}
+.v4-trip-entry-kicker {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  color: var(--v4-vermilion-ink);
+}
+.v4-trip-entry-title { margin: 0.35rem 0 0.6rem !important; }
+.v4-trip-entry-lede {
+  margin: 0 0 1.1rem !important;
+  color: var(--v4-muted);
+}
+.v4-trip-entry-go {
+  display: inline-block;
+  margin-top: 0.2rem;
+  letter-spacing: 0.1em;
+  color: var(--v4-vermilion-ink);
+}
+.v4-trip-entry-note {
+  margin: 0.9rem 0 0 !important;
+  font-size: 0.82rem;
+  color: var(--v4-muted);
+  letter-spacing: 0.04em;
+}

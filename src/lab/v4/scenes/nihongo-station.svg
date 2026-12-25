@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340">
+  <!-- 日语复习室 · Twilight Commuter Station Platform (夕暮れの駅)
+       Clean 3-layer separation (#far sky/dusk/hills/trackbed, #mid train/masts/rails,
+       #near timber canopy/lantern/signboard/platform) for lush multi-layer oil brushwork. -->
+
+  <g id="far" data-layer="far">
+    <!-- Deep twilight indigo sky (upper band) -->
+    <path data-role="station-sky" data-flow="horizontal" fill="#182C4A"
+      d="M 0 0 L 1200 0 L 1200 132 L 0 132 Z" />
+
+    <!-- Warm ochre-persimmon twilight glow band along the horizon -->
+    <path data-role="station-dusk" data-flow="horizontal" fill="#C97D4A"
+      d="M 0 124 Q 360 110, 740 122 T 1200 116 L 1200 202 L 0 202 Z" />
+
+    <!-- Soft drifting evening clouds -->
+    <path data-role="station-cloud" data-flow="horizontal" fill="#465D7E" opacity="0.72"
+      d="M 210 56 Q 340 38, 490 54 Q 560 66, 440 78 Q 310 82, 210 56 Z
+         M 640 42 Q 800 26, 970 44 Q 1050 56, 920 68 Q 760 72, 640 42 Z" />
+
+    <!-- Distant dark mountain ridge -->
+    <path data-role="station-hills" data-flow="horizontal" fill="#223149"
+      d="M 0 186 C 160 156, 320 150, 480 170 C 640 186, 800 148, 970 158 C 1070 164, 1140 148, 1200 158 L 1200 226 L 0 226 Z" />
+
+    <!-- Gravel trackbed -->
+    <path data-role="station-trackbed" data-flow="horizontal" fill="#191923"
+      d="M 0 222 L 1200 222 L 1200 340 L 0 340 Z" />
+  </g>
+
+  <g id="mid" data-layer="mid">
+    <!-- Evening crescent moon in clear indigo sky -->
+    <path data-role="station-moon" data-flow="radial" fill="#FFF7E2"
+      d="M 884 36 C 898 36, 910 48, 910 62 C 910 76, 898 88, 884 88 C 870 88, 858 76, 858 62 C 858 48, 870 36, 884 36 Z" />
+
+    <!-- Far neighborhood silhouette & utility masts -->
+    <path data-role="station-town" data-flow="horizontal" fill="#172030"
+      d="M 330 202 L 368 188 L 404 202 L 404 228 L 430 228 L 430 194 L 492 194 L 492 228
+         L 522 228 L 522 188 L 560 176 L 600 190 L 600 228 Z" />
+    <path data-role="station-mast" data-flow="vertical" fill="#1B2231"
+      d="M 464 82 L 474 82 L 476 232 L 462 232 Z
+         M 444 96 L 512 96 L 512 103 L 444 103 Z
+         M 786 92 L 795 92 L 796 190 L 784 190 Z" />
+
+    <!-- Evening commuter train on right (non-overlapping bands so windows & vermilion stripe read crisply!) -->
+    <!-- Dark roof crown -->
+    <path data-role="station-train-roof" data-flow="horizontal" fill="#323845"
+      d="M 558 186 Q 566 172, 588 171 L 1200 158 L 1200 174 L 560 188 Z" />
+    <!-- Upper cream fascia & window mullions -->
+    <path data-role="station-train-body" data-flow="horizontal" fill="#E6D8BE"
+      d="M 552 216 Q 554 186, 584 184 L 1200 172 L 1200 186 L 556 196 Z
+         M 552 194 L 574 194 L 574 226 L 552 226 Z
+         M 622 192 L 642 192 L 642 226 L 622 226 Z
+         M 694 190 L 716 190 L 716 226 L 694 226 Z
+         M 770 188 L 794 188 L 794 226 L 770 226 Z
+         M 854 186 L 882 186 L 882 226 L 854 226 Z
+         M 948 184 L 978 184 L 978 226 L 948 226 Z
+         M 1052 182 L 1082 182 L 1082 226 L 1052 226 Z
+         M 1164 180 L 1200 180 L 1200 226 L 1164 226 Z" />
+    <!-- Warm amber-lit carriage windows -->
+    <path data-role="station-train-window" data-flow="horizontal" fill="#FFE09C"
+      d="M 576 194 L 620 193 L 620 224 L 576 225 Z
+         M 644 192 L 692 191 L 692 224 L 644 225 Z
+         M 718 190 L 768 189 L 768 224 L 718 225 Z
+         M 796 188 L 852 187 L 852 224 L 796 225 Z
+         M 884 186 L 946 185 L 946 224 L 884 225 Z
+         M 980 184 L 1050 182 L 1050 224 L 980 225 Z
+         M 1084 182 L 1162 180 L 1162 224 L 1084 225 Z" />
+    <!-- Classic Japanese commuter vermilion waist stripe (--wa-shu) -->
+    <path data-role="station-train-stripe" data-flow="horizontal" fill="#D94527"
+      d="M 552 226 L 1200 225 L 1200 245 L 554 244 Z" />
+    <!-- Lower cream skirt -->
+    <path data-role="station-train-body" data-flow="horizontal" fill="#DFCFAE"
+      d="M 554 244 L 1200 245 L 1200 258 L 556 256 Z" />
+    <!-- Undercarriage shadow -->
+    <path data-role="station-train-under" data-flow="horizontal" fill="#13161F"
+      d="M 556 256 L 1200 258 L 1200 278 L 556 274 Z" />
+
+    <!-- Warm reflections cast onto evening rails -->
+    <path data-role="station-rail-glint" data-flow="horizontal" fill="#E3AA56" opacity="0.72"
+      d="M 456 286 L 1190 296 L 1190 306 L 448 292 Z
+         M 564 314 L 1188 326 L 1188 334 L 554 320 Z" />
+  </g>
+
+  <g id="near" data-layer="near">
+    <!-- Warm halo around hanging platform lantern & signboard -->
+    <path data-role="station-lamp-glow" data-flow="radial" fill="#F2B85E" opacity="0.58"
+      d="M 248 56 C 292 56, 326 86, 326 122 C 326 158, 292 188, 248 188 C 204 188, 170 158, 170 122 C 170 86, 204 56, 248 56 Z" />
+
+    <!-- Timber station canopy roof & lit underside eaves -->
+    <path data-role="station-canopy" data-flow="slope" fill="#1B1615"
+      d="M 0 0 L 530 88 L 516 106 L 0 46 Z" />
+    <path data-role="station-canopy-lit" data-flow="slope" fill="#4B3628"
+      d="M 0 44 L 512 104 L 494 118 L 0 70 Z" />
+
+    <!-- Timber platform pillars -->
+    <path data-role="station-pillar" data-flow="vertical" fill="#1B1513"
+      d="M 116 54 L 140 54 L 142 304 L 114 304 Z
+         M 340 86 L 356 86 L 358 278 L 338 278 Z" />
+
+    <!-- Glowing station signboard (駅名標) -->
+    <path data-role="station-sign-frame" data-flow="horizontal" fill="#231D1B"
+      d="M 186 116 L 310 120 L 310 166 L 186 164 Z" />
+    <path data-role="station-sign-face" data-flow="horizontal" fill="#FBF3E0"
+      d="M 192 122 L 304 125 L 304 152 L 192 150 Z" />
+    <path data-role="station-sign-band" data-flow="horizontal" fill="#B8341E"
+      d="M 192 150 L 304 152 L 304 161 L 192 159 Z" />
+
+    <!-- Foreground stone-concrete platform deck & ochre tactile warning line -->
+    <path data-role="station-platform" data-flow="slope" fill="#2A2628"
+      d="M 0 258 L 404 258 L 552 340 L 0 340 Z" />
+    <path data-role="station-platform-lit" data-flow="horizontal" fill="#735A44" opacity="0.65"
+      d="M 76 270 Q 240 260, 386 278 Q 412 312, 260 326 Q 110 328, 76 270 Z" />
+    <path data-role="station-tactile" data-flow="slope" fill="#CFA048"
+      d="M 402 258 L 424 258 L 580 340 L 550 340 Z" />
+    <path data-role="station-platform-edge" data-flow="slope" fill="#171415"
+      d="M 424 258 L 466 258 L 632 340 L 580 340 Z" />
+  </g>
+
+  <g id="outline">
+    <path data-layer="mid" data-weight="1.5" data-ink="indigo"
+      d="M 552 216 Q 554 186, 584 184 L 1200 172 M 552 226 L 1200 225 M 554 244 L 1200 245 M 556 256 L 1200 258" />
+    <path data-layer="mid" data-weight="0.9" data-ink="indigo"
+      d="M 444 96 Q 620 116, 790 108 Q 980 116, 1200 102" />
+    <path data-layer="near" data-weight="1.8" data-ink="sumi"
+      d="M 0 46 L 516 106 M 116 54 L 114 304 M 140 54 L 142 304 M 340 86 L 338 278 M 356 86 L 358 278" />
+    <path data-layer="near" data-weight="1.2" data-ink="sumi"
+      d="M 186 116 L 310 120 L 310 166 L 186 164 Z M 220 82 L 220 117 M 276 86 L 276 119" />
+    <path data-layer="near" data-weight="1.6" data-ink="sumi"
+      d="M 466 258 L 632 340 M 402 258 L 550 340" />
+  </g>
+</svg>

@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340">
+  <!-- 求职情报 · Morning Trade Harbor (朝の港 · 清晨港口与货柜)
+       Original 3-layer Ukiyo-e + oil impasto composition:
+       #far: dawn indigo sky, persimmon-ochre horizon glow, morning clouds, distant coastal hills, calm bay water
+       #mid: cargo container ship crossing the bay, distant port cranes, sunrise water reflections
+       #near: vermilion gantry cranes, stacked trade containers (ochre, prussian, cypress, vermilion),
+              stone pier & harbor beacon on left -->
+
+  <g id="far" data-layer="far">
+    <!-- Early morning Prussian-indigo upper sky -->
+    <path data-role="harbor-sky" data-flow="horizontal" fill="#234063"
+      d="M 0 0 L 1200 0 L 1200 116 L 0 116 Z" />
+
+    <!-- Warm dawn persimmon-ochre horizon glow (朝焼け) -->
+    <path data-role="harbor-dawn" data-flow="horizontal" fill="#D9985A"
+      d="M 0 106 Q 320 90, 680 104 T 1200 96 L 1200 186 L 0 186 Z" />
+
+    <!-- Pale rising morning sun & warm mist halo -->
+    <path data-role="harbor-sun-halo" data-flow="radial" fill="#F6D89B" opacity="0.65"
+      d="M 356 88 C 414 88, 456 122, 456 158 C 456 186, 414 198, 356 198 C 298 198, 256 186, 256 158 C 256 122, 298 88, 356 88 Z" />
+
+    <!-- Layered dawn clouds catching ochre & sakura light -->
+    <path data-role="harbor-cloud" data-flow="horizontal" fill="#7D8EA8" opacity="0.72"
+      d="M 110 48 Q 240 30, 385 46 Q 445 58, 330 68 Q 200 72, 110 48 Z
+         M 540 36 Q 710 20, 880 38 Q 950 52, 815 62 Q 660 66, 540 36 Z
+         M 960 64 Q 1060 52, 1168 62 Q 1190 74, 1090 80 Q 1005 82, 960 64 Z" />
+
+    <!-- Distant misty peninsula & island silhouettes -->
+    <path data-role="harbor-hills" data-flow="horizontal" fill="#324B68"
+      d="M 0 168 C 110 144, 210 142, 315 162 C 390 174, 465 152, 565 156 C 670 160, 760 138, 885 150 C 990 160, 1095 142, 1200 154 L 1200 198 L 0 198 Z" />
+
+    <!-- Harbor bay water -->
+    <path data-role="harbor-water" data-flow="horizontal" fill="#1F3B58"
+      d="M 0 194 L 1200 194 L 1200 340 L 0 340 Z" />
+  </g>
+
+  <g id="mid" data-layer="mid">
+    <!-- Rising sun disc -->
+    <path data-role="harbor-sun" data-flow="radial" fill="#FFF4D4"
+      d="M 356 124 C 374 124, 388 138, 388 156 C 388 174, 374 188, 356 188 C 338 188, 324 174, 324 156 C 324 138, 338 124, 356 124 Z" />
+
+    <!-- Shimmering dawn light path across the bay -->
+    <path data-role="harbor-shimmer" data-flow="horizontal" fill="#E8B868" opacity="0.74"
+      d="M 294 202 L 420 202 L 408 214 L 304 214 Z
+         M 262 224 L 444 224 L 430 237 L 274 237 Z
+         M 234 250 L 456 250 L 440 264 L 248 264 Z
+         M 218 282 L 434 282 L 418 296 L 234 296 Z" />
+
+    <!-- Ocean-going container vessel gliding across mid-harbor -->
+    <!-- Hull -->
+    <path data-role="harbor-ship-hull" data-flow="horizontal" fill="#1A2636"
+      d="M 412 204 L 686 204 L 674 232 L 428 232 Z" />
+    <!-- Vermilion waterline band -->
+    <path data-role="harbor-ship-line" data-flow="horizontal" fill="#C94226"
+      d="M 424 226 L 676 226 L 672 235 L 430 235 Z" />
+    <!-- White bridge superstructure -->
+    <path data-role="harbor-ship-bridge" data-flow="vertical" fill="#F2E7D0"
+      d="M 608 158 L 656 158 L 658 204 L 606 204 Z
+         M 618 144 L 646 144 L 646 158 L 618 158 Z" />
+    <!-- Stacked shipboard containers -->
+    <path data-role="harbor-box-ochre" data-flow="horizontal" fill="#D49B35"
+      d="M 454 184 L 512 184 L 512 204 L 454 204 Z
+         M 538 170 L 598 170 L 598 186 L 538 186 Z" />
+    <path data-role="harbor-box-vermilion" data-flow="horizontal" fill="#D9492A"
+      d="M 514 184 L 574 184 L 574 204 L 514 204 Z
+         M 470 170 L 534 170 L 534 184 L 470 184 Z" />
+    <path data-role="harbor-box-cypress" data-flow="horizontal" fill="#3B624B"
+      d="M 576 184 L 606 184 L 606 204 L 576 204 Z" />
+
+    <!-- Warm reflections of cranes & hull on harbor water -->
+    <path data-role="harbor-water-reflect" data-flow="horizontal" fill="#9E3B24" opacity="0.46"
+      d="M 744 252 L 964 252 L 950 268 L 758 268 Z
+         M 780 282 L 1040 282 L 1020 296 L 798 296 Z" />
+  </g>
+
+  <g id="near" data-layer="near">
+    <!-- Left breakwater stone quay & small harbor lighthouse beacon -->
+    <path data-role="harbor-quay" data-flow="horizontal" fill="#2A2422"
+      d="M 0 264 L 244 264 L 278 340 L 0 340 Z" />
+    <path data-role="harbor-quay-lit" data-flow="horizontal" fill="#6F5B48" opacity="0.65"
+      d="M 0 264 L 244 264 L 252 280 L 0 282 Z" />
+    <!-- Harbor beacon tower -->
+    <path data-role="harbor-lighthouse" data-flow="vertical" fill="#F5ECD8"
+      d="M 106 164 L 134 164 L 142 266 L 98 266 Z" />
+    <path data-role="harbor-crane" data-flow="horizontal" fill="#C94124"
+      d="M 102 152 L 138 152 L 136 166 L 104 166 Z
+         M 102 198 L 138 198 L 139 214 L 101 214 Z" />
+    <path data-role="harbor-beacon-glow" data-flow="radial" fill="#FFE6A3" opacity="0.88"
+      d="M 120 132 C 134 132, 144 140, 144 150 C 144 160, 134 168, 120 168 C 106 168, 96 160, 96 150 C 96 140, 106 132, 120 132 Z" />
+
+    <!-- Right container terminal wharf -->
+    <path data-role="harbor-quay" data-flow="horizontal" fill="#252120"
+      d="M 744 242 L 1200 242 L 1200 340 L 692 340 Z" />
+    <path data-role="harbor-quay-lit" data-flow="horizontal" fill="#6B5847" opacity="0.62"
+      d="M 744 242 L 1200 242 L 1200 262 L 734 262 Z" />
+
+    <!-- Iconic vermilion port gantry cranes (赤白のガントリークレーン) -->
+    <!-- Primary crane -->
+    <path data-role="harbor-crane" data-flow="vertical" fill="#CE4225"
+      d="M 852 64 L 870 64 L 878 244 L 844 244 Z
+         M 936 74 L 952 74 L 960 244 L 928 244 Z" />
+    <path data-role="harbor-crane" data-flow="slope" fill="#D8492A"
+      d="M 702 88 L 1020 56 L 1022 72 L 704 102 Z
+         M 856 126 L 948 126 L 948 140 L 856 140 Z" />
+    <!-- Secondary crane on far right -->
+    <path data-role="harbor-crane-deep" data-flow="vertical" fill="#9E2D18"
+      d="M 1054 88 L 1068 88 L 1076 244 L 1048 244 Z
+         M 1126 96 L 1140 96 L 1148 244 L 1120 244 Z" />
+    <path data-role="harbor-crane-deep" data-flow="slope" fill="#A9331C"
+      d="M 940 108 L 1196 82 L 1198 96 L 942 120 Z" />
+
+    <!-- Foreground stacked trade containers on the wharf -->
+    <path data-role="harbor-box-prussian" data-flow="horizontal" fill="#214266"
+      d="M 786 206 L 882 206 L 882 246 L 786 246 Z
+         M 1018 172 L 1114 172 L 1114 208 L 1018 208 Z" />
+    <path data-role="harbor-box-ochre" data-flow="horizontal" fill="#D69C38"
+      d="M 886 206 L 992 206 L 992 246 L 886 246 Z
+         M 812 170 L 908 170 L 908 206 L 812 206 Z" />
+    <path data-role="harbor-box-vermilion" data-flow="horizontal" fill="#CC3E22"
+      d="M 996 206 L 1106 206 L 1106 246 L 996 246 Z
+         M 912 170 L 1014 170 L 1014 206 L 912 206 Z" />
+    <path data-role="harbor-box-cypress" data-flow="horizontal" fill="#355C46"
+      d="M 1110 206 L 1200 206 L 1200 246 L 1110 246 Z
+         M 852 138 L 946 138 L 946 170 L 852 170 Z" />
+  </g>
+
+  <g id="outline">
+    <path data-layer="mid" data-weight="1.4" data-ink="indigo"
+      d="M 412 204 L 686 204 L 674 232 L 428 232 Z M 608 158 L 656 158 L 658 204" />
+    <path data-layer="near" data-weight="1.8" data-ink="sumi"
+      d="M 0 264 L 244 264 L 278 340 M 106 164 L 98 266 M 134 164 L 142 266" />
+    <path data-layer="near" data-weight="1.8" data-ink="sumi"
+      d="M 744 242 L 1200 242 M 744 242 L 692 340" />
+    <path data-layer="near" data-weight="1.5" data-ink="sumi"
+      d="M 702 88 L 1020 56 M 852 64 L 844 244 M 936 74 L 928 244 M 860 66 L 748 92 M 944 74 L 1002 60" />
+    <path data-layer="near" data-weight="1.2" data-ink="sumi"
+      d="M 786 206 L 1200 206 M 812 170 L 1114 170 M 886 206 L 886 246 M 996 206 L 996 246" />
+  </g>
+</svg>

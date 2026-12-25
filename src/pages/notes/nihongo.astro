@@ -1,0 +1,407 @@
+---
+import ReadingRoom from "../../lab/v4/components/ReadingRoom.astro";
+import { label, text } from "../../lab/v4/components/localize";
+import { loadNihongoCards } from "../../lab/v4/nihongo/loadCards";
+import "../../lab/v4/styles/nihongo.css";
+
+const bank = loadNihongoCards();
+const serialized = JSON.stringify(bank).replace(/</g, "\\u003c");
+---
+<ReadingRoom
+  title={{ zh: "言叶夜车", en: "Night Train of Words" }}
+  summary={{ zh: "日语复习室 · 每日中翻日", en: "Japanese review room · daily Chinese-to-Japanese translation" }}
+  back="/notes/"
+  wide
+>
+  <section class="v4-nh" data-v4-nihongo aria-label="日语复习室">
+    <figure class="v4-nh-banner-wrap">
+      <div class="v4-nh-banner" data-nihongo-banner aria-hidden="true">
+        <img src="/lab/v4/scenes/nihongo-station.webp" alt="" />
+        <canvas data-nihongo-canvas></canvas>
+      </div>
+      <span class="v4-nh-banner-seal" aria-hidden="true">言葉</span>
+      <figcaption class="v4-nh-banner-meta">
+        <span class="v4-nh-banner-left">
+          <span class="v4-nh-mode-note" data-nihongo-mode-note>
+            {bank.isDemo ? "体验模式 · 示例不计成绩" : `已收录 ${bank.cards.length} 句`}
+          </span>
+          <span class="v4-nh-sep" aria-hidden="true">·</span>
+          <span data-nihongo-summary aria-live="polite"></span>
+        </span>
+        <span class="v4-nh-banner-tools">
+          <button
+            type="button"
+            class="v4-nh-text-btn"
+            data-nh-toggle-drawer="sets"
+            aria-expanded="false"
+            data-nh-sets-trigger
+            {...text("本地套题", "Local sets")}
+          >
+            本地套题
+          </button>
+        </span>
+      </figcaption>
+    </figure>
+
+    <!-- 主入口：出题是这一页最重要的事 -->
+    <div class="v4-nh-lead" data-nh-lead>
+      <button
+        type="button"
+        class="v4-nh-lead-go"
+        data-nh-toggle-drawer="studio"
+        aria-expanded="false"
+        {...text("出一套新题 →", "Start a new set →")}
+      >
+        出一套新题 →
+      </button>
+      <p class="v4-nh-lead-note" {...text("拍下今天背的单词，换来 10 句或 20 句中文，再一句句译回日语。", "Photograph today's words, get 10 or 20 Chinese sentences, and turn them back into Japanese.")}>
+        拍下今天背的单词，换来 10 句或 20 句中文，再一句句译回日语。
+      </p>
+    </div>
+
+    <!-- Collapsible Workshop Drawer: ChatGPT Relay (default) + Optional API Key -->
+    <section class="v4-nh-drawer" data-nh-drawer="studio" hidden aria-label="词表出题工坊">
+      <div class="v4-nh-drawer-head">
+        <div>
+          <h2 class="v4-nh-drawer-title" tabindex="-1" data-nh-studio-title {...text("从词表照片生成一套 20 题", "Create a 20-sentence set from vocab photos")}>
+            从词表照片生成一套 20 题
+          </h2>
+        </div>
+        <button type="button" class="v4-nh-text-btn" data-nh-close-drawer {...text("收起", "Close")}>收起</button>
+      </div>
+
+      <div class="v4-nh-provider-row v4-nh-size-row">
+        <span class="v4-nh-filter-label" {...text("每天句数", "Sentences a day")}>每天句数</span>
+        <div class="v4-nh-modes v4-nh-provider-switch" role="group" {...label("选择每天的句数", "Choose sentences per day")}>
+          <button type="button" data-nh-size="10" aria-pressed="false" {...text("10 句", "10")}>10 句</button>
+          <span class="v4-nh-sep" aria-hidden="true">·</span>
+          <button type="button" data-nh-size="20" aria-pressed="true" {...text("20 句", "20")}>20 句</button>
+        </div>
+        <span class="v4-nh-muted-note" data-nh-size-plan aria-live="polite"></span>
+      </div>
+
+      <!-- Photo dropzone (local preview in relay mode; compressed to 1600px in API mode) -->
+      <div class="v4-nh-dropzone" data-nh-dropzone>
+        <input
+          type="file"
+          accept="image/*"
+          multiple
+          hidden
+          data-nh-photo-input
+          {...label("选择词表照片", "Choose vocabulary photos")}
+        />
+        <p class="v4-nh-drop-copy">
+          <button type="button" class="v4-nh-text-btn v4-nh-inline-accent" data-nh-photo-pick {...text("粘贴（⌘V）、拖入或选择词表照片", "Paste (⌘V), drop or choose vocab photos")}>
+            粘贴（⌘V）、拖入或选择词表照片
+          </button>
+          <button type="button" class="v4-nh-text-btn" data-nh-photo-clear hidden {...text("清空照片", "Clear")}>清空照片</button>
+        </p>
+        <div class="v4-nh-thumbs" data-nh-thumbs hidden></div>
+      </div>
+
+      <!-- Direct API Workflow (shown only when active provider has a Key or ?mockai is active) -->
+      <div class="v4-nh-api-workflow" data-nh-api-gen>
+        <p class="v4-nh-kicker" data-nh-api-mode-tag>API 直连模式 · 识图或手动输入词表出题</p>
+        <div class="v4-nh-inline-actions">
+          <button type="button" class="v4-nh-action-emphasis" data-nh-api-ocr hidden {...text("识图整理词表", "Extract vocab from photos")}>
+            识图整理词表
+          </button>
+          <button type="button" class="v4-nh-text-btn v4-nh-inline-accent" hidden data-nh-manual-vocab {...text("手动输入词表", "Enter vocab manually")}>
+            手动输入词表
+          </button>
+        </div>
+        <div class="v4-nh-vocab-stage" data-nh-vocab-stage>
+          <p class="v4-nh-muted-note" data-nh-ocr-notes></p>
+          <textarea
+            class="v4-nh-input v4-nh-vocab-input"
+            rows="4"
+            data-nh-vocab-editor
+            placeholder="或直接写词表，每行一条：間に合う｜まにあう｜赶得上"
+            {...label("确认或手动输入词表", "Review or manually enter vocabulary list")}
+          ></textarea>
+          <div class="v4-nh-inline-actions">
+            <span class="v4-nh-muted-note" data-nh-vocab-count></span>
+            <button type="button" class="v4-nh-text-btn" data-nh-fill-mock-vocab hidden {...text("填入示例词表", "Fill sample vocab")}>
+              填入示例词表
+            </button>
+            <button type="button" class="v4-nh-action-emphasis" data-nh-api-generate {...text("生成 20 句 →", "Generate 20 questions →")}>
+              生成 20 句 →
+            </button>
+          </div>
+        </div>
+        <div class="v4-nh-wash" data-nh-api-wash hidden>
+          <span class="v4-nh-wash-track" aria-hidden="true"><i class="v4-nh-wash-stroke"></i></span>
+          <span class="v4-nh-wash-label" data-nh-api-wash-label></span>
+        </div>
+        <div class="v4-nh-feedback" data-nh-api-feedback aria-live="polite"></div>
+      </div>
+
+      <details class="v4-nh-relay-fold">
+        <summary class="v4-nh-api-summary" {...text("没有 API？用 ChatGPT 中转", "No API? Use ChatGPT relay")}>没有 API？用 ChatGPT 中转</summary>
+      <!-- Primary Path: ChatGPT Relay (Default) -->
+      <div class="v4-nh-relay-block" data-nh-relay-gen>
+        <div class="v4-nh-step-row">
+          <span class="v4-nh-step-num" aria-hidden="true">01</span>
+          <div class="v4-nh-step-body">
+            <p class="v4-nh-step-lead" {...text("复制出题指令，在 ChatGPT 里粘贴并附上词表照片。", "Copy the generation prompt, paste it into ChatGPT, and attach your vocab photos.")}>
+              复制出题指令，在 ChatGPT 里粘贴并附上词表照片。
+            </p>
+            <div class="v4-nh-inline-actions">
+              <button type="button" class="v4-nh-action-emphasis" data-nh-copy-gen {...text("复制出题指令", "Copy prompt")}>
+                复制出题指令
+              </button>
+              <span class="v4-nh-sep" aria-hidden="true">·</span>
+              <a
+                class="v4-nh-text-btn"
+                href="https://chatgpt.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                {...text("打开 ChatGPT ↗", "Open ChatGPT ↗")}
+              >
+                打开 ChatGPT ↗
+              </a>
+              <span class="v4-nh-inline-feedback" data-nh-copy-gen-msg aria-live="polite"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="v4-nh-step-row">
+          <span class="v4-nh-step-num" aria-hidden="true">02</span>
+          <div class="v4-nh-step-body">
+            <p class="v4-nh-step-lead" {...text("将 ChatGPT 返回的 JSON 代码块粘回下方，校验通过后自动入库。", "Paste the JSON block returned by ChatGPT below; validated sets are saved locally.")}>
+              将 ChatGPT 返回的 JSON 代码块粘回下方，校验通过后自动入库。
+            </p>
+            <textarea
+              class="v4-nh-input v4-nh-json-input"
+              rows="5"
+              data-nh-paste-gen
+              placeholder="在此粘贴 ChatGPT 输出的 JSON 代码块…"
+              {...label("粘贴出题 JSON", "Paste generated JSON")}
+            ></textarea>
+            <div class="v4-nh-inline-actions">
+              <button type="button" class="v4-nh-action-emphasis" data-nh-apply-gen {...text("校验并入库 →", "Validate & save →")}>
+                校验并入库 →
+              </button>
+              <button type="button" class="v4-nh-text-btn" data-nh-fill-mock-gen hidden {...text("填入模拟出题 JSON", "Fill mock set JSON")}>
+                填入模拟出题 JSON
+              </button>
+            </div>
+            <div class="v4-nh-feedback" data-nh-gen-feedback aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      </details>
+
+      <!-- Optional Folded API Key Config (DeepSeek default / OpenAI) -->
+      <details class="v4-nh-api-fold" data-nh-api-fold>
+        <summary class="v4-nh-api-summary" data-nh-api-summary {...text("连接设置", "Connection")}>
+          连接设置
+        </summary>
+        <div class="v4-nh-api-config">
+          <div class="v4-nh-provider-row">
+            <span class="v4-nh-filter-label" {...text("服务商", "Provider")}>服务商</span>
+            <div class="v4-nh-modes v4-nh-provider-switch" role="group" {...label("选择 API 服务商", "Choose API provider")}>
+              <button type="button" data-nh-provider="deepseek" aria-pressed="true">DeepSeek</button>
+              <span class="v4-nh-sep" aria-hidden="true">·</span>
+              <button type="button" data-nh-provider="codex" aria-pressed="false">Codex（本机）</button>
+              <span class="v4-nh-sep" aria-hidden="true">·</span>
+              <button type="button" data-nh-provider="openai" aria-pressed="false">OpenAI</button>
+            </div>
+          </div>
+          <p class="v4-nh-muted-note" data-nh-provider-hint>
+            默认使用 DeepSeek：识图模型推荐 deepseek-flash（支持图片与 JSON），出题与批改模型可保持 deepseek-flash 或改为 deepseek-v4-pro（仅文本）。密钥仅保存在当前浏览器（jpReviewAI）。
+          </p>
+          <div class="v4-nh-api-fields v4-nh-api-fields--three">
+            <label class="v4-nh-field">
+              <span class="v4-nh-filter-label" data-nh-key-label>DeepSeek API Key</span>
+              <input
+                type="text"
+                class="v4-nh-line-input v4-nh-secret-input"
+                name="nh-api-token"
+                autocomplete="off"
+                data-1p-ignore
+                data-lpignore="true"
+                data-form-type="other"
+                spellcheck="false"
+                placeholder="sk-..."
+                data-nh-api-key
+              />
+            </label>
+            <div class="v4-nh-field">
+              <span class="v4-nh-filter-label" {...text("识图模型", "Vision model")}>识图模型</span>
+              <span class="v4-nh-select-wrap v4-nh-select-wrap--full">
+                <select
+                  class="v4-nh-select v4-nh-select--full"
+                  data-nh-api-vision-select
+                  {...label("选择识图模型", "Choose vision model")}
+                ></select>
+              </span>
+              <input
+                type="text"
+                class="v4-nh-line-input v4-nh-custom-model"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="输入自定义识图模型 ID"
+                data-nh-api-vision-model
+                hidden
+              />
+            </div>
+            <div class="v4-nh-field">
+              <span class="v4-nh-filter-label" {...text("出题与批改模型", "Text & grading model")}>出题与批改模型</span>
+              <span class="v4-nh-select-wrap v4-nh-select-wrap--full">
+                <select
+                  class="v4-nh-select v4-nh-select--full"
+                  data-nh-api-text-select
+                  {...label("选择出题与批改模型", "Choose text & grading model")}
+                ></select>
+              </span>
+              <input
+                type="text"
+                class="v4-nh-line-input v4-nh-custom-model"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="输入自定义出题与批改模型 ID"
+                data-nh-api-text-model
+                hidden
+              />
+            </div>
+          </div>
+          <div class="v4-nh-inline-actions">
+            <button type="button" class="v4-nh-text-btn v4-nh-inline-accent" data-nh-api-save {...text("保存并测试连接", "Save & test")}>
+              保存并测试连接
+            </button>
+            <button type="button" class="v4-nh-text-btn" hidden data-nh-api-test {...text("测试连接", "Test connection")}>
+              测试连接
+            </button>
+            <span class="v4-nh-sep" aria-hidden="true">·</span>
+            <button type="button" class="v4-nh-text-btn" data-nh-api-forget {...text("忘记密钥", "Forget key")}>
+              忘记密钥
+            </button>
+            <span class="v4-nh-inline-feedback" data-nh-api-config-msg aria-live="polite"></span>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Collapsible Local Sets Manager (Import / Export) -->
+    <section class="v4-nh-drawer" data-nh-drawer="sets" hidden aria-label="本地套题与导入导出">
+      <div class="v4-nh-drawer-head">
+        <div>
+          <h2 class="v4-nh-drawer-title" {...text("本地套题", "Local sets")}>
+            本地套题
+          </h2>
+        </div>
+        <button type="button" class="v4-nh-text-btn" data-nh-close-drawer {...text("收起", "Close")}>收起</button>
+      </div>
+
+      <p class="v4-nh-drawer-meta" data-nh-level-line></p>
+
+      <div class="v4-nh-inline-actions">
+        <input type="file" accept=".json,application/json" hidden data-nh-import-input />
+        <button type="button" class="v4-nh-text-btn v4-nh-inline-accent" data-nh-import-btn {...text("导入 JSON 套题 →", "Import JSON set →")}>
+          导入 JSON 套题 →
+        </button>
+      </div>
+      <div class="v4-nh-feedback" data-nh-sets-feedback aria-live="polite"></div>
+      <div class="v4-nh-sets-list" data-nh-sets-list></div>
+    </section>
+
+    <nav class="v4-nh-toolbar" {...label("筛选与切换", "Filter and mode selection")}>
+      <div class="v4-nh-modes" role="group" {...label("复习范围", "Review scope")}>
+        <button type="button" data-nihongo-mode="all" aria-pressed="true" {...text("全部句子", "All")}>全部句子</button>
+        <span class="v4-nh-sep" aria-hidden="true">·</span>
+        <button type="button" data-nihongo-mode="wrong" aria-pressed="false" {...text("错题本", "Mistakes")}>错题本</button>
+        <span class="v4-nh-sep" aria-hidden="true">·</span>
+        <button type="button" data-nihongo-mode="saved" aria-pressed="false" {...text("再练一次", "Practice again")}>再练一次</button>
+      </div>
+
+      <div class="v4-nh-filters">
+        <label class="v4-nh-filter-field">
+          <span class="v4-nh-filter-label" {...text("套次", "Set")}>套次</span>
+          <span class="v4-nh-select-wrap">
+            <select class="v4-nh-select" data-nihongo-filter="set" {...label("按套筛选", "Filter by set")}></select>
+          </span>
+        </label>
+        <button type="button" class="v4-nh-text-btn v4-nh-more-toggle" data-nh-more-filters aria-expanded="false"></button>
+        <div class="v4-nh-more-filters" data-nh-more-filters-body hidden>
+        <label class="v4-nh-filter-field">
+          <span class="v4-nh-filter-label" {...text("周次", "Week")}>周次</span>
+          <span class="v4-nh-select-wrap">
+            <select class="v4-nh-select" data-nihongo-filter="week" {...label("按周筛选", "Filter by week")}></select>
+          </span>
+        </label>
+        <label class="v4-nh-filter-field">
+          <span class="v4-nh-filter-label" {...text("情境", "Context")}>情境</span>
+          <span class="v4-nh-select-wrap">
+            <select class="v4-nh-select" data-nihongo-filter="scene" {...label("按情境筛选", "Filter by context")}></select>
+          </span>
+        </label>
+        <label class="v4-nh-filter-field">
+          <span class="v4-nh-filter-label" {...text("模块", "Module")}>模块</span>
+          <span class="v4-nh-select-wrap">
+            <select class="v4-nh-select" data-nihongo-filter="type" {...label("按模块筛选", "Filter by module")}></select>
+          </span>
+        </label>
+        </div>
+      </div>
+    </nav>
+
+    <p class="v4-nh-notice" data-nh-notice hidden role="status"></p>
+
+    <div class="v4-nh-grid">
+      <div>
+        <article class="v4-nh-sheet" data-nihongo-card aria-live="polite"></article>
+        <section class="v4-nh-set-summary" data-nh-set-summary hidden aria-label="本套复盘"></section>
+      </div>
+
+      <aside class="v4-nh-aside" {...label("复习清单", "Review queue")}>
+        <div class="v4-nh-aside-head">
+          <h2 class="v4-nh-aside-title" {...text("复习清单", "Review Queue")}>复习清单</h2>
+          <span class="v4-nh-count" data-nihongo-count></span>
+        </div>
+        <div
+          class="v4-nh-progress"
+          data-nihongo-progressbar
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuenow="0"
+          aria-valuemax={String(bank.cards.length)}
+          {...label("掌握进度", "Mastery progress")}
+        >
+          <span class="v4-nh-progress-fill" data-nihongo-progress-fill></span>
+        </div>
+        <div class="v4-nh-list" data-nihongo-list></div>
+      </aside>
+    </div>
+
+    <details class="v4-nh-set-notes" data-nh-set-notes hidden>
+      <summary class="v4-nh-set-notes-summary">
+        <span class="v4-nh-set-notes-title" {...text("本套单词与语法", "Words & grammar in this set")}>本套单词与语法</span>
+        <span class="v4-nh-set-notes-meta" data-nh-set-notes-meta></span>
+      </summary>
+      <div class="v4-nh-set-notes-body" data-nh-set-notes-body></div>
+    </details>
+
+    <p class="v4-nh-footnote" data-nihongo-footnote></p>
+
+    <script type="application/json" data-nihongo-data set:html={serialized}></script>
+  </section>
+</ReadingRoom>
+
+<script>
+  import { mountNihongoRoom } from "../../lab/v4/nihongo/reviewRoom";
+
+  let cleanup: (() => void) | null = null;
+  const mount = () => {
+    cleanup?.();
+    cleanup = null;
+    const root = document.querySelector<HTMLElement>("[data-v4-nihongo]");
+    if (root) cleanup = mountNihongoRoom(root);
+  };
+  document.addEventListener("astro:page-load", mount);
+  document.addEventListener("astro:before-swap", () => {
+    cleanup?.();
+    cleanup = null;
+  });
+</script>

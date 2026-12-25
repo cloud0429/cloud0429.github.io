@@ -12,13 +12,14 @@ interface Props {
   takeaways?: string[];
   headings?: { slug: string; text: string; depth: number }[];
   back?: string;
+  wide?: boolean;
 }
-const { title, summary, date, takeaways = [], headings = [], back = "/notes/" } = Astro.props;
+const { title, summary, date, takeaways = [], headings = [], back = "/notes/", wide = false } = Astro.props;
 const sections = headings.filter(({ depth }) => depth === 2);
 ---
 <Layout title={title} description={summary} reading>
   <Masthead />
-  <main id="main-content" class="v4-reading" tabindex="-1">
+  <main id="main-content" class:list={["v4-reading", wide && "v4-reading--wide"]} tabindex="-1">
     <header class="v4-reading-head">
       <a href={back} {...(back === "/notes/" ? text("← 知行录", "← Field Notes") : text("← 四季画卷", "← Home"))}>{back === "/notes/" ? "← 知行录" : "← 四季画卷"}</a>
       {date && <time datetime={date}>{date}</time>}

@@ -4,6 +4,8 @@
   padding: clamp(2rem, 8vw, 7rem) clamp(1.25rem, 6vw, 5rem);
 }
 .v4-reading-head, .v4-reading-copy { max-width: 44rem; min-width: 0; }
+.v4-reading--wide .v4-reading-head,
+.v4-reading--wide .v4-reading-copy { max-width: none; }
 .v4-reading-head time { display: block; margin-top: 1.75rem; color: var(--v4-muted); }
 .v4-reading h1 {
   margin-block: 0.75rem 1rem;
@@ -47,3 +49,19 @@ html[lang="en"] .v4-reading-english { display: block; }
   height: 0.45rem;
   background: var(--v4-vermilion-ink);
 }
+
+/* 知行录：知 / 行 两个板块 */
+.v4-notes-part { margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+.v4-notes-part-head { display: flex; align-items: baseline; gap: 1.1rem; padding-bottom: 0.9rem; border-bottom: 2px solid var(--v4-ink); }
+.v4-notes-part-glyph { margin: 0 !important; font: 400 clamp(2.6rem, 5vw, 3.4rem)/1 var(--v4-font-serif-zh) !important; }
+.v4-notes-part-head p { margin: 0; color: var(--v4-muted); font-size: 0.95rem; letter-spacing: 0.06em; }
+.v4-notes-part .v4-reading-archive h3 { margin: 0.35rem 0 0.4rem; font: 700 1.5rem/1.35 var(--v4-font-serif-zh); }
+.v4-notes-part .v4-reading-archive h3 a { color: inherit; }
+/* 「行」里各入口字号统一 */
+.v4-notes-part :is(.v4-focus-title, .v4-nh-entry-title, .v4-ci-entry-title, .v4-trip-entry-title) {
+  font: 400 2rem/1.15 var(--v4-font-serif-zh) !important;
+  letter-spacing: 0.08em;
+}
+.v4-notes-part :is(.v4-focus-start, .v4-nh-entry-go, .v4-ci-entry-go, .v4-trip-entry-go) { font: 400 1.35rem/1.2 var(--v4-font-serif-zh) !important; }
+.v4-notes-part :is(.v4-focus-lede, .v4-nh-entry-lede, .v4-ci-entry-lede, .v4-trip-entry-lede) { font-size: 0.95rem !important; line-height: 1.8 !important; }
+.v4-notes-part :is(.v4-focus, .v4-nh-entry, .v4-ci-entry, .v4-trip-entry) { border-top: 0; }

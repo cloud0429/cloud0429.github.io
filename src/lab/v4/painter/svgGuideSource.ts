@@ -80,6 +80,15 @@ const FULL_BLEED_ROLES = new Set([
   "hanabi-water",
   "hanabi-bank",
   "hanabi-bank-rim",
+  "station-sky",
+  "station-dusk",
+  "station-trackbed",
+  "harbor-sky",
+  "harbor-dawn",
+  "harbor-water",
+  "trip-sky",
+  "trip-dawn",
+  "trip-sea",
 ]);
 
 interface ParsedShape {
@@ -172,6 +181,227 @@ type RoleColorSpec = {
   secondaryRgb?: [number, number, number];
   secondaryRatio?: number;
 };
+
+/** Pigments for the 日语复习室 twilight train platform. Returns null for unknown station roles. */
+function stationRoleColor(role: string, noiseT: number, ty: number, rng: () => number): RoleColorSpec | null {
+  const mix = (a: [number, number, number], b: [number, number, number], t: number) => lerpRgb(a, b, clamp01(t));
+  switch (role) {
+    case "station-sky": {
+      const rgb = noiseT < 0.52
+        ? mix([19, 34, 62], [35, 58, 92], noiseT / 0.52)
+        : mix([35, 58, 92], [86, 76, 98], (noiseT - 0.52) / 0.48);
+      return { r: rgb[0], g: rgb[1], b: rgb[2], alphaScale: 0.78, strokeScale: 1.75, widthScale: 1.85, secondaryRgb: [27, 47, 78], secondaryRatio: 0.3 };
+    }
+    case "station-dusk": {
+      const rgb = mix([172, 102, 66], [224, 152, 82], clamp01(ty * 0.72 + rng() * 0.28));
+      return { r: rgb[0], g: rgb[1], b: rgb[2], alphaScale: 0.66, strokeScale: 1.68, widthScale: 1.56, secondaryRgb: [198, 120, 68], secondaryRatio: 0.28 };
+    }
+    case "station-cloud": {
+      const rgb = mix([72, 92, 122], [148, 112, 106], clamp01(0.3 + noiseT * 0.45 + rng() * 0.25));
+      return { r: rgb[0], g: rgb[1], b: rgb[2], alphaScale: 0.52, strokeScale: 1.6, widthScale: 1.4, secondaryRgb: [56, 74, 104], secondaryRatio: 0.25 };
+    }
+    case "station-moon":
+      return { r: 255, g: 247, b: 224, alphaScale: 0.94, strokeScale: 0.46, widthScale: 0.52, secondaryRgb: [246, 228, 184], secondaryRatio: 0.26 };
+    case "station-hills": {
+      const rgb = mix([32, 48, 72], [24, 34, 54], clamp01(noiseT * 0.8));
+      return { r: rgb[0], g: rgb[1], b: rgb[2], alphaScale: 0.84, strokeScale: 1.28, widthScale: 1.15 };
+    }
+    case "station-town":
+    case "station-mast":
+      return { r: 24, g: 32, b: 48, alphaScale: 0.94, strokeScale: 0.74, widthScale: 0.56, secondaryRgb: [40, 48, 66], secondaryRatio: 0.22 };
+    case "station-far-light":
+      return { r: 248, g: 196, b: 106, alphaScale: 0.88, strokeScale: 0.36, widthScale: 0.4 };
+    case "station-trackbed": {
+      const rgb = mix([26, 28, 40], [20, 22, 32], clamp01(noiseT * 0.7));
+      return { r: rgb[0], g: rgb[1], b: rgb[2], alphaScale: 0.88, strokeScale: 1.48, widthScale: 1.35 };
+    }
+    case "station-train-body": {
+      const rgb = mix([236, 224, 200], [216, 200, 174], clamp01(noiseT * 0.5 + rng() * 0.2));
+      return { r: rgb[0], g: rgb[1], b: rgb[2], alphaScale: 0.96, strokeScale: 0.82, widthScale: 0.72, secondaryRgb: [248, 240, 222], secondaryRatio: 0.26 };
+    }
+    case "station-train-roof":
+      return { r: 48, g: 55, b: 69, alphaScale: 0.94, strokeScale: 0.78, widthScale: 0.54 };
+    case "station-train-stripe": {
+      const rgb = mix([217, 69, 39], [184, 50, 28], clamp01(noiseT * 0.45 + rng() * 0.2));
+      return { r: rgb[0], g: rgb[1], b: rgb[2], alphaScale: 0.98, strokeScale: 0.72, widthScale: 0.58, secondaryRgb: [236, 86, 48], secondaryRatio: 0.25 };
+    }
+    case "station-train-window": {
+      const rgb = mix([255, 228, 160], [248, 194, 102], clamp01(rng() * 0.65));
+      return { r: rgb[0], g: rgb[1], b: rgb[2], alphaScale: 0.96, strokeScale: 0.54, widthScale: 0.52, secondaryRgb: [255, 246, 214], secondaryRatio: 0.35 };
+    }
+    case "station-train-under":
+      return { r: 19, g: 22, b: 31, alphaScale: 0.96, strokeScale: 0.8, widthScale: 0.64 };
+    case "station-canopy":
+    case "station-pillar":
+    case "station-sign-frame":
+    case "station-platform-edge":
+      return { r: 28, g: 22, b: 20, alphaScale: 0.96, strokeScale: 0.78, widthScale: 0.62, secondaryRgb: [48, 36, 30], secondaryRatio: 0.2 };
+    case "station-canopy-lit":
+    case "station-bench": {
+      const rgb = mix([74, 52, 38], [108, 76, 50], clamp01(noiseT * 0.5 + rng() * 0.3));
+      return { r: rgb[0], g: rgb[1], b: rgb[2], alphaScale: 0.9, strokeScale: 0.86, widthScale: 0.68 };
+    }
+    case "station-lamp-glow": {
+      const rgb = mix([246, 188, 96], [234, 146, 72], clamp01(rng() * 0.5));
+      return { r: rgb[0], g: rgb[1], b: rgb[2], alphaScale: 0.42, strokeScale: 1.1, widthScale: 1.15 };
+    }
+    case "station-lamp-core":
+      return { r: 255, g: 248, b: 224, alphaScale: 0.98, strokeScale: 0.38, widthScale: 0.44 };
+    case "station-sign-face":
+      return { r: 251, g: 243, b: 224, alphaScale: 0.96, strokeScale: 0.52, widthScale: 0.48, secondaryRgb: [242, 230, 204], secondaryRatio: 0.2 };
+    case "station-sign-band":
+      return { r: 176, g: 48, b: 28, alphaScale: 0.96, strokeScale: 0.46, widthScale: 0.42 };
+    case "station-rail-glint": {
+      const rgb = mix([228, 174, 92], [198, 126, 68], clamp01(rng() * 0.55));
+      return { r: rgb[0], g: rgb[1], b: rgb[2], alphaScale: 0.56, strokeScale: 1.22, widthScale: 0.46 };
+    }
+    case "station-platform": {
+      const rgb = mix([44, 40, 42], [32, 28, 30], clamp01(noiseT * 0.7));
+      return { r: rgb[0], g: rgb[1], b: rgb[2], alphaScale: 0.94, strokeScale: 1.16, widthScale: 1.04 };
+    }
+    case "station-platform-lit": {
+      const rgb = mix([112, 86, 64], [148, 114, 78], clamp01(noiseT * 0.55 + rng() * 0.25));
+      return { r: rgb[0], g: rgb[1], b: rgb[2], alphaScale: 0.52, strokeScale: 1.24, widthScale: 1.05 };
+    }
+    case "station-tactile": {
+      const rgb = mix([212, 162, 68], [186, 134, 52], clamp01(rng() * 0.5));
+      return { r: rgb[0], g: rgb[1], b: rgb[2], alphaScale: 0.94, strokeScale: 0.62, widthScale: 0.48 };
+    }
+    case "station-foliage":
+      return { r: 24, g: 36, b: 38, alphaScale: 0.92, strokeScale: 0.72, widthScale: 0.58, secondaryRgb: [42, 58, 52], secondaryRatio: 0.24 };
+    default:
+      return null;
+  }
+}
+
+/** Pigments for the 求职情报 Morning Trade Harbor scene (`career-harbor.svg`). */
+function harborRoleColor(role: string, noiseT: number, ty: number, rng: () => number): RoleColorSpec | null {
+  const mix = (a: [number, number, number], b: [number, number, number], t: number) => lerpRgb(a, b, clamp01(t));
+  switch (role) {
+    case "harbor-sky": {
+      const rgb = noiseT < 0.52
+        ? mix([28, 54, 86], [52, 84, 118], noiseT / 0.52)
+        : mix([52, 84, 118], [108, 124, 146], (noiseT - 0.52) / 0.48);
+      return { r: rgb[0], g: rgb[1], b: rgb[2], alphaScale: 0.8, strokeScale: 1.72, widthScale: 1.82, secondaryRgb: [36, 66, 102], secondaryRatio: 0.28 };
+    }
+    case "harbor-dawn": {
+      const rgb = mix([204, 134, 82], [238, 182, 110], clamp01(ty * 0.68 + rng() * 0.32));
+      return { r: rgb[0], g: rgb[1], b: rgb[2], alphaScale: 0.72, strokeScale: 1.65, widthScale: 1.56, secondaryRgb: [224, 148, 92], secondaryRatio: 0.28 };
+    }
+    case "harbor-sun-halo": {
+      const rgb = mix([248, 214, 148], [240, 178, 104], clamp01(rng() * 0.55));
+      return { r: rgb[0], g: rgb[1], b: rgb[2], alphaScale: 0.48, strokeScale: 1.25, widthScale: 1.3 };
+    }
+    case "harbor-sun":
+      return { r: 255, g: 246, b: 216, alphaScale: 0.96, strokeScale: 0.48, widthScale: 0.54, secondaryRgb: [248, 224, 168], secondaryRatio: 0.28 };
+    case "harbor-cloud": {
+      const rgb = mix([112, 132, 158], [202, 162, 136], clamp01(0.32 + noiseT * 0.42 + rng() * 0.24));
+      return { r: rgb[0], g: rgb[1], b: rgb[2], alphaScale: 0.56, strokeScale: 1.52, widthScale: 1.36, secondaryRgb: [86, 108, 138], secondaryRatio: 0.24 };
+    }
+    case "harbor-hills": {
+      const rgb = mix([46, 70, 98], [34, 52, 76], clamp01(noiseT * 0.78));
+      return { r: rgb[0], g: rgb[1], b: rgb[2], alphaScale: 0.86, strokeScale: 1.28, widthScale: 1.12 };
+    }
+    case "harbor-water": {
+      const rgb = mix([26, 54, 84], [40, 74, 108], clamp01(noiseT * 0.65 + ty * 0.25));
+      return { r: rgb[0], g: rgb[1], b: rgb[2], alphaScale: 0.86, strokeScale: 1.58, widthScale: 1.4, secondaryRgb: [20, 42, 68], secondaryRatio: 0.3 };
+    }
+    case "harbor-shimmer": {
+      const rgb = mix([240, 192, 108], [250, 224, 162], clamp01(rng() * 0.65));
+      return { r: rgb[0], g: rgb[1], b: rgb[2], alphaScale: 0.66, strokeScale: 1.12, widthScale: 0.52 };
+    }
+    case "harbor-water-reflect": {
+      const rgb = mix([168, 66, 40], [198, 92, 52], clamp01(rng() * 0.5));
+      return { r: rgb[0], g: rgb[1], b: rgb[2], alphaScale: 0.44, strokeScale: 1.15, widthScale: 0.55 };
+    }
+    case "harbor-ship-hull":
+      return { r: 24, g: 36, b: 52, alphaScale: 0.96, strokeScale: 0.84, widthScale: 0.66, secondaryRgb: [38, 52, 72], secondaryRatio: 0.22 };
+    case "harbor-ship-line":
+      return { r: 204, g: 64, b: 36, alphaScale: 0.96, strokeScale: 0.62, widthScale: 0.44 };
+    case "harbor-ship-bridge":
+    case "harbor-lighthouse": {
+      const rgb = mix([246, 236, 214], [228, 214, 188], clamp01(noiseT * 0.5 + rng() * 0.2));
+      return { r: rgb[0], g: rgb[1], b: rgb[2], alphaScale: 0.96, strokeScale: 0.64, widthScale: 0.56 };
+    }
+    case "harbor-beacon-glow":
+      return { r: 255, g: 232, b: 164, alphaScale: 0.82, strokeScale: 0.58, widthScale: 0.62 };
+    case "harbor-quay": {
+      const rgb = mix([42, 36, 34], [28, 24, 22], clamp01(noiseT * 0.7));
+      return { r: rgb[0], g: rgb[1], b: rgb[2], alphaScale: 0.96, strokeScale: 1.14, widthScale: 0.98 };
+    }
+    case "harbor-quay-lit": {
+      const rgb = mix([112, 92, 72], [144, 118, 88], clamp01(noiseT * 0.55 + rng() * 0.25));
+      return { r: rgb[0], g: rgb[1], b: rgb[2], alphaScale: 0.58, strokeScale: 1.05, widthScale: 0.85 };
+    }
+    case "harbor-crane": {
+      const rgb = mix([216, 68, 38], [186, 48, 26], clamp01(noiseT * 0.45 + rng() * 0.2));
+      return { r: rgb[0], g: rgb[1], b: rgb[2], alphaScale: 0.98, strokeScale: 0.66, widthScale: 0.52, secondaryRgb: [236, 86, 48], secondaryRatio: 0.24 };
+    }
+    case "harbor-crane-deep":
+      return { r: 158, g: 44, b: 24, alphaScale: 0.94, strokeScale: 0.62, widthScale: 0.48 };
+    case "harbor-box-ochre": {
+      const rgb = mix([214, 156, 56], [190, 134, 44], clamp01(rng() * 0.45));
+      return { r: rgb[0], g: rgb[1], b: rgb[2], alphaScale: 0.96, strokeScale: 0.66, widthScale: 0.58 };
+    }
+    case "harbor-box-vermilion": {
+      const rgb = mix([206, 62, 34], [176, 46, 24], clamp01(rng() * 0.45));
+      return { r: rgb[0], g: rgb[1], b: rgb[2], alphaScale: 0.96, strokeScale: 0.66, widthScale: 0.58 };
+    }
+    case "harbor-box-prussian": {
+      const rgb = mix([36, 70, 106], [26, 54, 86], clamp01(rng() * 0.45));
+      return { r: rgb[0], g: rgb[1], b: rgb[2], alphaScale: 0.96, strokeScale: 0.66, widthScale: 0.58 };
+    }
+    case "harbor-box-cypress": {
+      const rgb = mix([56, 94, 72], [42, 74, 56], clamp01(rng() * 0.45));
+      return { r: rgb[0], g: rgb[1], b: rgb[2], alphaScale: 0.96, strokeScale: 0.66, widthScale: 0.58 };
+    }
+    default:
+      return null;
+  }
+}
+
+/** Pigments for the 万里云程 dawn cloud sea (`trip-clouds.svg`). Returns null for unknown trip roles. */
+function tripRoleColor(role: string, noiseT: number, ty: number, rng: () => number): RoleColorSpec | null {
+  type Rgb = [number, number, number];
+  const spec = (a: Rgb, b: Rgb, t: number, alphaScale: number, strokeScale: number, widthScale: number): RoleColorSpec => {
+    const [r, g, bl] = lerpRgb(a, b, clamp01(t));
+    return { r, g, b: bl, alphaScale, strokeScale, widthScale };
+  };
+  switch (role) {
+    case "trip-sky":
+      return spec([66, 112, 146], [146, 180, 190], ty * 0.72 + noiseT * 0.28, 0.68, 1.5, 1.5);
+    case "trip-dawn":
+      return spec([226, 190, 164], [240, 170, 118], ty * 0.6 + noiseT * 0.4, 0.68, 1.4, 1.3);
+    case "trip-trail":
+      return spec([255, 249, 237], [248, 232, 212], rng(), 0.68, 1, 0.55);
+    case "trip-sun":
+      return spec([233, 73, 42], [222, 92, 58], rng(), 0.92, 0.55, 0.6);
+    case "trip-sea":
+      return spec([196, 200, 210], [238, 214, 198], noiseT * 0.7 + rng() * 0.3, 0.68, 1.4, 1.2);
+    case "trip-isle-far":
+      return spec([112, 146, 168], [142, 164, 178], noiseT, 0.84, 0.9, 0.8);
+    case "trip-isle":
+      return spec([43, 74, 111], [58, 98, 122], noiseT * 0.8 + rng() * 0.2, 0.92, 0.85, 0.75);
+    case "trip-isle-lit":
+      return spec([196, 122, 96], [222, 158, 122], rng(), 0.84, 0.8, 0.62);
+    case "trip-plane":
+      return spec([255, 250, 238], [240, 230, 214], rng() * 0.6, 0.98, 0.6, 0.55);
+    case "trip-tail":
+      return spec([233, 73, 42], [196, 50, 28], rng() * 0.6, 0.98, 0.5, 0.5);
+    case "trip-wing":
+      return spec([44, 76, 108], [70, 102, 130], rng() * 0.6, 0.96, 0.6, 0.5);
+    case "trip-cloud-veil":
+    case "trip-cloud-deep":
+    case "trip-cloud-shade":
+      return spec([160, 176, 198], [198, 198, 208], noiseT, 0.68, 1.15, 1);
+    case "trip-cloud":
+      return spec([255, 249, 237], [250, 234, 216], noiseT * 0.6 + rng() * 0.4, 0.9, 0.95, 0.95);
+    case "trip-cloud-warm":
+      return spec([240, 190, 160], [248, 214, 188], rng(), 0.66, 1.1, 0.75);
+    default:
+      return null;
+  }
+}
 
 /** Pigments for the 一刻花火 night river. Returns null for unknown hanabi roles. */
 function hanabiRoleColor(role: string, noiseT: number, ty: number, rng: () => number): RoleColorSpec | null {
@@ -1039,6 +1269,35 @@ export class SvgSceneGuideSource implements GuideSource {
       "chime-clapper",
       "chime-tanzaku",
       "chime-tanzaku-accent",
+      "station-moon",
+      "station-far-light",
+      "station-train-body",
+      "station-train-stripe",
+      "station-train-window",
+      "station-lamp-glow",
+      "station-lamp-core",
+      "station-sign-face",
+      "station-sign-band",
+      "station-rail-glint",
+      "station-tactile",
+      "harbor-sun",
+      "harbor-shimmer",
+      "harbor-ship-hull",
+      "harbor-ship-line",
+      "harbor-ship-bridge",
+      "harbor-lighthouse",
+      "harbor-beacon-glow",
+      "harbor-crane",
+      "harbor-crane-deep",
+      "harbor-box-ochre",
+      "harbor-box-vermilion",
+      "harbor-box-prussian",
+      "harbor-box-cypress",
+      "trip-sun",
+      "trip-trail",
+      "trip-plane",
+      "trip-tail",
+      "trip-wing",
     ]);
 
     for (let y = 1; y < h - 1; y++) {
@@ -1088,7 +1347,13 @@ export class SvgSceneGuideSource implements GuideSource {
           role === "otaru-sky" ||
           role === "hanabi-sky" ||
           role === "hanabi-water" ||
-          role === "hanabi-bank"
+          role === "hanabi-bank" ||
+          role === "station-sky" ||
+          role === "station-trackbed" ||
+          role === "harbor-sky" ||
+          role === "harbor-water" ||
+          role === "trip-sky" ||
+          role === "trip-sea"
         ) {
           if ((x + y) % 2 === 0) {
             rawAnchors.push(nx, ny);
@@ -3334,6 +3599,24 @@ export class SvgSceneGuideSource implements GuideSource {
     // ----- 一刻花火 SUMMER NIGHT RIVER (focus timer; fireworks are painted on top separately) -----
     if (role.startsWith("hanabi-")) {
       const spec = hanabiRoleColor(role, noiseT, ty, rng);
+      if (spec) return spec;
+    }
+
+    // ----- 日语复习室 TWILIGHT TRAIN PLATFORM -----
+    if (role.startsWith("station-")) {
+      const spec = stationRoleColor(role, noiseT, ty, rng);
+      if (spec) return spec;
+    }
+
+    // ----- 求职情报 MORNING TRADE HARBOR -----
+    if (role.startsWith("harbor-")) {
+      const spec = harborRoleColor(role, noiseT, ty, rng);
+      if (spec) return spec;
+    }
+
+    // ----- 万里云程 DAWN CLOUD SEA -----
+    if (role.startsWith("trip-")) {
+      const spec = tripRoleColor(role, noiseT, ty, rng);
       if (spec) return spec;
     }
 

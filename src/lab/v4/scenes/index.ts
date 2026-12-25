@@ -23,6 +23,9 @@ import maple2Svg from "./maple-2.svg?raw";
 import maple3Svg from "./maple-3.svg?raw";
 import maple4Svg from "./maple-4.svg?raw";
 import summerHanabiSvg from "./summer-hanabi.svg?raw";
+import nihongoStationSvg from "./nihongo-station.svg?raw";
+import careerHarborSvg from "./career-harbor.svg?raw";
+import tripCloudsSvg from "./trip-clouds.svg?raw";
 
 export type SceneId =
   | "spring-hero"
@@ -35,7 +38,7 @@ export type SceneId =
   | "winter-fuji"
   | "winter-otaru";
 export type VignetteId = "maple-1" | "maple-2" | "maple-3" | "maple-4";
-export type FocusSceneId = "summer-hanabi";
+export type FocusSceneId = "summer-hanabi" | "nihongo-station" | "career-harbor" | "trip-clouds";
 
 export type SceneFitMode = "contain-cover" | "cover" | "contain" | "vertical-tile";
 
@@ -348,4 +351,55 @@ export const FOCUS_SCENE: SceneDefinition = {
   anchorY: 0.62,
   strokeCounts: { far: 1500, mid: 1800, near: 900 },
   fallbackSrc: "",
+};
+
+/** 日语复习室: twilight commuter train platform (夕暮れの駅). */
+export const NIHONGO_SCENE: SceneDefinition = {
+  id: "nihongo-station",
+  season: "winter",
+  svg: nihongoStationSvg,
+  viewBoxWidth: 1200,
+  viewBoxHeight: 340,
+  theme: "dark",
+  priming: "#192A44",
+  seed: 185409,
+  fitMode: "cover",
+  anchorX: 0.5,
+  anchorY: 0.55,
+  strokeCounts: { far: 1120, mid: 1560, near: 980 },
+  fallbackSrc: "/lab/v4/scenes/nihongo-station.webp",
+};
+
+/** 求职情报: morning trade harbor with container vessel & vermilion gantry cranes (朝の港). */
+export const CAREER_SCENE: SceneDefinition = {
+  id: "career-harbor",
+  season: "winter",
+  svg: careerHarborSvg,
+  viewBoxWidth: 1200,
+  viewBoxHeight: 340,
+  theme: "dark",
+  priming: "#1F3B58",
+  seed: 186214,
+  fitMode: "cover",
+  anchorX: 0.5,
+  anchorY: 0.55,
+  strokeCounts: { far: 1160, mid: 1480, near: 1140 },
+  fallbackSrc: "/lab/v4/scenes/career-harbor.webp",
+};
+
+/** 万里云程: dawn sea of clouds with a small vermilion-tailed plane (雲海の朝). Composed 16:10 for the entry frame. */
+export const TRIP_SCENE: SceneDefinition = {
+  id: "trip-clouds",
+  season: "spring",
+  svg: tripCloudsSvg,
+  viewBoxWidth: 960,
+  viewBoxHeight: 600,
+  theme: "light",
+  priming: "#C9CCCB",
+  seed: 187025,
+  fitMode: "cover",
+  anchorX: 0.5,
+  anchorY: 0.5,
+  strokeCounts: { far: 2700, mid: 1900, near: 1100 },
+  fallbackSrc: "/lab/v4/scenes/trip-clouds.webp",
 };

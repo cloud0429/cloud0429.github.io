@@ -2,17 +2,35 @@
 import { getCollection } from "astro:content";
 import ReadingRoom from "../../lab/v4/components/ReadingRoom.astro";
 import FocusTimer from "../../lab/v4/components/FocusTimer.astro";
-import { localized } from "../../lab/v4/components/localize";
+import NihongoEntry from "../../lab/v4/components/NihongoEntry.astro";
+import CareerEntry from "../../lab/v4/components/CareerEntry.astro";
+import TripEntry from "../../lab/v4/components/TripEntry.astro";
+import { localized, text } from "../../lab/v4/components/localize";
 const notes = await getCollection("notes", ({ data }) => data.status === "published");
 notes.sort((a, b) => (b.data.date ?? "").localeCompare(a.data.date ?? "") || a.data.order - b.data.order);
 ---
 <ReadingRoom title={{ zh: "知行录", en: "Field Notes" }} back="/">
-  <FocusTimer />
-  <ol class="v4-reading-archive">
-    {notes.map(({ id, data }) => <li>
-      {data.date && <time datetime={data.date}>{data.date}</time>}
-      <h2><a href={`/notes/${id}/`} {...localized(data.title)}>{data.title.zh}</a></h2>
-      <p {...localized(data.summary)}>{data.summary.zh}</p>
-    </li>)}
-  </ol>
+  <section class="v4-notes-part" id="zhi" aria-labelledby="v4-part-zhi">
+    <header class="v4-notes-part-head">
+      <h2 id="v4-part-zhi" class="v4-notes-part-glyph" {...text("知", "Know")}>知</h2>
+      <p {...text("读与想 · 学到的、想明白的，写下来", "Reading and thinking · what I learned, written down")}>读与想 · 学到的、想明白的，写下来</p>
+    </header>
+    <ol class="v4-reading-archive">
+      {notes.map(({ id, data }) => <li>
+        {data.date && <time datetime={data.date}>{data.date}</time>}
+        <h3><a href={`/notes/${id}/`} {...localized(data.title)}>{data.title.zh}</a></h3>
+        <p {...localized(data.summary)}>{data.summary.zh}</p>
+      </li>)}
+    </ol>
+  </section>
+  <section class="v4-notes-part" id="xing" aria-labelledby="v4-part-xing">
+    <header class="v4-notes-part-head">
+      <h2 id="v4-part-xing" class="v4-notes-part-glyph" {...text("行", "Do")}>行</h2>
+      <p {...text("每日功课 · 专注、练习、看清方向", "Daily practice · focus, drills, direction")}>每日功课 · 专注、练习、看清方向</p>
+    </header>
+    <FocusTimer />
+    <NihongoEntry />
+    <TripEntry />
+    {import.meta.env.DEV && <CareerEntry />}
+  </section>
 </ReadingRoom>

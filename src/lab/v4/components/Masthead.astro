@@ -1,10 +1,20 @@
 ---
 import { siteName } from "../../../data/profile";
+import { tripMcp } from "../../../data/links";
 import { label, text } from "./localize";
 
 const home = Astro.url.pathname === "/" ? "" : "/";
+// 「知行录」下拉：各个功能页一键直达。求职情报仅本地开发可见（隐私）。
+const studio = [
+  { href: "/notes/#zhi", zh: "知 · 读与想", en: "Know · notes", dzh: "笔记与手记", den: "Notes and essays" },
+  { href: "/notes/#focus", zh: "行 · 一刻花火", en: "Do · Fireworks Focus", dzh: "专注计时", den: "Focus timer" },
+  { href: "/notes/nihongo/", zh: "行 · 言叶夜车", en: "Do · Night Train of Words", dzh: "日语复习室 · 每日中翻日", den: "Japanese review room" },
+  { href: tripMcp.href, zh: `行 · ${tripMcp.zh}`, en: `Do · ${tripMcp.en}`, dzh: "Trip MCP · 海外旅行查询 ↗", den: "Trip MCP · travel search ↗", external: true },
+  ...(import.meta.env.DEV ? [{ href: "/notes/career/", zh: "行 · 千帆待发", en: "Do · A Thousand Sails", dzh: "求职情报 · 仅本地可见", den: "Career intel · local only" }] : []),
+  ...(import.meta.env.DEV ? [{ href: "/notes/decks/", zh: "行 · 方寸山河", en: "Do · Mountains in a Frame", dzh: "PPT 工作室 · 仅本地可见", den: "Deck studio · local only" }] : []),
+];
+const external = (item: { external?: boolean }) => (item.external ? { target: "_blank", rel: "noopener noreferrer" } : {});
 const nav = [
-  ["#notes", "知行录", "Field Notes"],
   ["#projects", "项目", "Projects"],
   ["#contact", "与我联系", "Get in Touch"],
 ];
@@ -15,6 +25,19 @@ const nav = [
       <a href={home || "#season-spring"} data-v4-cursor-mode="link"><span lang="zh-CN">{siteName.zh}</span> <span class="v4-micro" lang="ja-Latn">{siteName.en}</span></a>
     </div>
     <nav class="v4-desktop-nav" {...label("主导航", "Main navigation")}>
+      <div class="v4-studio" data-v4-studio>
+        <button type="button" class="v4-studio-trigger" aria-expanded="false" aria-controls="v4-studio-panel" data-v4-studio-trigger data-v4-cursor-mode="link" {...text("知行录", "Field Notes")}>知行录</button>
+        <div class="v4-studio-panel" id="v4-studio-panel" data-v4-studio-panel>
+          <ul>
+            {studio.map((item) => (
+              <li><a href={item.href} {...external(item)} data-v4-cursor-mode="link">
+                <span class="v4-studio-name" {...text(item.zh, item.en)}>{item.zh}</span>
+                <span class="v4-studio-desc" {...text(item.dzh, item.den)}>{item.dzh}</span>
+              </a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
       {nav.map(([href, zh, en]) => (
         <a href={home + href} data-v4-cursor-mode="link" {...text(zh, en)}>{zh}</a>
       ))}
@@ -28,6 +51,7 @@ const nav = [
       <details class="v4-mobile-nav">
         <summary {...text("目录", "Menu")}>目录</summary>
         <nav {...label("主导航", "Main navigation")}>
+          {studio.map((item) => <a href={item.href} {...external(item)} {...text(item.zh, item.en)}>{item.zh}</a>)}
           {nav.map(([href, zh, en]) => <a href={home + href} {...text(zh, en)}>{zh}</a>)}
         </nav>
       </details>
@@ -40,6 +64,25 @@ const nav = [
     if (!(event.target instanceof Element)) return;
     const menu = document.querySelector<HTMLDetailsElement>(".v4-mobile-nav[open]");
     if (menu && (!menu.contains(event.target) || event.target.closest("a"))) menu.open = false;
+  });
+
+  // 知行录下拉：悬停或点击展开，点外面或按 Esc 收起
+  const setStudio = (open: boolean) => {
+    const root = document.querySelector<HTMLElement>("[data-v4-studio]");
+    root?.toggleAttribute("data-open", open);
+    root?.querySelector("[data-v4-studio-trigger]")?.setAttribute("aria-expanded", String(open));
+  };
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) return;
+    const root = event.target.closest("[data-v4-studio]");
+    if (event.target.closest("[data-v4-studio-trigger]")) {
+      setStudio(!root?.hasAttribute("data-open"));
+    } else if (!root || event.target.closest("a")) {
+      setStudio(false);
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setStudio(false);
   });
 
   document.addEventListener("keydown", (event) => {

@@ -1,0 +1,80 @@
+---
+import { loadCareerIntelIssues } from "../career/loadIssues";
+import { text } from "./localize";
+import "../styles/career.css";
+
+const issues = loadCareerIntelIssues();
+const latest = issues[0] ?? null;
+
+const totalFacts = latest
+  ? latest.industry.length + latest.jobs.length + latest.competitors.length
+  : 0;
+
+const captionZh = latest ? `最新一期 · ${latest.meta.retrievedDate}` : "本期情报整理中";
+const captionEn = latest ? `Latest issue · ${latest.meta.retrievedDate}` : "Issue in progress";
+
+const statsZh = latest
+  ? `${latest.meta.retrievedDate} 期 · 共 ${totalFacts} 条事实记录（动态 ${latest.industry.length} ／ 招聘 ${latest.jobs.length} ／ 竞品 ${latest.competitors.length}）`
+  : "本期情报整理中 · 覆盖六大监控方向";
+const statsEn = latest
+  ? `Issue ${latest.meta.retrievedDate} · ${totalFacts} records (${latest.industry.length} industry / ${latest.jobs.length} roles / ${latest.competitors.length} competitors)`
+  : "Current issue in progress · 6 monitored tracks";
+---
+
+<section class="v4-ci-entry" data-v4-career-entry aria-labelledby="v4-ci-entry-title">
+  <figure class="v4-ci-entry-frame">
+    <div class="v4-ci-entry-canvas" data-career-entry-canvas aria-hidden="true">
+      <img src="/lab/v4/scenes/career-harbor.webp" alt="" />
+      <canvas data-career-canvas></canvas>
+    </div>
+    <span class="v4-ci-seal" aria-hidden="true">情报</span>
+    <figcaption {...text(captionZh, captionEn)}>{captionZh}</figcaption>
+  </figure>
+
+  <div class="v4-ci-entry-body">
+    <p class="v4-ci-entry-kicker" {...text("求职情报 · 六大求职方向", "Career intel · six career tracks")}>
+      求职情报 · 六大求职方向
+    </p>
+    <h2 id="v4-ci-entry-title" class="v4-ci-entry-title" {...text("千帆待发", "A Thousand Sails")}>
+      千帆待发
+    </h2>
+    <p
+      class="v4-ci-entry-lede"
+      {...text(
+        "按六个方向收录第一手动态与 JD，客观事实与 AI 建议分栏呈现，并支持一键复制为 Excel 表格。",
+        "Tracks first-hand industry updates, open roles, and competitors across six international-business career tracks, keeping verified facts separate from AI advice with one-click TSV copy.",
+      )}
+    >
+      按六个方向收录第一手动态与 JD，客观事实与 AI 建议分栏呈现，并支持一键复制为 Excel 表格。
+    </p>
+
+    <a class="v4-ci-entry-go" href="/notes/career/" {...text("翻阅本期情报 →", "Open career intel →")}>
+      翻阅本期情报 →
+    </a>
+
+    <p class="v4-ci-entry-stats" {...text(statsZh, statsEn)}>{statsZh}</p>
+  </div>
+</section>
+
+<script>
+  import { mountHarborPainting } from "../career/harborPainter";
+
+  let cleanup: (() => void) | null = null;
+
+  function mountEntry(): void {
+    cleanup?.();
+    cleanup = null;
+    const root = document.querySelector<HTMLElement>("[data-v4-career-entry]");
+    if (!root) return;
+    const canvasBox = root.querySelector<HTMLElement>("[data-career-entry-canvas]");
+    if (canvasBox) {
+      cleanup = mountHarborPainting(canvasBox);
+    }
+  }
+
+  document.addEventListener("astro:page-load", mountEntry);
+  document.addEventListener("astro:before-swap", () => {
+    cleanup?.();
+    cleanup = null;
+  });
+</script>

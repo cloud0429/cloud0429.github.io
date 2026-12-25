@@ -1106,3 +1106,38 @@ html[lang="en"] .v4-colophon #contact {
     box-shadow: 0 0.75rem 1rem #31261922;
   }
 }
+
+/* 「知行录」下拉：功能页直达。文字式，不做按钮 */
+.v4-studio { position: relative; }
+.v4-studio-trigger {
+  appearance: none; background: none; border: 0; padding: 0;
+  font: inherit; color: inherit; cursor: pointer; white-space: nowrap;
+}
+.v4-studio-trigger::after { content: " ▾"; font-size: 0.6em; color: var(--v4-muted); vertical-align: 0.2em; }
+.v4-studio-trigger:hover, .v4-studio[data-open] .v4-studio-trigger {
+  text-decoration: underline; text-decoration-color: var(--v4-vermilion-ink); text-underline-offset: 0.4em;
+}
+.v4-studio-panel {
+  position: absolute; top: calc(100% + 0.9rem); left: 50%; translate: -50% -0.35rem;
+  min-width: 17rem; padding: 0.6rem 0;
+  background: var(--v4-paper) var(--v4-linen) center / 256px;
+  border-top: 2px solid var(--v4-vermilion-ink);
+  box-shadow: 0 0.9rem 1.6rem #31261926;
+  opacity: 0; visibility: hidden;
+  transition: opacity 180ms ease-out, translate 180ms ease-out, visibility 0s 180ms;
+}
+.v4-studio-panel::before { content: ""; position: absolute; inset: -1rem 0 100%; } /* 悬停桥，鼠标移过去不断开 */
+.v4-studio:is(:hover, :focus-within, [data-open]) .v4-studio-panel {
+  opacity: 1; visibility: visible; translate: -50% 0; transition-delay: 0s;
+}
+.v4-studio-panel ul { list-style: none; margin: 0; padding: 0; }
+.v4-studio-panel a {
+  display: grid; gap: 0.15rem; padding: 0.65rem 1.4rem;
+  color: var(--v4-ink); font-weight: 600; white-space: normal;
+}
+.v4-studio-panel li + li a { border-top: 1px solid #c8b9a666; }
+.v4-studio-panel a:is(:hover, :focus-visible) { background: #e9dfcc88; text-decoration: none; outline: none; }
+.v4-studio-panel a:is(:hover, :focus-visible) .v4-studio-name { color: var(--v4-vermilion-ink); }
+.v4-studio-name { font: 650 1rem/1.4 var(--v4-font-serif-zh); }
+.v4-studio-desc { font-size: 0.78rem; font-weight: 400; color: var(--v4-muted); }
+@media (prefers-reduced-motion: reduce) { .v4-studio-panel { transition: none; } }

@@ -1,0 +1,155 @@
+---
+// 方寸山河 · 个人 PPT 工作室：只在本地开发预览中生成（npm run dev），正式构建不输出此页。
+// 作品保存在 ~/Documents/方寸山河，由本机 Codex 桥（tools/decks/decks.mjs）读写。
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { slug: undefined } }] : [];
+}
+import ReadingRoom from "../../../lab/v4/components/ReadingRoom.astro";
+import { label, text } from "../../../lab/v4/components/localize";
+import "../../../lab/v4/styles/decks.css";
+---
+
+<ReadingRoom
+  title={{ zh: "方寸山河", en: "Mountains in a Frame" }}
+  summary={{ zh: "PPT 工作室 · Claude 主创，GPT 与 Antigravity 执笔配图", en: "Deck studio · Claude leads, GPT and Antigravity paint the images" }}
+  back="/notes/"
+  wide
+>
+  <section class="v4-dk" data-v4-decks {...label("方寸山河", "Deck studio")}>
+    <p class="v4-dk-status" data-dk-status aria-live="polite"></p>
+
+    <!-- 作品库 -->
+    <div class="v4-dk-library" data-dk-library hidden>
+      <div class="v4-dk-lib-head">
+        <div class="v4-dk-tabs" role="group" {...label("作品库视图", "Library view")}>
+          <button type="button" class="v4-dk-tab" data-dk-tab="mine" aria-pressed="true" {...text("我的作品", "My decks")}>我的作品</button>
+          <span aria-hidden="true">·</span>
+          <button type="button" class="v4-dk-tab" data-dk-tab="templates" aria-pressed="false" {...text("模版库", "Templates")}>模版库</button>
+        </div>
+        <button type="button" class="v4-dk-link" data-dk-new {...text("新建一份 →", "New deck →")}>新建一份 →</button>
+      </div>
+
+      <div data-dk-pane="mine">
+        <p class="v4-dk-kicker v4-dk-pane-note" {...text("存在本机「文稿 / 方寸山河」", "Saved in Documents / 方寸山河")}>存在本机「文稿 / 方寸山河」</p>
+        <ol class="v4-dk-grid" data-dk-grid></ol>
+        <p class="v4-dk-empty" data-dk-empty hidden {...text("还没有作品。点「新建一份 →」，或者去「模版库」挑一个模版开始。", "No decks yet. Choose “New deck →” or start from a template.")}>
+          还没有作品。点「新建一份 →」，或者去「模版库」挑一个模版开始。
+        </p>
+        <div class="v4-dk-trash v4-dk-drafts" data-dk-drafts hidden></div>
+        <div class="v4-dk-trash" data-dk-trash hidden></div>
+      </div>
+
+      <div data-dk-pane="templates" hidden>
+        <div class="v4-dk-filters" role="group" data-dk-kinds {...label("模版类别", "Template kinds")}></div>
+        <p class="v4-dk-kicker v4-dk-pane-note" data-dk-kind-note></p>
+        <ol class="v4-dk-grid v4-dk-tpl-grid" data-dk-tpl-grid></ol>
+        <div class="v4-dk-tpl-detail" data-dk-tpl-detail hidden></div>
+        <ul class="v4-dk-more-links" data-dk-more-links hidden></ul>
+      </div>
+    </div>
+
+    <!-- 工作台 -->
+    <div class="v4-dk-studio" data-dk-studio hidden>
+      <div class="v4-dk-studio-head">
+        <button type="button" class="v4-dk-link" data-dk-back {...text("← 作品库", "← Library")}>← 作品库</button>
+        <h2 class="v4-dk-title" data-dk-title></h2>
+        <div class="v4-dk-views" role="group" data-dk-views {...label("工作台视图", "Studio view")}>
+          <button type="button" class="v4-dk-tab" data-dk-view="pages" aria-pressed="true" {...text("页面", "Slides")}>页面</button>
+          <span aria-hidden="true" data-dk-saved-only>·</span>
+          <button type="button" class="v4-dk-tab" data-dk-saved-only data-dk-view="gallery" aria-pressed="false" {...text("配图", "Images")}>配图</button>
+          <span aria-hidden="true" data-dk-saved-only>·</span>
+          <button type="button" class="v4-dk-tab" data-dk-saved-only data-dk-view="files" aria-pressed="false" {...text("文件", "Files")}>文件</button>
+          <span aria-hidden="true" data-dk-view-sep="confirm">·</span>
+          <button type="button" class="v4-dk-tab" data-dk-view="confirm" aria-pressed="false" {...text("确认方案", "Confirm plan")}>确认方案</button>
+          <span aria-hidden="true" data-dk-view-sep="editor">·</span>
+          <button type="button" class="v4-dk-tab" data-dk-view="editor" aria-pressed="false" {...text("在线编辑", "Live editor")}>在线编辑</button>
+        </div>
+        <button type="button" class="v4-dk-link v4-dk-chat-toggle" data-dk-chat-toggle aria-expanded="true">收起聊天</button>
+        <span class="v4-dk-head-actions">
+          <span class="v4-dk-agent" role="group" data-dk-agent {...label("主创", "Lead")}>
+            <span class="v4-dk-img-opt-label" {...text("主创", "Lead")}>主创</span>
+            <button type="button" class="v4-dk-tab" data-dk-agent-opt="claude" aria-pressed="true">Claude</button>
+            <span aria-hidden="true">·</span>
+            <button type="button" class="v4-dk-tab" data-dk-agent-opt="codex" aria-pressed="false">Codex</button>
+          </span>
+          <span aria-hidden="true" class="v4-dk-agent-sep" data-dk-saved-only>｜</span>
+          <button type="button" class="v4-dk-link" data-dk-saved-only data-dk-rename {...text("改名", "Rename")}>改名</button>
+          <span aria-hidden="true" data-dk-saved-only>·</span>
+          <button type="button" class="v4-dk-link" data-dk-saved-only data-dk-delete {...text("删除", "Delete")}>删除</button>
+        </span>
+      </div>
+
+      <div class="v4-dk-body">
+        <ol class="v4-dk-strip" data-dk-strip {...label("页面", "Slides")}></ol>
+
+        <div class="v4-dk-stage-col">
+          <figure class="v4-dk-stage" data-dk-stage>
+            <div class="v4-dk-stage-fit"><div class="v4-dk-stage-canvas" data-dk-stage-canvas></div></div>
+            <figcaption class="v4-art-caption"><span data-dk-stage-caption></span><button type="button" class="v4-dk-link" data-dk-zoom>放大看</button></figcaption>
+          </figure>
+          <p class="v4-dk-exports" data-dk-exports></p>
+          <p class="v4-dk-actions" data-dk-actions></p>
+        </div>
+
+        <div class="v4-dk-gallery-col" data-dk-gallery hidden></div>
+        <div class="v4-dk-files-col" data-dk-files-view hidden></div>
+
+        <div class="v4-dk-embed-col" data-dk-embed hidden>
+          <iframe class="v4-dk-embed" data-dk-embed-frame title="方寸山河"></iframe>
+          <p class="v4-dk-embed-note" data-dk-embed-note></p>
+        </div>
+
+        <div class="v4-dk-grip" data-dk-grip role="separator" aria-orientation="vertical" aria-valuemin="260" aria-valuemax="640" tabindex="0" {...label("拖动调整聊天栏宽度", "Resize chat")}></div>
+        <div class="v4-dk-chat-col">
+          <ol class="v4-dk-thread" data-dk-thread aria-live="polite"></ol>
+          <div class="v4-dk-live" data-dk-live hidden>
+            <ol class="v4-dk-phases" data-dk-phases {...label("进度", "Progress")}></ol>
+            <p class="v4-dk-live-now"><span data-dk-live-now></span> <button type="button" class="v4-dk-link" data-dk-log-toggle aria-expanded="false" {...text("详细记录", "Details")}>详细记录</button></p>
+            <ol class="v4-dk-log" data-dk-log hidden></ol>
+          </div>
+          <ol class="v4-dk-queue" data-dk-queue {...label("排队的消息", "Queued messages")}></ol>
+          <form class="v4-dk-compose" data-dk-compose>
+            <textarea
+              class="v4-dk-input"
+              data-dk-input
+              rows="3"
+              {...label("想怎么做或怎么改", "What to make or change")}
+            ></textarea>
+            <p class="v4-dk-files" data-dk-files></p>
+            <p class="v4-dk-context" data-dk-context hidden></p>
+            <div class="v4-dk-compose-row">
+              <label class="v4-dk-link v4-dk-attach">
+                <input type="file" multiple data-dk-file hidden />
+                <span {...text("+ 附上资料", "+ Attach files")}>+ 附上资料</span>
+              </label>
+              <span class="v4-dk-compose-actions">
+                <button type="button" class="v4-dk-link" data-dk-stop hidden {...text("停止", "Stop")}>停止</button>
+                <button type="button" class="v4-dk-link v4-dk-danger" data-dk-cut hidden {...text("插队", "Interrupt")}>插队</button>
+                <button type="submit" class="v4-dk-link v4-dk-send" data-dk-send {...text("发送 →", "Send →")}>发送 →</button>
+              </span>
+            </div>
+            <p class="v4-dk-hint" data-dk-hint></p>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="v4-dk-drop" data-dk-drop hidden><p {...text("松手附上，可以一次放多个文件", "Drop to attach — multiple files are fine")}>松手附上，可以一次放多个文件</p></div>
+  </section>
+</ReadingRoom>
+
+<script>
+  import { mountDeckStudio } from "../../../lab/v4/decks/studio";
+
+  let cleanup: (() => void) | null = null;
+  function mount(): void {
+    cleanup?.();
+    cleanup = null;
+    const root = document.querySelector<HTMLElement>("[data-v4-decks]");
+    if (root) cleanup = mountDeckStudio(root);
+  }
+  document.addEventListener("astro:page-load", mount);
+  document.addEventListener("astro:before-swap", () => {
+    cleanup?.();
+    cleanup = null;
+  });
+</script>

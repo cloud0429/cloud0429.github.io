@@ -1,0 +1,44 @@
+---
+// 知行录「行」区的外链入口：Trip.com-mcp（第三方 Python 包，PyPI）。
+import { tripMcp } from "../../../data/links";
+import { text } from "./localize";
+import "../styles/trip.css";
+---
+<section class="v4-trip-entry" data-v4-trip-entry aria-labelledby="v4-trip-entry-title">
+  <figure class="v4-trip-entry-frame">
+    <div class="v4-trip-entry-canvas" data-trip-entry-canvas aria-hidden="true">
+      <img src="/lab/v4/scenes/trip-clouds.webp" alt="" />
+      <span class="v4-trip-entry-stage" data-trip-stage></span>
+      <canvas data-trip-canvas></canvas>
+    </div>
+    <span class="v4-trip-entry-seal" aria-hidden="true">云程</span>
+    <figcaption {...text("云上 · 清晨", "Above the clouds · dawn")}>云上 · 清晨</figcaption>
+  </figure>
+
+  <div class="v4-trip-entry-body">
+    <p class="v4-trip-entry-kicker" {...text("Trip MCP · 把远方问近一点", "Trip MCP · bringing far places closer")}>Trip MCP · 把远方问近一点</p>
+    <h2 id="v4-trip-entry-title" class="v4-trip-entry-title" {...text(tripMcp.zh, tripMcp.en)}>{tripMcp.zh}</h2>
+    <p class="v4-trip-entry-lede" {...text("说一句想去的地方，海外的客舍、越洋的航班、门前的一张票，便有了眉目。", "Name a place you long for, and a room abroad, a flight across the sea and a ticket at the gate begin to take shape.")}>说一句想去的地方，海外的客舍、越洋的航班、门前的一张票，便有了眉目。</p>
+    <a class="v4-trip-entry-go" href={tripMcp.href} target="_blank" rel="noopener noreferrer" {...text("去看看 ↗", "Take a look ↗")}>去看看 ↗</a>
+    <p class="v4-trip-entry-note" {...text("外部链接 · PyPI 上的第三方开源包，非携程官方", "External link · third-party package on PyPI, not an official Trip.com release")}>外部链接 · PyPI 上的第三方开源包，非携程官方</p>
+  </div>
+</section>
+
+<script>
+  import { mountTripPainting } from "../trip/cloudsPainter";
+
+  let cleanup: (() => void) | null = null;
+
+  document.addEventListener("astro:page-load", () => {
+    cleanup?.();
+    cleanup = null;
+    const box = document.querySelector<HTMLElement>("[data-trip-entry-canvas]");
+    // 减少动态时直接保留静态 webp
+    if (!box || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    cleanup = mountTripPainting(box);
+  });
+  document.addEventListener("astro:before-swap", () => {
+    cleanup?.();
+    cleanup = null;
+  });
+</script>

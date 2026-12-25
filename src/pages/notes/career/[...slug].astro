@@ -1,0 +1,748 @@
+---
+// 求职情报只在本地开发预览中生成（npm run dev），正式构建不输出此页，数据在 private/ 不进公开仓库。
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { slug: undefined } }] : [];
+}
+import ReadingRoom from "../../../lab/v4/components/ReadingRoom.astro";
+import { label, text } from "../../../lab/v4/components/localize";
+import { loadCareerIntelIssues } from "../../../lab/v4/career/loadIssues";
+import { buildJobLookup } from "../../../lab/v4/career/tsv";
+import { DEFAULT_DIRECTIONS, TABLE_COLUMNS, isValidHttpUrl } from "../../../lab/v4/career/types";
+import "../../../lab/v4/styles/career.css";
+
+const issues = loadCareerIntelIssues();
+const latest = issues[0] ?? null;
+const jobMap = latest ? buildJobLookup(latest.jobs) : new Map();
+const serialized = JSON.stringify(issues).replace(/</g, "\\u003c");
+
+const directions = latest?.meta.directions?.length ? latest.meta.directions : [...DEFAULT_DIRECTIONS];
+const pageSummary = latest
+  ? {
+      zh: `检索日期 ${latest.meta.retrievedDate} · 监控方向：${directions.join(" · ")}`,
+      en: `Retrieved ${latest.meta.retrievedDate} · ${directions.length} monitored career tracks`,
+    }
+  : {
+      zh: "还没有归档的情报",
+      en: "No archived issue yet",
+    };
+---
+
+<ReadingRoom
+  title={{ zh: "千帆待发", en: "A Thousand Sails" }}
+  summary={pageSummary}
+  back="/notes/"
+  wide
+>
+  <section class="v4-ci" data-v4-career aria-label="求职情报">
+    <!-- Header Oil-Painting Scene (Morning Trade Harbor) -->
+    <figure class="v4-ci-banner-wrap">
+      <div class="v4-ci-banner" data-career-banner aria-hidden="true">
+        <img src="/lab/v4/scenes/career-harbor.webp" alt="" />
+        <canvas data-career-canvas></canvas>
+      </div>
+      <span class="v4-ci-seal" aria-hidden="true">情报</span>
+      <figcaption class="v4-ci-banner-meta">
+        <span class="v4-art-caption v4-ci-banner-caption" {...text("FIG. 01 · 朝の港（清晨港口与货柜）· 原创油画笔触场景", "FIG. 01 · Morning Trade Harbor · Original oil-brush scene")}>
+          FIG. 01 · 朝の港（清晨港口与货柜）· 原创油画笔触场景
+        </span>
+        {latest && (
+          <div class="v4-ci-issues" data-ci-issue-switcher role="group" {...label("切换期次", "Switch issue")}>
+            <span class="v4-ci-filter-name" {...text("期次", "Issue")}>期次</span>
+            {issues.map((issue, idx) => (
+              <>
+                {idx > 0 && <span class="v4-ci-sep" aria-hidden="true">·</span>}
+                <button
+                  type="button"
+                  class="v4-ci-ctrl"
+                  data-ci-issue={String(idx)}
+                  aria-pressed={idx === 0 ? "true" : "false"}
+                >
+                  {issue.meta.retrievedDate || issue.slug}
+                </button>
+              </>
+            ))}
+          </div>
+        )}
+      </figcaption>
+    </figure>
+
+    <!-- 一键更新：本机 Codex 桥联网检索，写入 private/career-intel/今天.json -->
+    <div class="v4-ci-update" data-ci-update>
+      <button type="button" class="v4-ci-ctrl v4-ci-update-go" data-ci-update-go {...text("↻ 用 Codex 更新本期情报", "↻ Update with Codex")}>↻ 用 Codex 更新本期情报</button>
+      <span class="v4-ci-update-status" data-ci-update-status aria-live="polite"></span>
+    </div>
+
+    {!latest ? (
+      <section class="v4-ci-empty" aria-labelledby="v4-ci-empty-title">
+        <p class="v4-ci-ai-kicker" {...text("等待归档 · 待更新", "Awaiting issue · Standby")}>
+          等待归档 · 待更新
+        </p>
+        <h2 id="v4-ci-empty-title" {...text("本期情报整理中", "Current issue in progress")}>
+          本期情报整理中
+        </h2>
+        <p
+          {...text(
+            "正在按六个方向核实第一手行业动态、企业招聘 JD 与竞品更新。核验完成后将自动呈现于此。",
+            "First-hand industry updates, verified job descriptions, and competitor notes across the six monitored tracks are currently being compiled and will appear here once published.",
+          )}
+        >
+          正在按六个方向核实第一手行业动态、企业招聘 JD 与竞品更新。核验完成后将自动呈现于此。
+        </p>
+      </section>
+    ) : (
+      <>
+        <!-- Top Executive Brief («本期要点» · AI 分析建议 · 非客观事实) -->
+        <section id="career-summary" class="v4-ci-ai-surface" aria-labelledby="v4-ci-summary-title">
+          <span class="v4-ci-seal" aria-hidden="true">要点</span>
+          <div class="v4-ci-ai-banner">
+            <div>
+              <p class="v4-ci-ai-kicker">
+                <span class="v4-ci-dab" aria-hidden="true"></span>
+                <span {...text("AI 分析建议 · 非客观事实", "AI Analysis & Advice · Not Objective Fact")}>
+                  AI 分析建议 · 非客观事实
+                </span>
+              </p>
+              <div class="v4-ci-ai-head-main">
+                <h2 id="v4-ci-summary-title" class="v4-ci-ai-title" {...text("本期要点", "Executive Brief")}>
+                  本期要点
+                </h2>
+                <span class="v4-subtitle">Executive Brief</span>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="v4-ci-ctrl v4-ci-ctrl--accent v4-meta"
+              data-ci-copy="summary"
+              {...text("复制要点", "Copy brief")}
+            >
+              复制要点
+            </button>
+          </div>
+          <p
+            class="v4-ci-ai-note"
+            {...text(
+              "以下总结由 AI 基于本期收录事实与样本提炼，仅供行动优先级参考，不构成客观事实陈述；每条行业变化与岗位均尽量挂接原文或表 2 锚点。",
+              "Synthesized by AI from this issue's records for prioritization only — not objective fact. Items link to original sources or Table 2 anchors below.",
+            )}
+          >
+            以下总结由 AI 基于本期收录事实与样本提炼，仅供行动优先级参考，不构成客观事实陈述；每条行业变化与岗位均尽量挂接原文或表 2 锚点。
+          </p>
+
+          <div class="v4-ci-summary-grid">
+            <div class="v4-ci-summary-block">
+              <h3>
+                <span class="v4-ci-summary-idx" aria-hidden="true">01</span>
+                <span {...text("值得关注的 5 条行业变化", "5 Notable Industry Shifts")}>值得关注的 5 条行业变化</span>
+              </h3>
+              <ol class="v4-ci-summary-list" data-ci-summary-changes>
+                {latest.summary.changes.map((item, idx) => (
+                  <li>
+                    <span class="v4-ci-num">{String(idx + 1).padStart(2, "0")}</span>
+                    <div>
+                      {item.text}
+                      {isValidHttpUrl(item.url) && (
+                        <span class="v4-ci-summary-refs">
+                          <a class="v4-ci-ext-link" href={item.url} target="_blank" rel="noopener" {...text("原文 ↗", "Source ↗")}>
+                            原文 ↗
+                          </a>
+                        </span>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div class="v4-ci-summary-block">
+              <h3>
+                <span class="v4-ci-summary-idx" aria-hidden="true">02</span>
+                <span {...text("最值得投递的 5 个岗位", "5 Top Roles to Apply")}>最值得投递的 5 个岗位</span>
+              </h3>
+              <ol class="v4-ci-summary-list" data-ci-summary-apply>
+                {latest.summary.applyTo.map((item, idx) => {
+                  const job = item.jobId ? jobMap.get(item.jobId) : undefined;
+                  return (
+                    <li>
+                      <span class="v4-ci-num">{String(idx + 1).padStart(2, "0")}</span>
+                      <div>
+                        {item.text}
+                        {(item.jobId || (job && isValidHttpUrl(job.url))) && (
+                          <span class="v4-ci-summary-refs">
+                            {item.jobId && (
+                              <a class="v4-ci-jump-link" href={`#job-${item.jobId}`} data-ci-jump={item.jobId}>
+                                {item.jobId}
+                              </a>
+                            )}
+                            {job && isValidHttpUrl(job.url) && (
+                              <a class="v4-ci-ext-link" href={job.url} target="_blank" rel="noopener" {...text("原文 ↗", "Source ↗")}>
+                                原文 ↗
+                              </a>
+                            )}
+                          </span>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+
+            <div class="v4-ci-summary-block">
+              <h3>
+                <span class="v4-ci-summary-idx" aria-hidden="true">03</span>
+                <span {...text("最值得学习的 3 项技能", "3 Priority Skills to Learn")}>最值得学习的 3 项技能</span>
+              </h3>
+              <ol class="v4-ci-summary-list" data-ci-summary-skills>
+                {latest.summary.skills.map((item, idx) => (
+                  <li>
+                    <span class="v4-ci-num">{String(idx + 1).padStart(2, "0")}</span>
+                    <div>{item.text}</div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div class="v4-ci-summary-block">
+              <h3>
+                <span class="v4-ci-summary-idx" aria-hidden="true">04</span>
+                <span {...text("可独立完成的 1 个简历项目", "1 Standalone Portfolio Project")}>可独立完成的 1 个简历项目</span>
+              </h3>
+              <div data-ci-summary-project>
+                {latest.summary.project.title && <p class="v4-ci-project-title">{latest.summary.project.title}</p>}
+                {latest.summary.project.text && <p class="v4-ci-project-body">{latest.summary.project.text}</p>}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Anchor Navigation & Copy All -->
+        <nav class="v4-ci-nav" {...label("表目录与导出", "Table directory and export")}>
+          <div class="v4-ci-nav-links">
+            <a href="#career-summary" {...text("本期要点", "Brief")}>本期要点</a>
+            <span class="v4-ci-sep" aria-hidden="true">·</span>
+            <a href="#table-industry" {...text("表1 行业动态", "T1 Industry")}>表1 行业动态</a>
+            <span class="v4-ci-sep" aria-hidden="true">·</span>
+            <a href="#table-jobs" {...text("表2 企业招聘JD", "T2 Jobs")}>表2 企业招聘JD</a>
+            <span class="v4-ci-sep" aria-hidden="true">·</span>
+            <a href="#table-competitors" {...text("表3 竞品分析", "T3 Competitors")}>表3 竞品分析</a>
+            <span class="v4-ci-sep" aria-hidden="true">·</span>
+            <a href="#table-skills" {...text("表4 技能统计", "T4 Skills")}>表4 技能统计</a>
+            <span class="v4-ci-sep" aria-hidden="true">·</span>
+            <a href="#table-advice" {...text("表5 求职建议", "T5 Advice")}>表5 求职建议</a>
+          </div>
+          <div class="v4-ci-nav-actions">
+            <button
+              type="button"
+              class="v4-ci-ctrl v4-ci-ctrl--accent v4-meta"
+              data-ci-copy="all"
+              {...text("复制全部（TSV）", "Copy all (TSV)")}
+            >
+              复制全部（TSV）
+            </button>
+          </div>
+        </nav>
+
+        <!-- PART I: OBJECTIVE FACTS (Tables 1-3) -->
+        <div class="v4-ci-part-head">
+          <p class="v4-ci-part-label" {...text("客观事实 · 表 1 至 表 3", "Objective Facts · Tables 1–3")}>
+            客观事实 · 表 1 至 表 3
+          </p>
+          <p class="v4-ci-part-desc" {...text("仅收录可核查的公开事实，无原文依据的字段留空以「—」示", "Verified public records only; undisclosed fields remain “—”")}>
+            仅收录可核查的公开事实，无原文依据的字段留空以「—」示
+          </p>
+        </div>
+
+        <!-- Shared 6-direction textual filter for Table 1 & Table 2 -->
+        <div class="v4-ci-filter-strip" role="region" {...label("按方向筛选", "Filter by track")}>
+          <div class="v4-ci-filter-row" data-ci-dir-filter role="group" {...label("监控方向", "Monitored tracks")}>
+            <span class="v4-ci-filter-name" {...text("方向（表1 · 表2）", "Track (T1 & T2)")}>方向（表1 · 表2）</span>
+            <button type="button" class="v4-ci-ctrl" data-ci-dir="all" aria-pressed="true" {...text("全部方向", "All Tracks")}>
+              全部方向
+            </button>
+            {directions.map((dir) => (
+              <>
+                <span class="v4-ci-sep" aria-hidden="true">·</span>
+                <button type="button" class="v4-ci-ctrl" data-ci-dir={dir} aria-pressed="false">
+                  {dir}
+                </button>
+              </>
+            ))}
+          </div>
+        </div>
+
+        <!-- TABLE 1: Industry Updates -->
+        <section id="table-industry" class="v4-ci-section" aria-labelledby="v4-ci-h-industry">
+          <div class="v4-chapter-heading">
+            <span class="v4-chapter-number" aria-hidden="true">01</span>
+            <div>
+              <h2 id="v4-ci-h-industry" {...text("表 1 · 行业动态", "Table 1 · Industry Updates")}>表 1 · 行业动态</h2>
+              <p class="v4-subtitle">Industry Updates</p>
+            </div>
+            <div class="v4-chapter-aside v4-meta">
+              <span data-ci-count="industry">共 {latest.industry.length} 条</span>
+              <span class="v4-ci-sep" aria-hidden="true">·</span>
+              <button
+                type="button"
+                class="v4-ci-ctrl v4-ci-ctrl--accent"
+                data-ci-copy="industry"
+                {...text("复制表格", "Copy table")}
+              >
+                复制表格
+              </button>
+            </div>
+          </div>
+
+          <div class="v4-ci-table-wrap">
+            <table class="v4-ci-table v4-ci-table--industry">
+              <thead>
+                <tr>
+                  {TABLE_COLUMNS.industry.map((col) => (
+                    <th scope="col" {...text(col.zh, col.en)}>{col.zh}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody data-ci-tbody="industry">
+                {latest.industry.map((item) => (
+                  <tr>
+                    <td class="v4-ci-cell-mono" data-label={TABLE_COLUMNS.industry[0].zh}>
+                      <div class="v4-ci-val">
+                        {item.publishDate || <span class="v4-ci-muted">—</span>}
+                        {item.eventDate && item.eventDate !== item.publishDate && (
+                          <span class="v4-ci-subline">事件 {item.eventDate}</span>
+                        )}
+                        {item.older && <span class="v4-ci-older">较早信息</span>}
+                      </div>
+                    </td>
+                    <td class="v4-ci-cell-compact" data-label={TABLE_COLUMNS.industry[1].zh}>{item.direction || "—"}</td>
+                    <td class="v4-ci-cell-mid" data-label={TABLE_COLUMNS.industry[2].zh}>{item.company || "—"}</td>
+                    <td class="v4-ci-cell-compact" data-label={TABLE_COLUMNS.industry[3].zh}>{item.region || "—"}</td>
+                    <td class="v4-ci-cell-title" data-label={TABLE_COLUMNS.industry[4].zh}>{item.title || "—"}</td>
+                    <td class="v4-ci-cell-long" data-label={TABLE_COLUMNS.industry[5].zh}>{item.summary || "—"}</td>
+                    <td class="v4-ci-cell-mid" data-label={TABLE_COLUMNS.industry[6].zh}>{item.keyData || "—"}</td>
+                    <td class="v4-ci-cell-compact" data-label={TABLE_COLUMNS.industry[7].zh}>
+                      <div class="v4-ci-val">
+                        {isValidHttpUrl(item.url) ? (
+                          <a class="v4-ci-ext-link" href={item.url} target="_blank" rel="noopener">原文 ↗</a>
+                        ) : (
+                          <span class="v4-ci-muted">—</span>
+                        )}
+                        {item.sourceType && <span class="v4-ci-source-type">{item.sourceType}</span>}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="v4-ci-no-match" data-ci-empty="industry" hidden {...text("当前筛选条件下暂无行业动态。", "No industry items match the current filter.")}>
+            当前筛选条件下暂无行业动态。
+          </p>
+        </section>
+
+        <!-- TABLE 2: Enterprise Job Descriptions -->
+        <section id="table-jobs" class="v4-ci-section" aria-labelledby="v4-ci-h-jobs">
+          <div class="v4-chapter-heading">
+            <span class="v4-chapter-number" aria-hidden="true">02</span>
+            <div>
+              <h2 id="v4-ci-h-jobs" {...text("表 2 · 企业招聘JD", "Table 2 · Open Roles & JDs")}>表 2 · 企业招聘JD</h2>
+              <p class="v4-subtitle">Open Roles &amp; JDs</p>
+            </div>
+            <div class="v4-chapter-aside v4-meta">
+              <span data-ci-count="jobs">共 {latest.jobs.length} 岗</span>
+              <span class="v4-ci-sep" aria-hidden="true">·</span>
+              <button
+                type="button"
+                class="v4-ci-ctrl v4-ci-ctrl--accent"
+                data-ci-copy="jobs"
+                {...text("复制表格", "Copy table")}
+              >
+                复制表格
+              </button>
+            </div>
+          </div>
+
+          <div class="v4-ci-filter-strip" role="region" {...label("表2岗位筛选", "Filter jobs by type and city")}>
+            <div class="v4-ci-filter-row" data-ci-job-type-filter role="group" {...label("岗位类别", "Role type")}></div>
+            <div class="v4-ci-filter-row" data-ci-job-city-filter role="group" {...label("工作城市", "City")}></div>
+          </div>
+
+          <p class="v4-ci-scroll-note" {...text("宽表支持框内左右滑动；点击长文本可展开完整岗位职责。", "Scroll horizontally inside the ledger for all 15 columns; click long descriptions to expand.")}>
+            宽表支持框内左右滑动；点击长文本可展开完整岗位职责。
+          </p>
+
+          <div class="v4-ci-table-wrap v4-ci-table-wrap--scroll">
+            <table class="v4-ci-table v4-ci-table--jobs">
+              <thead>
+                <tr>
+                  {TABLE_COLUMNS.jobs.map((col) => (
+                    <th scope="col" {...text(col.zh, col.en)}>{col.zh}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody data-ci-tbody="jobs">
+                {latest.jobs.map((job) => {
+                  const isUnknown = job.status.includes("状态未知");
+                  return (
+                    <tr id={`job-${job.id}`} class:list={[isUnknown && "v4-ci-row--unknown"]}>
+                      <td class="v4-ci-cell-mono" data-label={TABLE_COLUMNS.jobs[0].zh}>{job.publishDate || "—"}</td>
+                      <td class="v4-ci-cell-mid" data-label={TABLE_COLUMNS.jobs[1].zh}>
+                        <div class="v4-ci-val">{job.company || "—"}</div>
+                      </td>
+                      <td class="v4-ci-cell-title" data-label={TABLE_COLUMNS.jobs[2].zh}>
+                        <div class="v4-ci-val">
+                          <span class="v4-ci-job-id">{job.id}</span>
+                          {job.title || "—"}
+                          {job.titleZh && job.titleZh !== job.title && <span class="v4-ci-subline">{job.titleZh}</span>}
+                          {isUnknown && <span class="v4-ci-status-unknown">状态未知</span>}
+                        </div>
+                      </td>
+                      <td class="v4-ci-cell-compact" data-label={TABLE_COLUMNS.jobs[3].zh}>{job.city || "—"}</td>
+                      <td class="v4-ci-cell-compact" data-label={TABLE_COLUMNS.jobs[4].zh}>{job.type || "—"}</td>
+                      <td class="v4-ci-cell-mid" data-label={TABLE_COLUMNS.jobs[5].zh}>{job.degree || "—"}</td>
+                      <td class="v4-ci-cell-mid" data-label={TABLE_COLUMNS.jobs[6].zh}>{job.major || "—"}</td>
+                      <td class="v4-ci-cell-mono" data-label={TABLE_COLUMNS.jobs[7].zh}>{job.gradYear || "—"}</td>
+                      <td class="v4-ci-cell-mid" data-label={TABLE_COLUMNS.jobs[8].zh}>{job.experience || "—"}</td>
+                      <td class="v4-ci-cell-mono" data-label={TABLE_COLUMNS.jobs[9].zh}>{job.salary || "—"}</td>
+                      <td class="v4-ci-cell-long" data-label={TABLE_COLUMNS.jobs[10].zh}>{job.duties || "—"}</td>
+                      <td class="v4-ci-cell-mid" data-label={TABLE_COLUMNS.jobs[11].zh}>{job.tech || "—"}</td>
+                      <td class="v4-ci-cell-mid" data-label={TABLE_COLUMNS.jobs[12].zh}>{job.language || "—"}</td>
+                      <td class="v4-ci-cell-mono" data-label={TABLE_COLUMNS.jobs[13].zh}>{job.deadline || "—"}</td>
+                      <td class="v4-ci-cell-compact" data-label={TABLE_COLUMNS.jobs[14].zh}>
+                        {isValidHttpUrl(job.url) ? (
+                          <a class="v4-ci-ext-link" href={job.url} target="_blank" rel="noopener">原文 ↗</a>
+                        ) : (
+                          <span class="v4-ci-muted">—</span>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p class="v4-ci-no-match" data-ci-empty="jobs" hidden {...text("当前筛选条件下暂无匹配岗位。", "No roles match the current filter.")}>
+            当前筛选条件下暂无匹配岗位。
+          </p>
+        </section>
+
+        <!-- TABLE 3: Competitor Analysis -->
+        <section id="table-competitors" class="v4-ci-section" aria-labelledby="v4-ci-h-competitors">
+          <div class="v4-chapter-heading">
+            <span class="v4-chapter-number" aria-hidden="true">03</span>
+            <div>
+              <h2 id="v4-ci-h-competitors" {...text("表 3 · 竞品分析", "Table 3 · Competitive Landscape")}>表 3 · 竞品分析</h2>
+              <p class="v4-subtitle">Competitive Landscape</p>
+            </div>
+            <div class="v4-chapter-aside v4-meta">
+              <span data-ci-count="competitors">共 {latest.competitors.length} 项</span>
+              <span class="v4-ci-sep" aria-hidden="true">·</span>
+              <button
+                type="button"
+                class="v4-ci-ctrl v4-ci-ctrl--accent"
+                data-ci-copy="competitors"
+                {...text("复制表格", "Copy table")}
+              >
+                复制表格
+              </button>
+            </div>
+          </div>
+
+          <div class="v4-ci-table-wrap">
+            <table class="v4-ci-table v4-ci-table--competitors">
+              <thead>
+                <tr>
+                  {TABLE_COLUMNS.competitors.map((col) => (
+                    <th scope="col" {...text(col.zh, col.en)}>{col.zh}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody data-ci-tbody="competitors">
+                {latest.competitors.map((item) => (
+                  <tr>
+                    <td class="v4-ci-cell-mono" data-label={TABLE_COLUMNS.competitors[0].zh}>{item.publishDate || "—"}</td>
+                    <td class="v4-ci-cell-mid" data-label={TABLE_COLUMNS.competitors[1].zh}>{item.company || "—"}</td>
+                    <td class="v4-ci-cell-title" data-label={TABLE_COLUMNS.competitors[2].zh}>{item.product || "—"}</td>
+                    <td class="v4-ci-cell-mid" data-label={TABLE_COLUMNS.competitors[3].zh}>{item.market || "—"}</td>
+                    <td class="v4-ci-cell-mid" data-label={TABLE_COLUMNS.competitors[4].zh}>{item.customers || "—"}</td>
+                    <td class="v4-ci-cell-long" data-label={TABLE_COLUMNS.competitors[5].zh}>{item.newFeatures || "—"}</td>
+                    <td class="v4-ci-cell-mid" data-label={TABLE_COLUMNS.competitors[6].zh}>{item.pricing || "—"}</td>
+                    <td class="v4-ci-cell-mid" data-label={TABLE_COLUMNS.competitors[7].zh}>{item.keyData || "—"}</td>
+                    <td class="v4-ci-cell-compact" data-label={TABLE_COLUMNS.competitors[8].zh}>
+                      {isValidHttpUrl(item.url) ? (
+                        <a class="v4-ci-ext-link" href={item.url} target="_blank" rel="noopener">原文 ↗</a>
+                      ) : (
+                        <span class="v4-ci-muted">—</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="v4-ci-no-match" data-ci-empty="competitors" hidden {...text("本期暂无竞品记录。", "No competitor records in this issue.")}>
+            本期暂无竞品记录。
+          </p>
+        </section>
+
+        <!-- PART II: SAMPLE STATISTICS (Table 4) -->
+        <div class="v4-ci-part-head">
+          <p class="v4-ci-part-label" {...text("样本统计 · 表 4", "Sample Statistics · Table 4")}>
+            样本统计 · 表 4
+          </p>
+          <p class="v4-ci-part-desc" {...text("仅基于表 2 实际收录的有效 JD 样本统计，不代表全市场比例；编号可跳至表 2 对应行", "Computed strictly from Table 2's JD sample; IDs jump to Table 2 rows")}>
+            仅基于表 2 实际收录的有效 JD 样本统计，不代表全市场比例；编号可跳至表 2 对应行
+          </p>
+        </div>
+
+        <section id="table-skills" class="v4-ci-section" aria-labelledby="v4-ci-h-skills">
+          <div class="v4-chapter-heading">
+            <span class="v4-chapter-number" aria-hidden="true">04</span>
+            <div>
+              <h2 id="v4-ci-h-skills" {...text("表 4 · 岗位技能统计", "Table 4 · Skill Frequency")}>表 4 · 岗位技能统计</h2>
+              <p class="v4-subtitle">Skill Frequency in Sample</p>
+            </div>
+            <div class="v4-chapter-aside v4-meta">
+              <span data-ci-count="skills">共 {latest.skills.length} 项</span>
+              <span class="v4-ci-sep" aria-hidden="true">·</span>
+              <button
+                type="button"
+                class="v4-ci-ctrl v4-ci-ctrl--accent"
+                data-ci-copy="skills"
+                {...text("复制表格", "Copy table")}
+              >
+                复制表格
+              </button>
+            </div>
+          </div>
+
+          <div class="v4-ci-table-wrap">
+            <table class="v4-ci-table">
+              <thead>
+                <tr>
+                  {TABLE_COLUMNS.skills.map((col) => (
+                    <th scope="col" {...text(col.zh, col.en)}>{col.zh}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody data-ci-tbody="skills">
+                {latest.skills.map((item) => (
+                  <tr>
+                    <td class="v4-ci-cell-title" data-label={TABLE_COLUMNS.skills[0].zh}>{item.skill || "—"}</td>
+                    <td class="v4-ci-cell-long" data-label={TABLE_COLUMNS.skills[1].zh}>{item.roles || "—"}</td>
+                    <td class="v4-ci-cell-num" data-label={TABLE_COLUMNS.skills[2].zh}>{item.count}</td>
+                    <td class="v4-ci-cell-num" data-label={TABLE_COLUMNS.skills[3].zh}>{item.sampleSize}</td>
+                    <td class="v4-ci-cell-num" data-label={TABLE_COLUMNS.skills[4].zh}>{item.frequency || "—"}</td>
+                    <td class="v4-ci-cell-mid" data-label={TABLE_COLUMNS.skills[5].zh}>
+                      {item.jobIds.length > 0 ? (
+                        <div class="v4-ci-ref-stack">
+                          {item.jobIds.map((id) => {
+                            const job = jobMap.get(id);
+                            return (
+                              <span class="v4-ci-ref-pair">
+                                <a class="v4-ci-jump-link" href={`#job-${id}`} data-ci-jump={id}>{id}</a>
+                                {job && isValidHttpUrl(job.url) && (
+                                  <a class="v4-ci-ext-link" href={job.url} target="_blank" rel="noopener">原文 ↗</a>
+                                )}
+                              </span>
+                            );
+                          })}
+                        </div>
+                      ) : (
+                        <span class="v4-ci-muted">—</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="v4-ci-no-match" data-ci-empty="skills" hidden {...text("本期暂无技能统计。", "No skill statistics in this issue.")}>
+            本期暂无技能统计。
+          </p>
+        </section>
+
+        <!-- PART III: AI ANALYSIS & ADVICE (Table 5 · Visually separated on secondary washi + vermilion seal) -->
+        <section id="table-advice" class="v4-ci-section v4-ci-ai-surface" aria-labelledby="v4-ci-h-advice">
+          <span class="v4-ci-seal" aria-hidden="true">建议</span>
+          <p class="v4-ci-ai-kicker">
+            <span class="v4-ci-dab" aria-hidden="true"></span>
+            <span {...text("AI 分析建议 · 非客观事实", "AI Analysis & Advice · Not Objective Fact")}>
+              AI 分析建议 · 非客观事实
+            </span>
+          </p>
+
+          <div class="v4-chapter-heading">
+            <span class="v4-chapter-number" aria-hidden="true">05</span>
+            <div>
+              <h2 id="v4-ci-h-advice" {...text("表 5 · 个人求职建议", "Table 5 · Tailored Career Advice")}>表 5 · 个人求职建议</h2>
+              <p class="v4-subtitle">AI Advisory · Not Objective Fact</p>
+            </div>
+            <div class="v4-chapter-aside v4-meta">
+              <span data-ci-count="advice">共 {latest.advice.length} 条</span>
+              <span class="v4-ci-sep" aria-hidden="true">·</span>
+              <button
+                type="button"
+                class="v4-ci-ctrl v4-ci-ctrl--accent"
+                data-ci-copy="advice"
+                {...text("复制表格", "Copy table")}
+              >
+                复制表格
+              </button>
+            </div>
+          </div>
+
+          <div class="v4-ci-table-wrap">
+            <table class="v4-ci-table v4-ci-table--advice">
+              <thead>
+                <tr>
+                  {TABLE_COLUMNS.advice.map((col) => (
+                    <th scope="col" {...text(col.zh, col.en)}>{col.zh}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody data-ci-tbody="advice">
+                {latest.advice.map((item) => (
+                  <tr>
+                    <td class="v4-ci-cell-title" data-label={TABLE_COLUMNS.advice[0].zh}>{item.title || "—"}</td>
+                    <td class="v4-ci-cell-mid" data-label={TABLE_COLUMNS.advice[1].zh}>{item.company || "—"}</td>
+                    <td class="v4-ci-cell-long" data-label={TABLE_COLUMNS.advice[2].zh}>{item.have || "—"}</td>
+                    <td class="v4-ci-cell-long" data-label={TABLE_COLUMNS.advice[3].zh}>{item.gap || "—"}</td>
+                    <td class="v4-ci-cell-long" data-label={TABLE_COLUMNS.advice[4].zh}>{item.learn || "—"}</td>
+                    <td class="v4-ci-cell-compact" data-label={TABLE_COLUMNS.advice[5].zh}>{item.priority || "—"}</td>
+                    <td class="v4-ci-cell-mid" data-label={TABLE_COLUMNS.advice[6].zh}>
+                      {item.jobIds.length > 0 ? (
+                        <div class="v4-ci-ref-stack">
+                          {item.jobIds.map((id) => {
+                            const job = jobMap.get(id);
+                            return (
+                              <span class="v4-ci-ref-pair">
+                                <a class="v4-ci-jump-link" href={`#job-${id}`} data-ci-jump={id}>{id}</a>
+                                {job && isValidHttpUrl(job.url) && (
+                                  <a class="v4-ci-ext-link" href={job.url} target="_blank" rel="noopener">原文 ↗</a>
+                                )}
+                              </span>
+                            );
+                          })}
+                        </div>
+                      ) : (
+                        <span class="v4-ci-muted">—</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="v4-ci-no-match" data-ci-empty="advice" hidden {...text("本期暂无求职建议。", "No career advice entries in this issue.")}>
+            本期暂无求职建议。
+          </p>
+        </section>
+      </>
+    )}
+
+    <!-- Footer Colophon: Retrieval Date, Source Principles & Disclaimer -->
+    <footer class="v4-ci-footer v4-reading-related">
+      <h2 {...text("检索方法与来源说明", "Methodology & Source Principles")}>检索方法与来源说明</h2>
+      <div class="v4-ci-footer-grid">
+        <p>
+          <strong {...text("检索日期：", "Retrieved: ")}>检索日期：</strong>
+          <span class="v4-meta" data-ci-footer-date>{latest?.meta.retrievedDate || "—"}</span>
+        </p>
+        <p>
+          <strong {...text("时间窗口：", "Window: ")}>时间窗口：</strong>
+          <span data-ci-footer-window>{latest?.meta.window || "最近 7 天，不足扩展至 30 天"}</span>
+        </p>
+        <p>
+          <strong {...text("数据来源原则：", "Source priority: ")}>数据来源原则：</strong>
+          <span
+            {...text(
+              "优先企业官网、官方招聘网站、官方财报、产品更新日志与监管机构（人民银行、外汇局、金融厅等）等第一手来源；同一事件仅保留一条，缺失字段留空不臆测。",
+              "Prioritizes first-hand official sources — company sites, official career portals, financial reports, release notes, and regulators. Undisclosed fields are left blank.",
+            )}
+          >
+            优先企业官网、官方招聘网站、官方财报、产品更新日志与监管机构（人民银行、外汇局、金融厅等）等第一手来源；同一事件仅保留一条，缺失字段留空不臆测。
+          </span>
+        </p>
+        <p data-ci-footer-notes-wrap hidden={!latest?.meta.notes}>
+          <strong {...text("本期说明：", "Issue notes: ")}>本期说明：</strong>
+          <span data-ci-footer-notes>{latest?.meta.notes || ""}</span>
+        </p>
+      </div>
+      <p
+        class="v4-ci-footer-caution"
+        {...text(
+          "岗位状态以原文为准。标注「状态未知」的岗位表示检索时未能从官方入口确认仍在开放，投递前请务必打开原文核实。",
+          "Job availability is subject to the original posting. Roles marked “Status unknown” could not be confirmed as actively open — always verify at the source link before applying.",
+        )}
+      >
+        岗位状态以原文为准。标注「状态未知」的岗位表示检索时未能从官方入口确认仍在开放，投递前请务必打开原文核实。
+      </p>
+    </footer>
+
+    <script type="application/json" data-career-issues set:html={serialized}></script>
+  </section>
+</ReadingRoom>
+
+<script>
+  import { mountCareerIntelPage } from "../../../lab/v4/career/careerPage";
+
+  let cleanup: (() => void) | null = null;
+  const mount = () => {
+    cleanup?.();
+    cleanup = null;
+    const root = document.querySelector<HTMLElement>("[data-v4-career]");
+    if (root) cleanup = mountCareerIntelPage(root);
+  };
+  document.addEventListener("astro:page-load", mount);
+  document.addEventListener("astro:before-swap", () => {
+    cleanup?.();
+    cleanup = null;
+  });
+</script>
+
+<script>
+  const BRIDGE = "http://127.0.0.1:8787";
+  let timer: number | undefined;
+  const fmt = (ms: number) => `${Math.floor(ms / 60000)} 分 ${Math.floor((ms % 60000) / 1000)} 秒`;
+  function bind() {
+    const box = document.querySelector<HTMLElement>("[data-ci-update]");
+    if (!box) return;
+    const go = box.querySelector<HTMLButtonElement>("[data-ci-update-go]")!;
+    const st = box.querySelector<HTMLElement>("[data-ci-update-status]")!;
+    let sawRunning = false;
+    const render = (j: Record<string, any>) => {
+      go.disabled = j.state === "running";
+      if (j.state === "running") {
+        sawRunning = true;
+        st.textContent = `正在更新 · 已用 ${fmt(j.now - j.startedAt)} · 检索 ${j.searches ?? 0} 次 · ${j.step ?? ""}（通常 10–30 分钟，可以先去做别的）`;
+      } else if (j.state === "done") {
+        st.textContent = `已更新 ${j.today}：动态 ${j.counts?.industry ?? 0} · 招聘 ${j.counts?.jobs ?? 0} · 竞品 ${j.counts?.competitors ?? 0}，用时 ${fmt(j.finishedAt - j.startedAt)}。`;
+        if (sawRunning) { sawRunning = false; setTimeout(() => location.reload(), 1500); }
+      } else if (j.state === "error") {
+        st.textContent = `更新失败：${j.error}`;
+      } else st.textContent = "约 10–30 分钟；用你的 ChatGPT 订阅（Codex）联网检索，结果只存在本机。";
+    };
+    const poll = async () => {
+      try {
+        const r = await fetch(`${BRIDGE}/career/status`);
+        render(await r.json());
+      } catch {
+        st.textContent = "连不上 Codex 本机桥（它应该开机自动运行）。可以双击 tools/zhongfanri/启动Codex桥.command 再试。";
+      }
+    };
+    go.addEventListener("click", async () => {
+      if (!confirm("让 Codex 联网检索并生成今天这一期情报？大约需要 10–30 分钟，会占用 ChatGPT 订阅额度。今天已有的一期会先备份再覆盖。")) return;
+      try {
+        const r = await fetch(`${BRIDGE}/career/update`, { method: "POST" });
+        render(await r.json());
+      } catch {
+        st.textContent = "连不上 Codex 本机桥。";
+      }
+    });
+    clearInterval(timer);
+    void poll();
+    timer = window.setInterval(poll, 4000);
+  }
+  document.addEventListener("astro:page-load", bind);
+  document.addEventListener("astro:before-swap", () => clearInterval(timer));
+</script>

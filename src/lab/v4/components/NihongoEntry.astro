@@ -1,0 +1,124 @@
+---
+import { loadNihongoCards } from "../nihongo/loadCards";
+import { text } from "./localize";
+import "../styles/nihongo.css";
+
+const bank = loadNihongoCards();
+const uidsJson = JSON.stringify({
+  uids: bank.cards.map((c) => c.uid),
+  isDemo: bank.isDemo,
+}).replace(/</g, "\\u003c");
+---
+<section class="v4-nh-entry" data-v4-nihongo-entry aria-labelledby="v4-nh-entry-title">
+  <figure class="v4-nh-entry-frame">
+    <div class="v4-nh-entry-canvas" data-nh-entry-canvas aria-hidden="true">
+      <img src="/lab/v4/scenes/nihongo-station.webp" alt="" />
+      <canvas data-nihongo-canvas></canvas>
+    </div>
+    <span class="v4-nh-entry-seal" aria-hidden="true">言葉</span>
+    <figcaption data-nh-entry-caption>
+      {bank.isDemo ? "体验模式 · 5 道示例" : `本地题库 · ${bank.cards.length} 句`}
+    </figcaption>
+  </figure>
+
+  <div class="v4-nh-entry-body">
+    <p class="v4-nh-entry-kicker" {...text("日语复习室 · 每日中翻日", "Japanese review room · daily translation")}>
+      日语复习室 · 每日中翻日
+    </p>
+    <h2 id="v4-nh-entry-title" class="v4-nh-entry-title" {...text("言叶夜车", "Night Train of Words")}>
+      言叶夜车
+    </h2>
+    <p
+      class="v4-nh-entry-lede"
+      {...text(
+        "对着中文语境试说一遍，翻开参考译文对照分寸；错题与想再练的句子都收在手边。",
+        "Speak a Japanese rendering from each Chinese prompt, then reveal the reference phrasing; mistakes and saved lines stay at hand.",
+      )}
+    >
+      对着中文语境试说一遍，翻开参考译文对照分寸；错题与想再练的句子都收在手边。
+    </p>
+
+    <a class="v4-nh-entry-go" href="/notes/nihongo/" {...text("进入复习室 →", "Open review room →")}>
+      进入复习室 →
+    </a>
+
+    <p class="v4-nh-entry-stats" data-nh-entry-stats aria-live="polite"></p>
+  </div>
+
+  <script type="application/json" data-nh-entry-meta set:html={uidsJson}></script>
+</section>
+
+<script>
+  import { mountStationPainting } from "../nihongo/stationPainter";
+
+  let cleanup: (() => void) | null = null;
+
+  function mountEntry(): void {
+    cleanup?.();
+    cleanup = null;
+    const root = document.querySelector<HTMLElement>("[data-v4-nihongo-entry]");
+    if (!root) return;
+
+    const canvasBox = root.querySelector<HTMLElement>("[data-nh-entry-canvas]");
+    const captionEl = root.querySelector<HTMLElement>("[data-nh-entry-caption]");
+    const statsEl = root.querySelector<HTMLElement>("[data-nh-entry-stats]");
+    const metaEl = root.querySelector<HTMLScriptElement>("[data-nh-entry-meta]");
+
+    let meta: { uids: string[]; isDemo: boolean } = { uids: [], isDemo: true };
+    if (metaEl?.textContent) {
+      try {
+        meta = JSON.parse(metaEl.textContent) as { uids: string[]; isDemo: boolean };
+      } catch {
+        // Keep fallback
+      }
+    }
+
+    const stopPaint = canvasBox ? mountStationPainting(canvasBox) : () => {};
+
+    const renderStats = () => {
+      const en = document.documentElement.lang.startsWith("en");
+      let done = 0;
+      let flagged = 0;
+      try {
+        const raw = localStorage.getItem("jpReview");
+        const parsed = raw ? (JSON.parse(raw) as Record<string, { done?: boolean; flag?: boolean }>) : {};
+        for (const uid of meta.uids) {
+          if (parsed[uid]?.done) done += 1;
+          if (parsed[uid]?.flag) flagged += 1;
+        }
+      } catch {
+        // Storage unavailable
+      }
+      const total = meta.uids.length;
+      if (captionEl) {
+        captionEl.textContent = meta.isDemo
+          ? en
+            ? `Demo · ${total} sample sentences`
+            : `体验模式 · ${total} 道示例`
+          : en
+            ? `${total} archived sentences`
+            : `已收录 · ${total} 句`;
+      }
+      if (statsEl) {
+        statsEl.textContent = en
+          ? `Mastered ${done} / ${total} · ${flagged} saved to retry`
+          : `已掌握 ${done} / ${total} 句 ／ 待再练 ${flagged} 句`;
+      }
+    };
+
+    renderStats();
+    const observer = new MutationObserver(renderStats);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+
+    cleanup = () => {
+      observer.disconnect();
+      stopPaint();
+    };
+  }
+
+  document.addEventListener("astro:page-load", mountEntry);
+  document.addEventListener("astro:before-swap", () => {
+    cleanup?.();
+    cleanup = null;
+  });
+</script>
